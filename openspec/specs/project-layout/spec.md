@@ -58,7 +58,7 @@ Datasets MUST NOT be committed to git. `data/` SHALL be git-ignored except for `
 
 #### Scenario: Looking up the target
 - **WHEN** a reader opens the data dictionary
-- **THEN** `deducted_within_30_days` is marked as the target variable
+- **THEN** `deducted` is marked as the target variable
 
 ### Requirement: Folder index READMEs
 Each project folder (`notebooks/`, `notebooks/examples/`, `data/`, `docs/` and its subfolders) SHALL contain a README or index file stating its purpose, and `docs/README.md` SHALL map all docs subfolders.

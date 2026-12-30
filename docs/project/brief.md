@@ -1,7 +1,7 @@
 # Brief
 
 ## Goal
-Predict whether a loan lead converts (is deducted) within 30 days.
+Predict whether a loan lead converts: its commission is received (`deducted`), no matter how long that takes.
 
 ## Success metric
 _To be filled in._

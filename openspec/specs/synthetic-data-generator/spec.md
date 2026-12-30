@@ -107,7 +107,7 @@ Generated records SHALL be internally plausible: applicants are at least 18 year
 - **THEN** both parts contain leads and every lead in the later part is dated after every lead in the earlier part
 
 ### Requirement: Conversion model
-`deducted_within_30_days` SHALL be generated from observed fields plus unobserved noise: a lead converts more often when it can afford and qualify for the loan (eligibility) and when it wants the loan (intent). Need, such as a tight budget or existing credit, SHALL raise intent while lowering eligibility.
+`deducted` SHALL be generated from observed fields plus unobserved noise: a lead converts more often when it can afford and qualify for the loan (eligibility) and when it wants the loan (intent). Need, such as a tight budget or existing credit, SHALL raise intent while lowering eligibility.
 
 #### Scenario: Unaffordable loan
 - **WHEN** the new loan's monthly payment clearly exceeds the lead's disposable income
@@ -130,7 +130,7 @@ The generator SHALL calibrate the outcome so the overall conversion rate matches
 
 #### Scenario: Default rate
 - **WHEN** the generator runs with default settings
-- **THEN** the share of rows with `deducted_within_30_days` equal to 1 is within 0.3 percentage points of 3%
+- **THEN** the share of rows with `deducted` equal to 1 is within 0.3 percentage points of 3%
 
 #### Scenario: Outcome stays uncertain
 - **WHEN** a model is trained on the generated data
@@ -145,7 +145,7 @@ The generator SHALL introduce missing values at fixed per-column rates in educat
 
 #### Scenario: Protected columns complete
 - **WHEN** the output is inspected
-- **THEN** `application_id`, `prediction_at` and `deducted_within_30_days` have no missing values
+- **THEN** `application_id`, `prediction_at` and `deducted` have no missing values
 
 ### Requirement: Built-in sanity checks
 The generator notebook SHALL report the conversion rate, conversion by loan purpose, by disposable income group and by employment flags, and the score of a baseline model on a time-based split next to the score of the noise-free signal used by the simulator.
