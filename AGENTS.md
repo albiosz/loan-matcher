@@ -9,6 +9,14 @@ This repository uses OpenSpec. Everything about structure and conventions is def
 
 To change the structure or conventions, use the `/opsx:*` commands instead of editing files ad hoc, so the specs stay accurate.
 
+## Keep the report material up to date
+
+`docs/report.md` collects what matters for the graded report. When your work adds or changes a decision, data, a model, a result or a lesson that a [grading criterion](docs/project/requirements.md#grading-criteria) asks about, update it in the same pull request:
+
+- Say what was done and why, briefly, and link to the source.
+- Replace outdated statements and figures instead of adding to them.
+- Never invent results or personal opinions. Label results on synthetic data.
+
 ## Before committing notebooks
 
 Notebook outputs must not be committed. The `nbstripout` git filter removes them, but it is installed per clone, so a fresh clone (including a cloud session) does not have it. Check first:
