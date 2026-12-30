@@ -9,7 +9,7 @@
 ## 2. Activation
 
 - [x] 2.1 Install the Claude GitHub App on the repository and add the secret `CLAUDE_CODE_OAUTH_TOKEN` (maintainer only); verify the secret is listed under Settings > Secrets and variables > Actions
-- [ ] 2.2 After merging, verify that the next pull request gets a review comment from Claude
+- [x] 2.2 After merging, verify that the next pull request gets a review comment from Claude
 
 ## Workflow follow-up
 
