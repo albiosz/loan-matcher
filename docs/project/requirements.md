@@ -1,7 +1,12 @@
 # Course requirements
 
-- Deliverables: project report and presentation, with the notebooks as the main result. Format and length: _to be filled in_
-- Deadlines: see [timeline.md](timeline.md)
+Deadlines: see [timeline.md](timeline.md).
+
+## Deliverables
+
+- **Report:** at most 10 pages (heard, not confirmed in writing).
+- **Presentation:** 20 minutes. Main facts only, such as the decisions and the dataset.
+- **Notebooks:** one or several; there is no limit on the number.
 
 ## Grading criteria
 

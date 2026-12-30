@@ -1,6 +1,6 @@
 # Report material
 
-What matters for the project report, ordered by the [grading criteria](project/requirements.md#grading-criteria). These are notes to write the report from, not the report itself. Details stay in the linked sources.
+What matters for the project report, ordered by the [grading criteria](project/requirements.md#grading-criteria). These are notes to write the report from, not the report itself. The report has [at most 10 pages](project/requirements.md#deliverables). Details stay in the linked sources.
 
 **When writing from this file:** everything measured so far comes from synthetic data. It shows that the pipeline works and says nothing about real leads. Sections marked _Open_ have no results yet, so do not fill them with assumed ones.
 
@@ -166,4 +166,4 @@ Useful for later: on synthetic data the true drivers are known (affordability, n
 
 ## 5. Presentation
 
-_Open._ About 5 minutes per person, plus at least 5 minutes of discussion. Slides go to [presentations/](presentations/).
+_Open._ There are 20 minutes, so it shows only the main facts, such as the decisions and the dataset. The criteria say about 5 minutes per person plus at least 5 minutes of discussion. Slides go to [presentations/](presentations/).
