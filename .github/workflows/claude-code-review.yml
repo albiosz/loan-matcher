@@ -23,6 +23,10 @@ jobs:
       pull-requests: read
       issues: read
       id-token: write # needed to authenticate as the Claude GitHub App
+    env:
+      # The plugin works with subagents. In the background, the run ends before they report
+      # and no review is posted (anthropics/claude-code-action#1646).
+      CLAUDE_CODE_DISABLE_BACKGROUND_TASKS: "1"
     steps:
       - uses: actions/checkout@v6
         with:
@@ -34,5 +38,22 @@ jobs:
           plugin_marketplaces: "https://github.com/anthropics/claude-plugins-official.git"
           plugins: "code-review@claude-plugins-official"
           prompt: "/code-review:code-review --comment ${{ github.repository }}/pull/${{ github.event.pull_request.number }}"
-          # Required: the tool that posts inline comments only exists when it is named here.
-          claude_args: '--allowedTools "mcp__github_inline_comment__create_inline_comment"'
+          # The inline comment tool only exists when it is named here. `gh pr comment` posts
+          # the summary when nothing is found.
+          claude_args: '--allowedTools "mcp__github_inline_comment__create_inline_comment,Bash(gh pr comment:*),Bash(gh pr diff:*),Bash(gh pr view:*)"'
+
+      # A run can succeed without posting anything, so make that visible.
+      - name: Check that Claude commented
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          PR: ${{ github.event.pull_request.number }}
+        run: |
+          count=0
+          for path in "issues/$PR/comments" "pulls/$PR/comments"; do
+            n=$(gh api --paginate "repos/$REPO/$path" --jq '.[] | select(.user.login == "claude[bot]") | .id' | wc -l)
+            count=$((count + n))
+          done
+          if [ "$count" -eq 0 ]; then
+            echo "::warning title=No review posted::Claude left no comment. It either judged the change trivial or did not finish."
+          fi
