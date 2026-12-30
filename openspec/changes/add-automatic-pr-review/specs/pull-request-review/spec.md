@@ -21,6 +21,10 @@ Each pull request from a branch of this repository SHALL be reviewed automatical
 - **WHEN** a pull request comes from a fork
 - **THEN** no review runs and no secret is exposed to it
 
+#### Scenario: Run ends without a comment
+- **WHEN** a review run ends and the pull request has no comment from the reviewer
+- **THEN** the run shows a warning that no review was posted
+
 ### Requirement: Reviews only comment
 The automatic review MUST NOT approve, merge or block a pull request, and MUST NOT change code.
 

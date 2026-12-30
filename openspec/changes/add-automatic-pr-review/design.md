@@ -25,6 +25,10 @@ The repository is public, has one contributor and had no GitHub Actions so far. 
 
 **Trigger on pushes as well as on opening.** The plugin skips pull requests that already have a comment from Claude, so a push normally costs only a short check. It does give a pull request its first review if it was opened before the setup or if an earlier run failed.
 
+**Subagents run in the foreground.** `CLAUDE_CODE_DISABLE_BACKGROUND_TASKS=1` is set for the job. The first real run ended after two turns without a comment, which matches a [known bug](https://github.com/anthropics/claude-code-action/issues/1646): the action ends the session while the plugin's background agents are still working. Remove the setting once that is fixed.
+
+**Warn when nothing was posted.** A last step adds a warning to the run if the pull request has no comment from Claude. It does not fail the job, because skipping a trivial change is a valid outcome.
+
 ## Risks / Trade-offs
 
 - [Later commits on an already reviewed pull request are not reviewed] → Accepted; run `/code-review` locally for another pass.
