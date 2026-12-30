@@ -6,7 +6,7 @@ Findings from exploratory data analysis. Link to the notebook that produced each
 
 Source: [`notebooks/02_eda.ipynb`](../../notebooks/02_eda.ipynb). All of this describes the generator's assumptions, not real leads.
 
-- 50,000 leads over 2025; 3.0% convert, so accuracy is not a useful metric (always predicting 0 is right 97% of the time).
+- 50,000 leads over 2025; 3.0% convert, so accuracy is not a useful metric (always predicting `false` is right 97% of the time).
 - Applicants are 18 to 75 years old (mean 41); 14.5% are not currently employed, 3.9% in probation, 5.5% have a mini job. 11% have no disposable income and 55% have open credit.
 - Median loan: 7,300 EUR over 36 months. New car (median 14,800 EUR) and debt conversion (10,600 EUR) are the largest, electronics (2,700 EUR) the smallest.
 - Conversion by purpose: highest `dispo` (4.2%) and `debt_conversion` (3.8%), lowest `journey` (1.9%) and `other` (2.0%).

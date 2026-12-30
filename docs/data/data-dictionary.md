@@ -7,7 +7,7 @@ Fields: 25. Type and meaning columns are to be filled in once the dataset is ava
 |---|---|---|---|
 | `application_id` | Identifiers | |  |
 | `prediction_at` | Identifiers | |  |
-| `deducted` | Target | | **Target variable** (to predict). 1 = the commission was received, no matter how long it took. See [decision 001](../decisions/001-target-definition.md). |
+| `deducted` | Target | boolean | **Target variable** (to predict). `true` = the commission was received, no matter how long it took. See [decision 001](../decisions/001-target-definition.md). |
 | `loan_amount` | Loan | |  |
 | `loan_duration` | Loan | |  |
 | `loan_purpose` | Loan | categorical | What the loan is for. One of the values listed under [Loan purposes](#loan-purposes). |
