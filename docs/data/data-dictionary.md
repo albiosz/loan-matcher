@@ -23,7 +23,7 @@ Fields: 25. Type and meaning columns are to be filled in once the dataset is ava
 | `open_credit_residual_debt` | Existing credit | |  |
 | `number_of_children` | Household and background | |  |
 | `living_arrangements` | Household and background | |  |
-| `occupation_group` | Household and background | |  |
+| `occupation_group` | Household and background | categorical | What the applicant does for a living. One of the values listed under [Occupations](#occupations). |
 | `education` | Household and background | |  |
 | `employment_duration` | Employment and residence | |  |
 | `temporary_job` | Employment and residence | |  |
@@ -45,3 +45,32 @@ Values of `loan_purpose` (stored in the data as the snake_case code):
 - `debt_conversion`: debt conversion (replacing existing debt with a new loan)
 - `dispo`: overdraft facility (replacing the account overdraft)
 - `other`: other purpose
+
+## Occupations
+
+Values of `occupation_group`: the fixed list the real application form accepts (publicly visible). They are stored in the data exactly as written here, in German; the translations only explain them.
+
+- `Angestellte/r`: salaried employee
+- `Angestellte/r (im öffent. Dienst)`: salaried employee in the public sector
+- `Angestellte/r (in Karenz)`: salaried employee on (parental) leave
+- `Angestellte/r (in Kurzarbeit)`: salaried employee on short-time work
+- `Angestellte/r (Krankengeldempfänger)`: salaried employee receiving sick pay
+- `Angestellte/r (über Zeitarbeitsfirma)`: salaried employee through a temporary work agency
+- `Angestellte/r Geschäftsführer/in (auch eig. GmbH)`: employed managing director (including of their own company)
+- `Arbeiter/in`: manual worker
+- `Arbeiter/in (in Karenz)`: manual worker on (parental) leave
+- `Lehrling`: apprentice
+- `Saisonbeschäftigte/r`: seasonal worker
+- `Beamter/in (pragmatisiert)`: civil servant with tenure
+- `Beamter/in (nicht pragmatisiert)`: civil servant without tenure
+- `Berufssoldat/in`: career soldier
+- `Soldat/in auf Zeit`: fixed-term soldier
+- `Selbst. Gewerbetreibende/r`: self-employed with a trade business
+- `Selbst. Freiberufler/in`: self-employed freelancer or professional
+- `Gesellschafter/in`: shareholder or partner in a company
+- `Pensionist/in`: pensioner
+- `Student/in`: university student
+- `Schüler/in`: school pupil
+- `Präsenzdienst/ Zivildienst/ FSJ / FÖJ`: military or civilian service, voluntary social or ecological year
+- `Arbeitslose/ Sozialhilfe/ ohne Beschäftigung`: unemployed, on social assistance or without employment
+- `Hausfrau/-mann`: homemaker
