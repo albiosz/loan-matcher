@@ -9,4 +9,4 @@ For a numeric column shown as a histogram, every bar SHALL cover the same number
 
 #### Scenario: Column with evenly spaced values
 - **WHEN** a column's values are evenly spaced and equally frequent
-- **THEN** all full bars have the same height
+- **THEN** all bars have the same height, except the last one if it reaches past the largest value
