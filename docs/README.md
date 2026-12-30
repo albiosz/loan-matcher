@@ -9,5 +9,7 @@
 | [presentations/](presentations/) | Slides, source and exported PDF |
 | [references/](references/) | Collected links, papers, course material |
 
+[report.md](report.md) collects what matters for the project report, ordered by the grading criteria.
+
 Own work: `journal/`, `decisions/`, `presentations/`. Collected from others: `references/`.
 The notebooks live in [`../notebooks/`](../notebooks/).

@@ -1,0 +1,169 @@
+# Report material
+
+What matters for the project report, ordered by the [grading criteria](project/requirements.md#grading-criteria). These are notes to write the report from, not the report itself. The report has [at most 10 pages](project/requirements.md#deliverables). Details stay in the linked sources.
+
+**When writing from this file:** everything measured so far comes from synthetic data. It shows that the pipeline works and says nothing about real leads. Sections marked _Open_ have no results yet, so do not fill them with assumed ones.
+
+## Status
+
+| Criterion | Points | Material so far |
+|---|---|---|
+| [Documentation](#1-documentation) | 7 | Pipeline overview, decisions and lessons; personal reflection open |
+| [ML pipeline](#2-ml-pipeline) | 14 | Data and analysis; training, optimization, error analysis and evaluation open |
+| [Several models](#3-several-models) | 7 | Open: candidates only |
+| [Explainable AI](#4-explainable-ai) | 7 | Open |
+| [Presentation](#5-presentation) | 5 | Open |
+
+## 1. Documentation
+
+### The project in short
+
+A loan lead is a request for a loan. The project predicts whether a lead converts, meaning that the commission for it is received, from application data such as the loan, income, existing credit and employment. It is a binary classification on tabular data with a rare positive class (about 3%).
+
+### Pipeline steps
+
+| Step | State | Where |
+|---|---|---|
+| 1. Define the target | Done, one rule open | [Decision 001](decisions/001-target-definition.md) |
+| 2. Get data | Synthetic data done, real data not accessible yet | [Notebook 01](../notebooks/01_synthetic_data.ipynb) |
+| 3. Explore the data | Done for synthetic data | [Notebook 02](../notebooks/02_eda.ipynb) |
+| 4. Preprocess, choose and train models | Open | |
+| 5. Optimize | Open | |
+| 6. Test, evaluate, analyze errors | Open, measures partly decided | [Decision 003](decisions/003-baseline-models-and-evaluation.md) |
+| 7. Explain the results | Open | |
+
+### Design decisions
+
+| Decision | Why | Consequence |
+|---|---|---|
+| Success means the commission was received | An approved, signed or paid-out loan does not yet bring in the commission | The target is `deducted`, true or false |
+| No time limit (the target was `deducted_within_30_days` before) | A late commission counts the same as an early one | Without a deadline, it is less clear when a lead has failed |
+| Open cases are not failures | Their outcome is not known yet; counting them as "no" would teach the model something wrong | They get no label. The dataset does not contain such cases yet |
+| Only features known at prediction time | Fields filled in later would leak the outcome and make scores look too good | When each field is recorded must be checked on the real data |
+| Synthetic data only tests the pipeline | Its patterns are assumptions, so a model can only find what was put in | No model is declared the winner on it |
+| Kaggle loan data is not a substitute | The question is about this company's leads | Conclusions wait for the company's data |
+| Do not judge by accuracy alone | Always predicting "no" is right 97% of the time | Hit rate, calibration and ranking quality are reported together |
+
+Sources: decisions [001](decisions/001-target-definition.md), [002](decisions/002-features-known-at-prediction.md), [003](decisions/003-baseline-models-and-evaluation.md), [004](decisions/004-data-sources.md).
+
+### Experience and self-reflection
+
+What happened, as a starting point:
+
+- **The target was unclear at first.** The name `deducted_within_30_days` was used before it was defined, and the documents disagreed: one said "deducted", another said the loan is paid out within 30 days. Defining it changed the name, the meaning and the time limit after the generator and the analysis already existed.
+- **The first guess for the conversion rate was wrong.** It was 12% and was corrected to about 3%. This turns the task into one with a rare class and rules out accuracy as the main measure.
+- **A plot exposed a bug in the data.** The age histogram showed spikes. One cause was the plot: bars of about 1.3 years, so some held two ages. The other was the generator: ages outside 18 to 75 were moved to the limit, which gave 1,504 applicants aged 18 but only 318 aged 19. After the fix it was 294 and 323. The error had also raised the share of applicants in probation from 2.9% to 3.9%. See [pull request 11](https://github.com/albiosz/loan-matcher/pull/11).
+- **Real data was not available,** so the pipeline is built on a stand-in and results about real leads have to wait.
+
+_Open, only the author can write this:_
+
+- What was harder or easier than expected?
+- What would you do differently, for example define the target before generating data?
+- How did working with AI tools help, and where did their output need correcting?
+- What did you learn about deep learning on tabular data?
+
+### Outlook
+
+- Get the real data, compare it with the synthetic data in notebook 02, and correct the assumptions.
+- Clarify with the company:
+  - Is there a final status for cases that ended without a commission?
+  - Is the date of the commission stored?
+  - Does the estimate of 3% refer to received commissions?
+- Add the points in time (request created, commission received, observed until), so that open cases can be recognized.
+
+## 2. ML pipeline
+
+### Data selection
+
+**Why synthetic data:** the company has not granted access to the real data yet. Generating leads with the same 25 fields allows the whole pipeline to be built now. A real export with the same columns can later replace the file without changing the notebooks' logic.
+
+**How it is generated** ([notebook 01](../notebooks/01_synthetic_data.ipynb), [specification](../openspec/specs/synthetic-data-generator/spec.md)): 50,000 leads over the year 2025, in four steps that build on each other.
+
+1. **Applicants and employment:** age (18 to 75) drives occupation, children, housing and time in the job.
+2. **Income, expenses and existing credit:** income follows occupation, education and time in the job; expenses follow housing and household size. Disposable income is what remains after expenses and credit installments.
+3. **Loan:** the purpose sets the typical amount, income scales it, and the duration follows the amount.
+4. **Outcome:** a lead converts when two things come together.
+   - _Eligibility:_ can the lead afford the loan and qualify for it?
+   - _Intent:_ does the lead want it? A tight budget or existing credit raises the need.
+
+**Why the outcome is built this way:**
+
+- Need raises intent but lowers eligibility. Conversion is therefore highest for low to middle disposable incomes, and high earners still convert.
+- Random noise is added because, from knowledge of the business, nearly any lead can convert. No model can predict everything, just as in reality.
+- The overall rate is set to about 3%, a business estimate.
+
+**What makes the data trustworthy as a test:** the fields are checked against the data dictionary, a fixed seed gives identical data, other seeds also give about 3%, and built-in checks stop the notebook when a rule is broken.
+
+**Limits:** all relationships, amounts and shares are assumptions. Units (EUR per month, durations in months) must be confirmed on real data. Employment duration has small peaks at whole years, caused by how the generator limits it.
+
+### Preprocessing
+
+So far only what the generator's built-in model check needs: identifiers and time are removed, and text columns are treated as categories. Some columns have missing values on purpose, to imitate a real export: education 4%, residence duration 3%, employment duration 2%, number of children 2%, occupation group 1%.
+
+_Open:_ handling of missing values, encoding, scaling and derived features for the actual models.
+
+### Statistical analysis
+
+From [notebook 02](../notebooks/02_eda.ipynb), summarized in the [EDA notes](data/eda-notes.md). These figures describe the generator's assumptions.
+
+- **Target:** 1,522 of 50,000 leads convert (3.0%).
+- **Applicants:** 18 to 75 years old, mean 42. 14.2% are not employed, 56% have open credit and 11% have no disposable income.
+- **Loans:** the median is 7,300 EUR over 36 months.
+
+| Group | Conversion rate |
+|---|---|
+| All leads | 3.0% |
+| Debt conversion / overdraft replacement | 3.9% / 3.8% |
+| Journey / other purpose | 1.9% / 1.7% |
+| No disposable income | 0.3% |
+| Monthly payment above disposable income | 1.0% |
+| In probation / mini job | 2.0% / 0.9% |
+| Age 18 to 24 / 25 to 64 / 65 and older | 1.7% / 2.8 to 3.6% / 2.3% |
+
+**Comparing synthetic and real data:** notebook 02 can load a second dataset and scores the difference per column from 0 (same) to 1 (completely different). It uses the Kolmogorov-Smirnov statistic for numbers and the total variation distance for categories, because both are easy to read and need no binning. Below 0.10 counts as similar, from 0.20 as shifted; these limits are rules of thumb. As a test, two synthetic datasets with different seeds scored at most 0.01, and an income multiplied by 12 scored 0.91.
+
+### Model selection and training
+
+_Open._ Models are not decided. Candidates are listed under [Several models](#3-several-models).
+
+The generator notebook contains one quick check, which is not a project result. A gradient boosting model was trained on the first 80% of the year and tested on the last 20%, because a model in use also predicts later leads from earlier ones.
+
+| Synthetic data, seed 42 | ROC AUC | PR AUC |
+|---|---|---|
+| Random guessing | 0.50 | 0.03 |
+| Gradient boosting, default settings | 0.64 | 0.04 |
+| Noise-free signal (roughly the best possible) | 0.70 | 0.07 |
+
+The model finds part of the signal that was put in, and the low ceiling comes from the noise. The [journal](journal/2026-11-01.md) gives 0.65 and 0.69; those are from before the age fix.
+
+### Optimization
+
+_Open._ To collect: what was tuned, how, on which validation data, and the scores before and after.
+
+### Error analysis
+
+_Open._ To collect: which leads are misjudged, in which groups, and the likely reasons.
+
+### Test and evaluation
+
+_Open._ Decided so far: hit rate, calibration (do predicted probabilities match real frequencies?) and ranking quality (are the best leads at the top?). Not decided: what exactly "hit rate" means here.
+
+## 3. Several models
+
+_Open._ Candidates, not decisions:
+
+- Logistic regression
+- Gradient boosting
+- Tabular MLP (a neural network for table data)
+
+To collect: the baseline and why it was chosen, all models on the same split with the same measures, and which were trained from scratch or fine-tuned in which variants.
+
+## 4. Explainable AI
+
+_Open._ The criteria name LIME, Shapley values and LIT, and ask for an own interpretation.
+
+Useful for later: on synthetic data the true drivers are known (affordability, need, purpose, employment). This makes it possible to check whether an explanation method finds them, before trusting it on real data.
+
+## 5. Presentation
+
+_Open._ There are 20 minutes, so it shows only the main facts, such as the decisions and the dataset. The criteria say about 5 minutes per person plus at least 5 minutes of discussion. Slides go to [presentations/](presentations/).
