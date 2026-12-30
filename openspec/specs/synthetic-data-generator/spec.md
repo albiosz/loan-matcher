@@ -40,7 +40,7 @@ The generator SHALL expose the random seed, number of rows, target conversion ra
 - **THEN** the data differs but keeps the same schema and approximately the same conversion rate
 
 ### Requirement: Units and field semantics are stated
-The generator documentation SHALL state its assumed units and field semantics: money in EUR per month, durations in months, age in years, flags as 0/1, `main_income` as the first applicant's net income, `other_income` as all remaining income, `disposable_income` as incomes minus total expenses minus open credit installments, and `employment_duration` of 0 as not currently employed.
+The generator documentation SHALL state its assumed units and field semantics: money in EUR per month, durations in months, age in years, flags as 0/1, the target `deducted` as true/false, `main_income` as the first applicant's net income, `other_income` as all remaining income, `disposable_income` as incomes minus total expenses minus open credit installments, and `employment_duration` of 0 as not currently employed.
 
 #### Scenario: Disposable income identity
 - **WHEN** any row is checked
@@ -130,7 +130,7 @@ The generator SHALL calibrate the outcome so the overall conversion rate matches
 
 #### Scenario: Default rate
 - **WHEN** the generator runs with default settings
-- **THEN** the share of rows with `deducted` equal to 1 is within 0.3 percentage points of 3%
+- **THEN** the share of rows with `deducted` equal to true is within 0.3 percentage points of 3%
 
 #### Scenario: Outcome stays uncertain
 - **WHEN** a model is trained on the generated data
