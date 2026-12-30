@@ -171,3 +171,10 @@ The generator SHALL be the only place that creates synthetic data, and analysis 
 #### Scenario: Assumptions reviewed
 - **WHEN** real data becomes available
 - **THEN** the unit assumptions, conversion rate and purpose distribution are compared with it and the specification is updated where they differ
+
+### Requirement: Ages do not pile up at the limits
+The generator SHALL draw applicant ages between 18 and 75 and MUST NOT move ages outside that range to the nearest limit.
+
+#### Scenario: Youngest and oldest applicants
+- **WHEN** applicants are counted by age
+- **THEN** the counts at 18 and at 75 are in line with those of the neighboring ages
