@@ -11,8 +11,9 @@ To change the structure or conventions, use the `/opsx:*` commands instead of ed
 
 ## Keep the report material up to date
 
-`docs/report.md` collects what matters for the graded report. When your work adds or changes a decision, data, a model, a result or a lesson that a [grading criterion](docs/project/requirements.md#grading-criteria) asks about, update it in the same pull request:
+`docs/report.md` collects what matters for the graded report. When your work adds or changes a decision, data, a model, a result or a lesson that a [grading criterion](docs/project/requirements.md#grading-criteria) asks about, update it in the same pull request. Do this without being asked: the author should not have to think about it.
 
+- When the author chooses something, such as a model, write a record in `docs/decisions/` with the reason and the alternatives, and add the choice to `docs/report.md`. If the author gave no reason, ask for it once and mark it as open until then.
 - Say what was done and why, briefly, and link to the source.
 - Replace outdated statements and figures instead of adding to them.
 - Never invent results or personal opinions. Label results on synthetic data.

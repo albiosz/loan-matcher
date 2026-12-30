@@ -9,6 +9,9 @@ context: |
 
 # Per-artifact rules (optional)
 # Add custom rules for specific artifacts.
+rules:
+  tasks:
+    - If the change affects something a grading criterion in docs/project/requirements.md asks about (such as a decision, data, a model, a result or a lesson), include a task to update docs/report.md; otherwise leave it out
 # Example:
 #   rules:
 #     proposal:

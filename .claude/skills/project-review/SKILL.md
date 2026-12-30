@@ -32,6 +32,7 @@ Then check what the diff adds or changes:
 - Files in `notebooks/examples/` are not modified in place.
 - New folders, decision records and journal entries follow the layout and naming rules.
 - A change to structure or conventions comes with an OpenSpec change.
+- A change that adds or alters a decision, data, a model, a result or a lesson that a grading criterion in `docs/project/requirements.md` asks about also updates `docs/report.md`, with the reason for any choice.
 - Everything is written in English.
 
 **Notebooks**

@@ -9,6 +9,14 @@
 - **WHEN** a change adds or alters a decision, a dataset, a model, a result or a lesson that a grading criterion asks about
 - **THEN** the same change updates `docs/report.md`
 
+#### Scenario: Model chosen
+- **WHEN** the author chooses a model
+- **THEN** the choice, its reason and the alternatives are recorded in `docs/decisions/` and added to `docs/report.md` without a separate request
+
+#### Scenario: Update forgotten
+- **WHEN** a pull request changes something a grading criterion asks about but not `docs/report.md`
+- **THEN** the pull request review reports it
+
 #### Scenario: Work that does not matter for the report
 - **WHEN** a change only affects tooling or wording
 - **THEN** `docs/report.md` stays unchanged
