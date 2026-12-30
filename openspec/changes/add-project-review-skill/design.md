@@ -24,6 +24,8 @@ The workflow from `add-automatic-pr-review` runs Anthropic's `code-review` plugi
 
 **The workflow decides whether to review.** It looks for an earlier summary from Claude before starting Claude, so later pushes cost nothing. The plugin left this check to the model.
 
+**`/review` comments start another review.** The same job also listens to `issue_comment`, limited to owners, members and collaborators. Runs started by a comment do not appear among the pull request's checks, so the job reacts to the comment instead: 👀 at the start, 😕 if no summary was posted. This needs `pull-requests: write` for the job token. Alternatives: `@claude review`, which reads like a general assistant that is not set up here, and a label, which is less discoverable and has to be removed each time.
+
 **Subagents stay in the foreground**, because of [claude-code-action#1646](https://github.com/anthropics/claude-code-action/issues/1646).
 
 ## Risks / Trade-offs
@@ -31,7 +33,7 @@ The workflow from `add-automatic-pr-review` runs Anthropic's `code-review` plugi
 - [A pull request could change the skill that reviews it] → The action takes `.claude/` from the base branch. Changes to the skill therefore only apply after merging.
 - [Rules in the skill drift from the specs] → The skill reads the specs on each run and gives them precedence.
 - [Reviews take longer and use more of the subscription than the plugin did] → One review per pull request, `medium` effort, 30-minute timeout.
-- [Later pushes are not reviewed] → Accepted; run the skill locally, or delete the summary and re-run the job.
+- [Later pushes are not reviewed] → Accepted; comment `/review` or run the skill locally.
 
 ## Migration Plan
 

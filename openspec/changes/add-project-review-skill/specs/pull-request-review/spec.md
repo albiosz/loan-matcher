@@ -15,11 +15,11 @@ Each pull request from a branch of this repository SHALL be reviewed automatical
 
 #### Scenario: Push after a review
 - **WHEN** commits are pushed to a pull request that already has a review summary
-- **THEN** no further review runs
+- **THEN** no further review runs automatically
 
 #### Scenario: Draft
 - **WHEN** a pull request is a draft
-- **THEN** it is not reviewed until it is marked ready for review
+- **THEN** it is not reviewed until it is marked ready for review or a review is requested
 
 #### Scenario: Pull request from a fork
 - **WHEN** a pull request comes from a fork
@@ -30,6 +30,21 @@ Each pull request from a branch of this repository SHALL be reviewed automatical
 - **THEN** the run shows a warning that no review was posted
 
 ## ADDED Requirements
+
+### Requirement: Review on request
+A maintainer SHALL be able to start a review of an open pull request by commenting `/review` on it, even if it was reviewed before or is a draft. The request SHALL get a visible sign that the review started, and one if it ended without a result.
+
+#### Scenario: New review after changes
+- **WHEN** a maintainer comments `/review` on a pull request that was already reviewed
+- **THEN** a new review of its current state runs and posts a new summary, without repeating inline comments that are already there
+
+#### Scenario: Other people
+- **WHEN** someone who is not an owner, member or collaborator comments `/review`
+- **THEN** no review runs
+
+#### Scenario: Requested review fails
+- **WHEN** a requested review ends without posting a summary
+- **THEN** the `/review` comment gets a reaction that shows it
 
 ### Requirement: Review skill extends the built-in review
 The repository SHALL contain a review skill that uses Claude Code's built-in code review to find bugs and additionally checks the rules in `openspec/specs/`, the notebook conventions, data privacy and modeling mistakes such as data leakage. Findings that break a project rule SHALL name the file that contains the rule. Where the skill and a spec disagree, the spec SHALL take precedence.

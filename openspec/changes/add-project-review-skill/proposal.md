@@ -8,9 +8,10 @@ The automatic review finds bugs but misses this project's own rules. In a test p
 
 - Add the project skill `/project-review`. It runs Claude Code's built-in `/code-review` and then checks the project's rules: specs, notebooks, data privacy and modeling mistakes such as leakage.
 - The GitHub workflow runs this skill instead of the `code-review` plugin.
+- A maintainer can start another review by commenting `/review` on the pull request.
 - The workflow checks for an earlier review before it starts Claude, and every completed review ends with a summary comment.
 
-Out of scope: blocking merges, automatic fixes, and reviewing every push.
+Out of scope: blocking merges, automatic fixes, reviewing every push, and answering other comments to Claude.
 
 ## Capabilities
 

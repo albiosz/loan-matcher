@@ -2,7 +2,7 @@
 name: project-review
 description: Review a pull request, branch or local changes in loan-matcher. Runs Claude Code's built-in /code-review for bugs, then checks the project's own rules (OpenSpec specs, notebooks, data privacy, data leakage). Use for any review in this repository, and in CI for pull requests.
 argument-hint: "[PR number | branch range] [--comment]"
-allowed-tools: Skill(code-review), Skill(code-review *), Read, Grep, Glob, Bash(git diff *), Bash(git log *), Bash(gh pr view *), Bash(gh pr diff *), Bash(gh pr comment *), mcp__github_inline_comment__create_inline_comment
+allowed-tools: Skill(code-review), Skill(code-review *), Read, Grep, Glob, Bash(git diff *), Bash(git log *), Bash(gh pr view *), Bash(gh pr diff *), Bash(gh pr comment *), Bash(gh api --paginate repos/albiosz/loan-matcher/pulls/*/comments), mcp__github_inline_comment__create_inline_comment
 ---
 
 # Project review
@@ -64,8 +64,9 @@ Merge duplicates. Order: bugs, leakage and privacy first, then broken project ru
 Without `--comment`, list the findings in your reply as `file:line`, the problem, and the fix.
 
 With `--comment`:
-1. Post one inline comment per finding with `mcp__github_inline_comment__create_inline_comment` and `confirmed: true`. State the problem, why it matters (for a rule, name its file) and the fix. Add a suggestion block only if it fixes the problem completely. If that tool is not available, put the findings in the summary instead.
-2. Always finish with exactly one summary, posted with `gh pr comment <number> --body "..."`, even when there are no findings:
+1. Read Claude's earlier inline comments with `gh api --paginate repos/albiosz/loan-matcher/pulls/<number>/comments`. Do not post a finding again that is already there; if it still applies, list it in the summary as still open.
+2. Post one inline comment per finding with `mcp__github_inline_comment__create_inline_comment` and `confirmed: true`. State the problem, why it matters (for a rule, name its file) and the fix. Add a suggestion block only if it fixes the problem completely. If that tool is not available, put the findings in the summary instead.
+3. Always finish with exactly one summary, posted with `gh pr comment <number> --body "..."`, even when there are no findings:
 
 ```markdown
 ## Code review
