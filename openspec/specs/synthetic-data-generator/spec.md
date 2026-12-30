@@ -40,7 +40,7 @@ The generator SHALL expose the random seed, number of rows, target conversion ra
 - **THEN** the data differs but keeps the same schema and approximately the same conversion rate
 
 ### Requirement: Units and field semantics are stated
-The generator documentation SHALL state its assumed units and field semantics: money in EUR per month, durations in months, age in years, flags as 0/1, the target `deducted` as true/false, `main_income` as the first applicant's net income, `other_income` as all remaining income, `disposable_income` as incomes minus total expenses minus open credit installments, and `employment_duration` of 0 as not currently employed.
+The generator documentation SHALL state its assumed units and field semantics: money in EUR per month, durations in months, age in years, flags and the target `deducted` as true/false, `main_income` as the first applicant's net income, `other_income` as all remaining income, `disposable_income` as incomes minus total expenses minus open credit installments, and `employment_duration` of 0 as not currently employed.
 
 #### Scenario: Disposable income identity
 - **WHEN** any row is checked
@@ -62,10 +62,10 @@ The generator documentation SHALL state its assumed units and field semantics: m
 - **THEN** the run fails with a purpose mismatch
 
 ### Requirement: Applicant and household plausibility
-Generated records SHALL be internally plausible: applicants are at least 18 years old, `relationship_between_applicants` is present only when `two_applicants` is 1, and employment and residence durations do not exceed what the applicant's age allows.
+Generated records SHALL be internally plausible: applicants are at least 18 years old, `relationship_between_applicants` is present only when `two_applicants` is true, and employment and residence durations do not exceed what the applicant's age allows.
 
 #### Scenario: Single applicant
-- **WHEN** `two_applicants` is 0
+- **WHEN** `two_applicants` is false
 - **THEN** `relationship_between_applicants` is empty
 
 #### Scenario: Tenure bounded by age
@@ -77,18 +77,18 @@ Generated records SHALL be internally plausible: applicants are at least 18 year
 - **THEN** the applicant is 63 or older
 
 ### Requirement: Mini jobs and regular employment
-`mini_job` SHALL be 1 only for applicants whose occupation is not a regular job (`pensioner`, `student`, `pupil`, `unemployed`, `housewife`, `conscript`), and `in_probation` SHALL be 1 only for employed applicants. Applicants on leave (`parent_employee`, `parent_worker`), on short-time work or on sick pay count as employed, because their employment continues.
+`mini_job` SHALL be true only for applicants whose occupation is not a regular job (`pensioner`, `student`, `pupil`, `unemployed`, `housewife`, `conscript`), and `in_probation` SHALL be true only for employed applicants. Applicants on leave (`parent_employee`, `parent_worker`), on short-time work or on sick pay count as employed, because their employment continues.
 
 #### Scenario: Mini job with regular occupation
 - **WHEN** the occupation is any other documented value
-- **THEN** `mini_job` is 0 and `employment_duration`, if not missing, is at least 1
+- **THEN** `mini_job` is false and `employment_duration`, if not missing, is at least 1
 
 #### Scenario: Probation without employment
 - **WHEN** `employment_duration` is 0
-- **THEN** `in_probation` is 0
+- **THEN** `in_probation` is false
 
 #### Scenario: Mini job counts as employment
-- **WHEN** `mini_job` is 1
+- **WHEN** `mini_job` is true
 - **THEN** `employment_duration` is at least 1
 
 ### Requirement: Time of leads
@@ -207,11 +207,11 @@ Occupations and education levels tied to a stage of life SHALL only be given to 
 
 #### Scenario: Inherently fixed-term work
 - **WHEN** a row has occupation `apprentice`, `seasonal_worker` or `time_soldier`
-- **THEN** `temporary_job` is 1
+- **THEN** `temporary_job` is true
 
 #### Scenario: No fixed term or probation
 - **WHEN** a row has a self-employed occupation, `manager_selfemployed` or `upper_official`
-- **THEN** `temporary_job` and `in_probation` are 0
+- **THEN** `temporary_job` and `in_probation` are false
 
 ### Requirement: Household values follow the data dictionary
 `relationship_between_applicants`, `living_arrangements` and `education` SHALL only take values from their lists in the data dictionary, spelled exactly as listed there, and the generator MUST fail if one of its own lists differs. The generator documentation SHALL state that shares, housing costs and income effects are assumptions.
