@@ -23,9 +23,12 @@ After cloning, install the notebook output filter once: see [Stripping outputs](
 
 ## Pull request reviews
 
-[claude-code-review.yml](.github/workflows/claude-code-review.yml) reviews each pull request with Anthropic's [`code-review`](https://github.com/anthropics/claude-plugins-official/tree/main/plugins/code-review) plugin and comments on the pull request. It only comments: it does not approve, block or change code. Drafts, pull requests from forks and changes it judges trivial are skipped, and a pull request that already has a comment from Claude is not reviewed again.
+The skill [`/project-review`](.claude/skills/project-review/SKILL.md) extends Claude Code's built-in `/code-review`: it looks for bugs and then checks this project's own rules, such as the specs, notebook conventions, data privacy and data leakage. Change the rules in that file.
 
-It needs the [Claude GitHub App](https://github.com/apps/claude) on this repository and an Actions secret named `CLAUDE_CODE_OAUTH_TOKEN`, created with `claude setup-token`. Reviews count toward the usage limits of that Claude subscription. Never commit the token.
+- **On GitHub:** [claude-code-review.yml](.github/workflows/claude-code-review.yml) runs it once for each pull request and posts comments. It does not approve, block or change code. Drafts and pull requests from forks are skipped. To get a new review, delete Claude's "Code review" summary comment and re-run the job.
+- **Locally:** run `/project-review` in Claude Code for the current branch, or `/project-review 12` for pull request 12. Add `--comment` to post the result there.
+
+The GitHub review uses the skill from `main`, so changes to the skill apply after they are merged. It needs the [Claude GitHub App](https://github.com/apps/claude) on this repository and an Actions secret named `CLAUDE_CODE_OAUTH_TOKEN`, created with `claude setup-token`. Reviews count toward the usage limits of that Claude subscription. Never commit the token.
 
 ## Language
 

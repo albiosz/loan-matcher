@@ -1,6 +1,6 @@
 name: Claude Code Review
 
-# Runs Anthropic's official code-review plugin on every pull request.
+# Runs the project's own review skill (.claude/skills/project-review) on every pull request.
 # Setup and behavior: see "Pull request reviews" in README.md.
 
 on:
@@ -24,36 +24,48 @@ jobs:
       issues: read
       id-token: write # needed to authenticate as the Claude GitHub App
     env:
-      # The plugin works with subagents. In the background, the run ends before they report
+      # The review works with subagents. In the background, the run ends before they report
       # and no review is posted (anthropics/claude-code-action#1646).
       CLAUDE_CODE_DISABLE_BACKGROUND_TASKS: "1"
+      # Lists the ids of the review summaries that Claude has posted on this pull request.
+      LIST_REVIEWS: >-
+        gh api --paginate repos/${{ github.repository }}/issues/${{ github.event.pull_request.number }}/comments
+        --jq '.[] | select(.user.login == "claude[bot]" and (.body | startswith("## Code review"))) | .id'
     steps:
-      - uses: actions/checkout@v6
-        with:
-          fetch-depth: 1
-
-      - uses: anthropics/claude-code-action@v1
-        with:
-          claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
-          plugin_marketplaces: "https://github.com/anthropics/claude-plugins-official.git"
-          plugins: "code-review@claude-plugins-official"
-          prompt: "/code-review:code-review --comment ${{ github.repository }}/pull/${{ github.event.pull_request.number }}"
-          # The inline comment tool only exists when it is named here. `gh pr comment` posts
-          # the summary when nothing is found.
-          claude_args: '--allowedTools "mcp__github_inline_comment__create_inline_comment,Bash(gh pr comment:*),Bash(gh pr diff:*),Bash(gh pr view:*)"'
-
-      # A run can succeed without posting anything, so make that visible.
-      - name: Check that Claude commented
+      # One review per pull request: later pushes stop here and cost nothing.
+      - name: Look for an earlier review
+        id: earlier
         env:
           GH_TOKEN: ${{ github.token }}
-          REPO: ${{ github.repository }}
-          PR: ${{ github.event.pull_request.number }}
         run: |
-          count=0
-          for path in "issues/$PR/comments" "pulls/$PR/comments"; do
-            n=$(gh api --paginate "repos/$REPO/$path" --jq '.[] | select(.user.login == "claude[bot]") | .id' | wc -l)
-            count=$((count + n))
-          done
-          if [ "$count" -eq 0 ]; then
-            echo "::warning title=No review posted::Claude left no comment. It either judged the change trivial or did not finish."
+          ids=$(eval "$LIST_REVIEWS")
+          if [ -n "$ids" ]; then
+            echo "found=true" >> "$GITHUB_OUTPUT"
+            echo "::notice title=Already reviewed::Delete Claude's review summary and re-run this job to get a new review."
+          fi
+
+      - uses: actions/checkout@v6
+        if: steps.earlier.outputs.found != 'true'
+        with:
+          fetch-depth: 0
+
+      # The action takes .claude/ and CLAUDE.md from the base branch, so a pull request
+      # cannot change the skill that reviews it.
+      - uses: anthropics/claude-code-action@v1
+        if: steps.earlier.outputs.found != 'true'
+        with:
+          claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          prompt: "/project-review ${{ github.event.pull_request.number }} --comment"
+          # The inline comment tool only exists when it is named here.
+          claude_args: '--allowedTools "mcp__github_inline_comment__create_inline_comment,Skill,Bash(gh pr comment:*),Bash(gh pr diff:*),Bash(gh pr view:*),Bash(git diff:*),Bash(git log:*)"'
+
+      # A run can succeed without posting anything, so make that visible.
+      - name: Check that Claude posted a review
+        if: steps.earlier.outputs.found != 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          ids=$(eval "$LIST_REVIEWS")
+          if [ -z "$ids" ]; then
+            echo "::warning title=No review posted::Claude left no review summary. The run did not finish, or it was skipped because the pull request changes this workflow."
           fi
