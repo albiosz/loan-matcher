@@ -7,7 +7,7 @@ The generator used invented values for `occupation_group` (such as `blue_collar`
 ## Decision
 
 - The four fields take exactly these values, under the names from the code, in snake_case like `loan_purpose`. They are listed in the [data dictionary](../data/data-dictionary.md#occupations).
-- The German labels are not used, because the whole project is in English. Three names stay Austrian terms because the code has no translation: `matura`, `genossenschaftswohnung` and `gemeindewohnung`.
+- The data does not contain the German labels, because the whole project is in English. They are kept as comments in notebook 01 and in the data dictionary, because some names, such as `self_employed1`, do not explain themselves. Three names stay Austrian terms because the code has no translation: `matura`, `genossenschaftswohnung` and `gemeindewohnung`.
 
 ## Consequence
 

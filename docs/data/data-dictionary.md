@@ -50,57 +50,57 @@ Values of `loan_purpose` (stored in the data as the snake_case code):
 
 Values of `occupation_group`: the fixed list the real application form accepts, under the names used in the company's code (stored in the data as the snake_case code):
 
-- `employee`: salaried employee
-- `civil_service_employee`: salaried employee in the public sector
-- `parent_employee`: salaried employee on (parental) leave
-- `employee_short_work`: salaried employee on short-time work
-- `employee_sick_pay`: salaried employee receiving sick pay
-- `employee_temp_agency`: salaried employee through a temporary work agency
-- `manager_employed`: employed managing director (including of their own company)
-- `worker`: manual worker
-- `parent_worker`: manual worker on (parental) leave
-- `apprentice`: apprentice
-- `seasonal_worker`: seasonal worker
-- `upper_official`: civil servant with tenure
-- `simple_official`: civil servant without tenure
-- `professional_soldier`: career soldier
-- `time_soldier`: fixed-term soldier
-- `self_employed3`: self-employed with a trade business
-- `self_employed1`: self-employed freelancer or professional
-- `manager_selfemployed`: shareholder or partner in a company
-- `pensioner`: pensioner
-- `student`: university student
-- `pupil`: school pupil
-- `conscript`: military or civilian service, voluntary social or ecological year
-- `unemployed`: unemployed, on social assistance or without employment
-- `housewife`: homemaker
+- `employee`: salaried employee (German label: Angestellte/r)
+- `civil_service_employee`: salaried employee in the public sector (German label: Angestellte/r (im öffent. Dienst))
+- `parent_employee`: salaried employee on (parental) leave (German label: Angestellte/r (in Karenz))
+- `employee_short_work`: salaried employee on short-time work (German label: Angestellte/r (in Kurzarbeit))
+- `employee_sick_pay`: salaried employee receiving sick pay (German label: Angestellte/r (Krankengeldempfänger))
+- `employee_temp_agency`: salaried employee through a temporary work agency (German label: Angestellte/r (über Zeitarbeitsfirma))
+- `manager_employed`: employed managing director (including of their own company) (German label: Angestellte/r Geschäftsführer/in (auch eig. GmbH))
+- `worker`: manual worker (German label: Arbeiter/in)
+- `parent_worker`: manual worker on (parental) leave (German label: Arbeiter/in (in Karenz))
+- `apprentice`: apprentice (German label: Lehrling)
+- `seasonal_worker`: seasonal worker (German label: Saisonbeschäftigte/r)
+- `upper_official`: civil servant with tenure (German label: Beamter/in (pragmatisiert))
+- `simple_official`: civil servant without tenure (German label: Beamter/in (nicht pragmatisiert))
+- `professional_soldier`: career soldier (German label: Berufssoldat/in)
+- `time_soldier`: fixed-term soldier (German label: Soldat/in auf Zeit)
+- `self_employed3`: self-employed with a trade business (German label: Selbst. Gewerbetreibende/r)
+- `self_employed1`: self-employed freelancer or professional (German label: Selbst. Freiberufler/in)
+- `manager_selfemployed`: shareholder or partner in a company (German label: Gesellschafter/in)
+- `pensioner`: pensioner (German label: Pensionist/in)
+- `student`: university student (German label: Student/in)
+- `pupil`: school pupil (German label: Schüler/in)
+- `conscript`: military or civilian service, voluntary social or ecological year (German label: Präsenzdienst/ Zivildienst/ FSJ / FÖJ)
+- `unemployed`: unemployed, on social assistance or without employment (German label: Arbeitslose/ Sozialhilfe/ ohne Beschäftigung)
+- `housewife`: homemaker (German label: Hausfrau/-mann)
 
 ## Relationships between applicants
 
 Values of `relationship_between_applicants`: the fixed list the real application form accepts, under the names used in the company's code (stored in the data as the snake_case code):
 
-- `spouse`: spouse
-- `partner`: unmarried partner
-- `other`: other relationship
+- `spouse`: spouse (German label: Ehepartner)
+- `partner`: unmarried partner (German label: Lebenspartner)
+- `other`: other relationship (German label: andere Beziehung)
 
 ## Living arrangements
 
 Values of `living_arrangements`: the fixed list the real application form accepts, under the names used in the company's code (stored in the data as the snake_case code):
 
-- `rent`: renting
-- `in_proprietary`: in their own property
-- `with_parents`: with their parents
-- `sublet`: subletting
-- `genossenschaftswohnung`: in a housing cooperative apartment
-- `gemeindewohnung`: in municipal housing
+- `rent`: renting (German label: zur Miete)
+- `in_proprietary`: in their own property (German label: im Wohneigentum)
+- `with_parents`: with their parents (German label: bei den Eltern)
+- `sublet`: subletting (German label: zur Untermiete)
+- `genossenschaftswohnung`: in a housing cooperative apartment (German label: in einer Genossenschaftswhg.)
+- `gemeindewohnung`: in municipal housing (German label: in einer Gemeindewohnung)
 
 ## Education levels
 
 Values of `education`: the fixed list the real application form accepts, under the names used in the company's code (stored in the data as the snake_case code):
 
-- `none`: no school-leaving qualification (a real value, not a missing one)
-- `compulsory_school`: compulsory schooling completed, or in an apprenticeship
-- `apprenticeship`: completed apprenticeship
-- `master_craftsman`: master craftsperson
-- `matura`: upper secondary school-leaving exam
-- `university`: university degree
+- `none`: no school-leaving qualification (a real value, not a missing one) (German label: ohne Schulabschluss)
+- `compulsory_school`: compulsory schooling completed, or in an apprenticeship (German label: Pflichtschulabschluss/in Lehre)
+- `apprenticeship`: completed apprenticeship (German label: abgeschlossene Lehre)
+- `master_craftsman`: master craftsperson (German label: Meister)
+- `matura`: upper secondary school-leaving exam (German label: Matura)
+- `university`: university degree (German label: Universitäts-/ Hochschulabschluss)
