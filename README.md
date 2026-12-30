@@ -19,7 +19,7 @@ Start with [docs/README.md](docs/README.md) for a map of the documentation.
 
 ## Setup
 
-After cloning, install the notebook output filter once: see [Stripping outputs](notebooks/README.md#stripping-outputs-nbstripout).
+Notebook outputs are stripped on commit by [`nbstripout`](https://github.com/kynan/nbstripout), a git filter that is not part of the clone. Install it once after cloning, and again if you move or recreate `.venv`: see [Stripping outputs](notebooks/README.md#stripping-outputs-nbstripout).
 
 ## Pull request reviews
 
