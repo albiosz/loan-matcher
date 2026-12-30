@@ -11,7 +11,7 @@ Fields: 25. Type and meaning columns are to be filled in once the dataset is ava
 | `loan_amount` | Loan | |  |
 | `loan_duration` | Loan | |  |
 | `loan_purpose` | Loan | categorical | What the loan is for. One of the values listed under [Loan purposes](#loan-purposes). |
-| `two_applicants` | Applicants | |  |
+| `two_applicants` | Applicants | boolean |  |
 | `relationship_between_applicants` | Applicants | categorical | How the second applicant is related to the first. Empty for a single applicant. One of the values listed under [Relationships between applicants](#relationships-between-applicants). |
 | `age` | Applicants | |  |
 | `main_income` | Income and expenses | |  |
@@ -26,9 +26,9 @@ Fields: 25. Type and meaning columns are to be filled in once the dataset is ava
 | `occupation_group` | Household and background | categorical | What the applicant does for a living. One of the values listed under [Occupations](#occupations). |
 | `education` | Household and background | categorical | Highest education. One of the values listed under [Education levels](#education-levels). |
 | `employment_duration` | Employment and residence | |  |
-| `temporary_job` | Employment and residence | |  |
-| `mini_job` | Employment and residence | |  |
-| `in_probation` | Employment and residence | |  |
+| `temporary_job` | Employment and residence | boolean |  |
+| `mini_job` | Employment and residence | boolean |  |
+| `in_probation` | Employment and residence | boolean |  |
 | `residence_duration` | Employment and residence | |  |
 
 ## Loan purposes
