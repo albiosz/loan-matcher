@@ -3,7 +3,7 @@
 | Folder | Contents |
 |---|---|
 | [project/](project/) | Brief, course requirements, timeline |
-| [data/](data/) | Data dictionary, EDA notes |
+| [data/](data/) | Data dictionary, EDA notes, public statistics behind the synthetic data |
 | [journal/](journal/) | Dated work log |
 | [decisions/](decisions/) | Short records of why choices were made |
 | [presentations/](presentations/) | Slides, source and exported PDF |
