@@ -1,7 +1,5 @@
 # 004 Data sources
 
-Date: 2026-12-30
-
 ## Context
 
 The company's real data is not accessible yet. Synthetic leads exist, and public loan datasets are available on Kaggle.

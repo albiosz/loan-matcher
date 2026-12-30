@@ -1,7 +1,5 @@
 # 001 Target definition
 
-Date: 2026-12-30
-
 ## Context
 
 The target was named `deducted_within_30_days` but never defined. The README equates "converts" with "is deducted", while `02_eda.ipynb` describes the target as the loan being paid out within 30 days. The data dictionary gives no meaning.
@@ -13,7 +11,7 @@ The target was named `deducted_within_30_days` but never defined. The README equ
 - **Three points in time are documented:** when the request was created, when the commission was received, and until when the data was observed.
 - **Open cases are not failures.** A case that has not matured yet has no label.
 
-## Assumptions (not confirmed)
+Assumed for now, not confirmed:
 
 - Without a time limit, a failure needs its own rule. Proposed: `deducted` is 1 when the commission was received, 0 only when the case ended for good without one (rejected or cancelled), and empty while the case is open.
 - The company system provides such a final status, and the date on which a case became "deducted". If there is no final status, failures cannot be told apart from open cases and this rule must be revisited.

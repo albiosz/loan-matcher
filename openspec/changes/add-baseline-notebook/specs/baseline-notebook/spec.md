@@ -69,7 +69,11 @@ The notebook SHALL compare logistic regression, gradient boosting and a tabular 
 - **THEN** one table shows the three models and the reference with the same measures on the same test set
 
 ### Requirement: Hit rate in context
-The notebook SHALL report the accuracy of each model next to the accuracy of always predicting 0, and the share of successes among the 10% of leads with the highest scores next to the overall conversion rate.
+The notebook SHALL report the accuracy of each model next to the accuracy of always predicting 0, and the share of successes among the 10% of leads with the highest scores next to the overall conversion rate. Leads tied at the 10% cut-off SHALL count proportionally, so the result does not depend on row order.
+
+#### Scenario: All scores equal
+- **WHEN** a model gives every lead the same score, as the reference does
+- **THEN** its success share in the top 10% equals the overall conversion rate
 
 #### Scenario: Model never predicts a success
 - **WHEN** a model's accuracy equals that of always predicting 0
