@@ -40,12 +40,13 @@ A loan lead is a request for a loan. The project predicts whether a lead convert
 | No time limit (the target was `deducted_within_30_days` before) | A late commission counts the same as an early one | Without a deadline, it is less clear when a lead has failed |
 | Open cases are not failures | Their outcome is not known yet; counting them as "no" would teach the model something wrong | They get no label. The dataset does not contain such cases yet |
 | Only features known at prediction time | Fields filled in later would leak the outcome and make scores look too good | When each field is recorded must be checked on the real data |
-| Occupation, education, living arrangements and relationship use the values of the real application form | Invented values would never occur in the real data | How common each value is and how it affects conversion are still assumptions |
+| Occupation, education, living arrangements and relationship use the values of the real application form | Invented values would never occur in the real data | How they affect conversion is still an assumption |
+| Base single columns on public statistics for Austria, weighted towards people who borrow | Company data is not used, and guesses could not be checked. The average Austrian is not a typical loan applicant | Shares and amounts have sources; relationships and conversion are still assumptions |
 | Synthetic data only tests the pipeline | Its patterns are assumptions, so a model can only find what was put in | No model is declared the winner on it |
 | Kaggle loan data is not a substitute | The question is about this company's leads | Conclusions wait for the company's data |
 | Do not judge by accuracy alone | Always predicting "no" is right 97% of the time | Hit rate, calibration and ranking quality are reported together |
 
-Sources: decisions [001](decisions/001-target-definition.md), [002](decisions/002-features-known-at-prediction.md), [003](decisions/003-baseline-models-and-evaluation.md), [004](decisions/004-data-sources.md), [005](decisions/005-form-values.md).
+Sources: decisions [001](decisions/001-target-definition.md), [002](decisions/002-features-known-at-prediction.md), [003](decisions/003-baseline-models-and-evaluation.md), [004](decisions/004-data-sources.md), [005](decisions/005-form-values.md), [006](decisions/006-public-statistics.md).
 
 ### Experience and self-reflection
 
@@ -95,7 +96,11 @@ _Open, only the author can write this:_
 
 **What makes the data trustworthy as a test:** the fields are checked against the data dictionary, a fixed seed gives identical data, other seeds also give about 3%, and built-in checks stop the notebook when a rule is broken.
 
-**Limits:** all relationships, amounts and shares are assumptions. Units (EUR per month, durations in months) must be confirmed on real data. Employment duration has small peaks at whole years, caused by how the generator limits it.
+**What the numbers are based on:** published figures for Austria, mainly from Statistik Austria and the Austrian National Bank (OeNB), listed with sources in [public-statistics.md](data/public-statistics.md). Each group counts by its size times how often it borrows. For example, tenants have unsecured loans more than twice as often as owners (30% and 12% of households), so they are more common among the leads than in the population. The notebook compares key figures with the published ones and stops if they drift apart.
+
+This changed the data clearly: the mean loan is now 19,000 EUR, and fewer applicants have open credit (40% instead of 56%). The age distribution hardly changed, so that guess was already close.
+
+**Limits:** the relationships between columns and the conversion are assumptions, and so are shares without a public source. The sources are from different years (2014 to 2025), and the loan amounts come from a single comparison portal. Units (EUR per month, durations in months) must be confirmed on real data. Employment duration has small peaks at whole years, caused by how the generator limits it.
 
 ### Preprocessing
 
@@ -105,21 +110,21 @@ _Open:_ handling of missing values, encoding, scaling and derived features for t
 
 ### Statistical analysis
 
-From [notebook 02](../notebooks/02_eda.ipynb), summarized in the [EDA notes](data/eda-notes.md). These figures describe the generator's assumptions.
+From [notebook 02](../notebooks/02_eda.ipynb), summarized in the [EDA notes](data/eda-notes.md). These figures describe the generator, not real leads.
 
-- **Target:** 1,477 of 50,000 leads convert (3.0%).
-- **Applicants:** 18 to 75 years old, mean 42. The most common occupations are `employee` (28%) and `worker` (25%). 11.3% are not employed, 56% have open credit and 9% have no disposable income.
-- **Loans:** the median is 7,300 EUR over 36 months.
+- **Target:** 1,482 of 50,000 leads convert (3.0%).
+- **Applicants:** 18 to 75 years old, mean 42. The most common occupations are `worker` (32%) and `employee` (28%). 16.2% are not employed, 40% have open credit and 13% have no disposable income.
+- **Loans:** the median is 14,900 EUR over 48 months.
 
 | Group | Conversion rate |
 |---|---|
 | All leads | 3.0% |
-| Overdraft replacement / debt conversion | 4.5% / 3.6% |
-| Journey / other purpose | 2.1% / 1.9% |
-| No disposable income | 0.4% |
+| Overdraft replacement / debt conversion | 4.4% / 3.8% |
+| Journey / other purpose | 2.2% / 2.2% |
+| No disposable income | 0.2% |
 | Monthly payment above disposable income | 0.9% |
-| In probation / mini job | 1.0% / 0.8% |
-| Age 18 to 24 / 25 and older | 1.4% / 2.6 to 3.2% |
+| In probation / mini job | 1.4% / 1.1% |
+| Age 18 to 24 / 25 and older | 1.8% / 2.4 to 3.5% |
 
 **Comparing synthetic and real data:** notebook 02 can load a second dataset and scores the difference per column from 0 (same) to 1 (completely different). It uses the Kolmogorov-Smirnov statistic for numbers and the total variation distance for categories, because both are easy to read and need no binning. Below 0.10 counts as similar, from 0.20 as shifted; these limits are rules of thumb. As a test, two synthetic datasets with different seeds scored at most 0.01, and an income multiplied by 12 scored 0.93.
 
@@ -131,9 +136,9 @@ The generator notebook contains one quick check, which is not a project result. 
 
 | Synthetic data, seed 42 | ROC AUC | PR AUC |
 |---|---|---|
-| Random guessing | 0.500 | 0.027 |
-| Gradient boosting, default settings | 0.622 | 0.037 |
-| Noise-free signal (roughly the best possible) | 0.689 | 0.058 |
+| Random guessing | 0.500 | 0.031 |
+| Gradient boosting, default settings | 0.636 | 0.049 |
+| Noise-free signal (roughly the best possible) | 0.704 | 0.068 |
 
 The model finds part of the signal that was put in, and the low ceiling comes from the noise. The [journal](journal/2026-11-01.md) gives 0.65 and 0.69; those are from an earlier version of the generator.
 

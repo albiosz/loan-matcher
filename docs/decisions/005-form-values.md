@@ -13,6 +13,6 @@ The generator used invented values for `occupation_group` (such as `blue_collar`
 
 - **To check with the real data:** whether the export contains these names, and in which case. If it contains the German labels or uppercase names, they must be mapped when it is loaded.
 - The generator stops if one of its lists differs from the data dictionary.
-- Only the lists are known. How common each value is and its effect on income, expenses and conversion are assumptions in [notebook 01](../../notebooks/01_synthetic_data.ipynb), to be corrected with real data.
+- Only the lists come from the form. How common the values are and typical incomes are based on [public statistics](../data/public-statistics.md) where they exist; the rest, including the effect on conversion, are assumptions in [notebook 01](../../notebooks/01_synthetic_data.ipynb), to be corrected with real data.
 - The form has one value for home ownership, so the data does not show whether a home is paid off.
-- Some values are rare (58 of 50,000 synthetic leads are `pupil`). Grouping similar ones can be decided during preprocessing.
+- Some values are rare (70 of 50,000 synthetic leads are `pupil`). Grouping similar ones can be decided during preprocessing.
