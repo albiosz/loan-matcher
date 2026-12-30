@@ -2,6 +2,36 @@
 
 The [generator](../../notebooks/01_synthetic_data.ipynb) is based on these published figures for Austria. None of them comes from the company. Why: [decision 006](../decisions/006-public-statistics.md). Figures were looked up on 2026-12-30.
 
+## Which data is used, and which is not
+
+- **Used as training and test data:** only synthetic leads, created by the generator.
+- **Used to set up the generator:**
+  - the published totals, shares and medians below (no records of individual people)
+  - the value lists of the real application form ([decision 005](../decisions/005-form-values.md))
+  - the author's knowledge of the business, such as the conversion rate of about 3%
+- **Not used:** customer records or statistics from the company, and Kaggle datasets ([decision 004](../decisions/004-data-sources.md)).
+
+## Publications
+
+| Publisher | Publication | Data from | Used for |
+|---|---|---|---|
+| OeNB (Austrian National Bank) | [Verschuldung der privaten Haushalte in Österreich][oenb-debt], special issue, June 2018, tables 5.3 and 9 | 2014 | Who borrows, loan purposes |
+| OeNB | [HFCS 2021: first results for Austria][hfcs], Report 2023/2, table 1 | 2021 | Residual debt |
+| European Central Bank | [HFCS: results from the 2023 wave][ecb], Statistics Paper 53, table 6 | 2023 | Share who borrow from age 75, comparison |
+| Statistik Austria | [Arbeitsmarkt 2025][labor] | 2024, 2025 | Net incomes, self-employed, fixed-term contracts |
+| Statistik Austria | [Wage tax statistics 2024][wage-tax], press release, 2025-12-17, table 2 | 2024 | Number of workers, employees, civil servants |
+| Statistik Austria | [Abgestimmte Erwerbsstatistik 2024][register], table 3.1 | 2024 | Number of unemployed |
+| Statistik Austria | [Annual personal income][income], web page | 2025 | Pensions |
+| Statistik Austria | [Bildung in Zahlen][education], press conference slides, 2025-04-29, slide 6 | latest year shown | Education |
+| Statistik Austria | [Wohnen 2024][housing] | 2024 | Housing, housing costs, length of tenancy |
+| WKO, with data from Statistik Austria | [Population by age and sex][pop] (Mikrozensus) | 2025 | Age |
+| ASB Schuldnerberatungen | [Richtsätze 2025][rates] | 2025 | Social assistance, limit for mini jobs |
+| Federal Chancellery | [Family allowance amounts][family] | 2025 | Income per child |
+| durchblicker (comparison portal) | [Press release on demand for consumer loans][portal], 2023-04-25 | 2022, 2023 | Mean loan amount, loan purposes |
+| durchblicker | [Press release on the fixed-cost survey][installments], 2025-08-01 | 2025 | Open credit, monthly installments |
+
+**Before citing a figure in the report, open the source and check it.** An AI tool (Claude) looked the figures up, so nobody has compared them with the originals by eye yet.
+
 ## People who borrow, not everyone
 
 A loan portal does not see the average Austrian. For each group, the generator therefore multiplies how many people it has by how often it borrows:
@@ -40,6 +70,40 @@ Source: [OeNB, special issue on household debt, table 5.3][oenb-debt] (household
 | `open_credit_residual_debt` | [Median 7,200 EUR for unsecured loans, 2021][hfcs] | Median of about 6,600 EUR |
 | `loan_amount` | [Mean of 19,000 EUR at a loan comparison portal, 2022][portal] | Mean of all leads |
 | `loan_purpose` | [Same portal, 2023][portal]: debt conversion one in six, used car 12%, furniture 9%, housing 9%. [Household survey 2014, table 9][oenb-debt]: living costs and other purchases 25.7%, renovation 21.7% | 17%, 12% and 9%; `modernization` 12% (between the sources); `other` 26% |
+
+## How the weights were calculated
+
+People or households times the share who borrow. The last column is the share among the groups listed; age limits, `with_parents` and missing values change it slightly in the final data.
+
+| Occupation | People (thousand) | Borrow | Product | Share |
+|---|---|---|---|---|
+| Employees | 2,440 | 23.2% | 566 | 38.0% |
+| Workers | 1,719 | 34.3% | 590 | 39.6% |
+| Contract staff in the public sector | 440 | 17.5% | 77 | 5.2% |
+| Civil servants, including soldiers | 126 | 17.5% | 22 | 1.5% |
+| Self-employed | 503.5 | 26.8% | 135 | 9.1% |
+| Unemployed | 318.5 | 31.7% ("other") | 101 | 6.8% |
+
+The other occupations (such as pensioners, students, apprentices and homemakers) are not weighted this way; their weights are assumptions.
+
+| Housing | Households | Borrow | Product | Share |
+|---|---|---|---|---|
+| Own property | 47.9% | 12.4% | 5.9 | 29.4% (then spread by age, assumed) |
+| Private rent | 19.4% | 30.4% | 5.9 | 29.2% |
+| Cooperative | 16.7% | 30.4% | 5.1 | 25.1% |
+| Municipal | 6.8% | 30.4% | 2.1 | 10.2% |
+| Other | 9.1% | 13.6% | 1.2 | 6.1% (half used for `sublet`, assumed) |
+
+| Education | People aged 25 to 64 | Borrow | Share |
+|---|---|---|---|
+| Compulsory school or none | 17.1% | 21.9% | 18.1% |
+| Apprenticeship, master craftsperson, vocational school | 46.0% | 21.9% | 48.7% |
+| Matura | 16.4% | 19.6% | 15.5% |
+| University | 20.4% | 17.9% | 17.7% |
+
+The source has one value of 30.4% for middle and higher school. It was split into 14% vocational school and 16.4% matura (assumed).
+
+Age works the same way, year by year: people of that age times the borrowing share, interpolated between the middles of the age groups. The values are in `POPULATION` and `BORROWING` in notebook 01.
 
 ## What stays an assumption
 

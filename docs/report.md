@@ -96,7 +96,21 @@ _Open, only the author can write this:_
 
 **What makes the data trustworthy as a test:** the fields are checked against the data dictionary, a fixed seed gives identical data, other seeds also give about 3%, and built-in checks stop the notebook when a rule is broken.
 
-**What the numbers are based on:** published figures for Austria, mainly from Statistik Austria and the Austrian National Bank (OeNB), listed with sources in [public-statistics.md](data/public-statistics.md). Each group counts by its size times how often it borrows. For example, tenants have unsecured loans more than twice as often as owners (30% and 12% of households), so they are more common among the leads than in the population. The notebook compares key figures with the published ones and stops if they drift apart.
+**What the numbers are based on:** published figures for Austria, mainly from Statistik Austria and the Austrian National Bank (OeNB), listed with sources and calculations in [public-statistics.md](data/public-statistics.md).
+
+| Data used | Source |
+|---|---|
+| Who borrows, by age, occupation, housing and education | OeNB household survey, 2014 |
+| Age, occupation, income, education, housing | Statistik Austria, 2024 and 2025 |
+| Residual debt | OeNB household survey, 2021 |
+| Loan amount and purposes, open credit, installments | Press releases of the comparison portal durchblicker, 2023 and 2025; purposes also OeNB, 2014 |
+| Social assistance, mini-job limit, family allowance | Official rates for 2025 |
+| Accepted values of occupation, education, living arrangements and relationship | Real application form |
+| Conversion rate of 3%, need and noise | Knowledge of the business |
+
+No records or statistics from the company and no Kaggle data are used. The published figures are totals, shares and medians, never records of people. They were looked up with an AI tool, so check them against the source before citing them.
+
+Each group counts by its size times how often it borrows. For example, tenants have unsecured loans more than twice as often as owners (30% and 12% of households), so they are more common among the leads than in the population. The notebook compares key figures with the published ones and stops if they drift apart.
 
 This changed the data clearly: the mean loan is now 19,000 EUR, and fewer applicants have open credit (40% instead of 56%). The age distribution hardly changed, so that guess was already close.
 
