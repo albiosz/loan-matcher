@@ -1,35 +1,37 @@
 # Data dictionary
 
 Record: `LeadConversionRecord` (one row per loan application).
-Fields: 25. Type and meaning columns are to be filled in once the dataset is available.
+Fields: 25. Empty meanings are to be filled in once the dataset is available.
+
+Types: integer (whole number), decimal (number that can have decimal places), boolean (true or false), datetime (date and time), categorical (one value from a fixed list). They describe the synthetic data and are to be checked against the real export.
 
 | Field | Group | Type | Meaning |
 |---|---|---|---|
-| `application_id` | Identifiers | |  |
-| `prediction_at` | Identifiers | |  |
+| `application_id` | Identifiers | integer |  |
+| `prediction_at` | Identifiers | datetime |  |
 | `deducted` | Target | boolean | **Target variable** (to predict). `true` = the commission was received, no matter how long it took. See [decision 001](../decisions/001-target-definition.md). |
-| `loan_amount` | Loan | |  |
-| `loan_duration` | Loan | |  |
+| `loan_amount` | Loan | decimal |  |
+| `loan_duration` | Loan | integer |  |
 | `loan_purpose` | Loan | categorical | What the loan is for. One of the values listed under [Loan purposes](#loan-purposes). |
 | `two_applicants` | Applicants | boolean |  |
 | `relationship_between_applicants` | Applicants | categorical | How the second applicant is related to the first. Empty for a single applicant. One of the values listed under [Relationships between applicants](#relationships-between-applicants). |
-| `age` | Applicants | |  |
-| `main_income` | Income and expenses | |  |
-| `other_income` | Income and expenses | |  |
-| `total_expenses` | Income and expenses | |  |
-| `disposable_income` | Income and expenses | |  |
-| `open_credit_count` | Existing credit | |  |
-| `open_credit_monthly_installments` | Existing credit | |  |
-| `open_credit_residual_debt` | Existing credit | |  |
-| `number_of_children` | Household and background | |  |
+| `age` | Applicants | integer |  |
+| `main_income` | Income and expenses | decimal |  |
+| `other_income` | Income and expenses | decimal |  |
+| `total_expenses` | Income and expenses | decimal |  |
+| `disposable_income` | Income and expenses | decimal |  |
+| `open_credit_count` | Existing credit | integer |  |
+| `open_credit_monthly_installments` | Existing credit | decimal |  |
+| `open_credit_residual_debt` | Existing credit | decimal |  |
+| `number_of_children` | Household and background | integer |  |
 | `living_arrangements` | Household and background | categorical | How the applicant lives. One of the values listed under [Living arrangements](#living-arrangements). |
 | `occupation_group` | Household and background | categorical | What the applicant does for a living. One of the values listed under [Occupations](#occupations). |
 | `education` | Household and background | categorical | Highest education. One of the values listed under [Education levels](#education-levels). |
-| `employment_duration` | Employment and residence | |  |
+| `employment_duration` | Employment and residence | integer |  |
 | `temporary_job` | Employment and residence | boolean |  |
 | `mini_job` | Employment and residence | boolean |  |
 | `in_probation` | Employment and residence | boolean |  |
-| `residence_duration` | Employment and residence | |  |
+| `residence_duration` | Employment and residence | integer |  |
 
 ## Loan purposes
 
