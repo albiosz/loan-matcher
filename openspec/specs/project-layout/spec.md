@@ -54,11 +54,15 @@ Datasets MUST NOT be committed to git. `data/` SHALL be git-ignored except for `
 - **THEN** a record `docs/decisions/NNN-title.md` states context, decision and consequence
 
 ### Requirement: Data dictionary
-`docs/data/data-dictionary.md` SHALL list every field of the dataset and identify the target variable.
+`docs/data/data-dictionary.md` SHALL list every field of the dataset with its data type and identify the target variable.
 
 #### Scenario: Looking up the target
 - **WHEN** a reader opens the data dictionary
 - **THEN** `deducted` is marked as the target variable
+
+#### Scenario: Looking up a type
+- **WHEN** a reader looks up any field
+- **THEN** its type is one of the types explained in the data dictionary
 
 ### Requirement: Folder index READMEs
 Each project folder (`notebooks/`, `notebooks/examples/`, `data/`, `docs/` and its subfolders) SHALL contain a README or index file stating its purpose, and `docs/README.md` SHALL map all docs subfolders.
