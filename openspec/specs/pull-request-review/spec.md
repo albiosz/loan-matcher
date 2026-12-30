@@ -2,7 +2,7 @@
 
 ## Purpose
 
-Defines the automatic review of pull requests: which ones are reviewed, what the review may do, and how its credentials are handled.
+Defines how pull requests are reviewed: the review skill and what it checks, when it runs (automatically, on request with `/review`, or locally), what it may do, and how its credentials are handled.
 
 ## Requirements
 
