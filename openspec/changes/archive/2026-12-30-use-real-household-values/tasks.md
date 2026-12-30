@@ -2,7 +2,7 @@
 
 ## 1. Data dictionary and generator
 
-- [x] 1.1 Add the three lists with translations to `docs/data/data-dictionary.md`; verify that they equal the lists given by the author, character by character
+- [x] 1.1 Add the three lists with explanations to `docs/data/data-dictionary.md`; verify that they equal the lists given by the author, name by name
 - [x] 1.2 Use the values in notebook 01, make education fit age and occupation, and add checks; verify a clean run and that a respelled value in each list stops it before the file is written
 
 ## 2. Exploration and documentation

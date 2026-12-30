@@ -15,15 +15,15 @@
 Occupations tied to a stage of life SHALL only be given to applicants of a fitting age, and employment fields SHALL fit the occupation.
 
 #### Scenario: Pupils and apprentices
-- **WHEN** a row has occupation `Schüler/in` or `Lehrling`
+- **WHEN** a row has occupation `pupil` or `apprentice`
 - **THEN** the applicant is at most 20 or 24 years old respectively, and `education` is not `university`
 
 #### Scenario: Inherently fixed-term work
-- **WHEN** a row has occupation `Lehrling`, `Saisonbeschäftigte/r` or `Soldat/in auf Zeit`
+- **WHEN** a row has occupation `apprentice`, `seasonal_worker` or `time_soldier`
 - **THEN** `temporary_job` is 1
 
 #### Scenario: No fixed term or probation
-- **WHEN** a row has a self-employed occupation, `Gesellschafter/in` or `Beamter/in (pragmatisiert)`
+- **WHEN** a row has a self-employed occupation, `manager_selfemployed` or `upper_official`
 - **THEN** `temporary_job` and `in_probation` are 0
 
 ## MODIFIED Requirements
@@ -40,11 +40,11 @@ Generated records SHALL be internally plausible: applicants are at least 18 year
 - **THEN** it does not exceed the months since the applicant turned 18, except that an employed applicant always has at least 1 month
 
 #### Scenario: Retirement follows age
-- **WHEN** a row has occupation `Pensionist/in`
+- **WHEN** a row has occupation `pensioner`
 - **THEN** the applicant is 63 or older
 
 ### Requirement: Mini jobs and regular employment
-`mini_job` SHALL be 1 only for applicants whose occupation is not a regular job (`Pensionist/in`, `Student/in`, `Schüler/in`, `Arbeitslose/ Sozialhilfe/ ohne Beschäftigung`, `Hausfrau/-mann`, `Präsenzdienst/ Zivildienst/ FSJ / FÖJ`), and `in_probation` SHALL be 1 only for employed applicants. Applicants on leave (`in Karenz`), on short-time work or on sick pay count as employed, because their employment continues.
+`mini_job` SHALL be 1 only for applicants whose occupation is not a regular job (`pensioner`, `student`, `pupil`, `unemployed`, `housewife`, `conscript`), and `in_probation` SHALL be 1 only for employed applicants. Applicants on leave (`parent_employee`, `parent_worker`), on short-time work or on sick pay count as employed, because their employment continues.
 
 #### Scenario: Mini job with regular occupation
 - **WHEN** the occupation is any other documented value

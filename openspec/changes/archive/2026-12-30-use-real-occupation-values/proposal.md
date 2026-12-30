@@ -2,11 +2,11 @@
 
 ## Why
 
-`occupation_group` has seven invented English groups (such as `blue_collar`). The real application form accepts a fixed list of 24 German values, which is publicly visible. With the invented groups, the pipeline is tested on categories that will never occur in the real export.
+`occupation_group` has seven invented groups (such as `blue_collar`). The real application form accepts a fixed list of 24 values. With the invented groups, the pipeline is tested on categories that will never occur in the real export.
 
 ## What Changes
 
-- The data dictionary lists the 24 accepted values of `occupation_group`, spelled exactly as in the form, each with an English translation.
+- The data dictionary lists the 24 accepted values of `occupation_group`, under the names used in the company's code, each with an explanation.
 - **BREAKING** The generator uses these values instead of the seven groups and stops if its list differs from the dictionary.
 - Age, employment, mini job, probation, fixed-term work, education and income fit the occupation, for example no employment for pupils without a mini job and no probation for the self-employed.
 - The EDA shows occupation as horizontal bars, because 24 long labels do not fit under a normal bar chart.

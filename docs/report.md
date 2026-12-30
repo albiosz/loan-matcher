@@ -108,7 +108,7 @@ _Open:_ handling of missing values, encoding, scaling and derived features for t
 From [notebook 02](../notebooks/02_eda.ipynb), summarized in the [EDA notes](data/eda-notes.md). These figures describe the generator's assumptions.
 
 - **Target:** 1,477 of 50,000 leads convert (3.0%).
-- **Applicants:** 18 to 75 years old, mean 42. The most common occupations are `Angestellte/r` (28%) and `Arbeiter/in` (25%). 11.3% are not employed, 56% have open credit and 9% have no disposable income.
+- **Applicants:** 18 to 75 years old, mean 42. The most common occupations are `employee` (28%) and `worker` (25%). 11.3% are not employed, 56% have open credit and 9% have no disposable income.
 - **Loans:** the median is 7,300 EUR over 36 months.
 
 | Group | Conversion rate |

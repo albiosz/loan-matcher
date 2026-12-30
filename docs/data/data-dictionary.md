@@ -48,59 +48,59 @@ Values of `loan_purpose` (stored in the data as the snake_case code):
 
 ## Occupations
 
-Values of `occupation_group`: the fixed list the real application form accepts (publicly visible). They are stored in the data exactly as written here, in German; the translations only explain them.
+Values of `occupation_group`: the fixed list the real application form accepts, under the names used in the company's code (stored in the data as the snake_case code):
 
-- `Angestellte/r`: salaried employee
-- `Angestellte/r (im öffent. Dienst)`: salaried employee in the public sector
-- `Angestellte/r (in Karenz)`: salaried employee on (parental) leave
-- `Angestellte/r (in Kurzarbeit)`: salaried employee on short-time work
-- `Angestellte/r (Krankengeldempfänger)`: salaried employee receiving sick pay
-- `Angestellte/r (über Zeitarbeitsfirma)`: salaried employee through a temporary work agency
-- `Angestellte/r Geschäftsführer/in (auch eig. GmbH)`: employed managing director (including of their own company)
-- `Arbeiter/in`: manual worker
-- `Arbeiter/in (in Karenz)`: manual worker on (parental) leave
-- `Lehrling`: apprentice
-- `Saisonbeschäftigte/r`: seasonal worker
-- `Beamter/in (pragmatisiert)`: civil servant with tenure
-- `Beamter/in (nicht pragmatisiert)`: civil servant without tenure
-- `Berufssoldat/in`: career soldier
-- `Soldat/in auf Zeit`: fixed-term soldier
-- `Selbst. Gewerbetreibende/r`: self-employed with a trade business
-- `Selbst. Freiberufler/in`: self-employed freelancer or professional
-- `Gesellschafter/in`: shareholder or partner in a company
-- `Pensionist/in`: pensioner
-- `Student/in`: university student
-- `Schüler/in`: school pupil
-- `Präsenzdienst/ Zivildienst/ FSJ / FÖJ`: military or civilian service, voluntary social or ecological year
-- `Arbeitslose/ Sozialhilfe/ ohne Beschäftigung`: unemployed, on social assistance or without employment
-- `Hausfrau/-mann`: homemaker
+- `employee`: salaried employee
+- `civil_service_employee`: salaried employee in the public sector
+- `parent_employee`: salaried employee on (parental) leave
+- `employee_short_work`: salaried employee on short-time work
+- `employee_sick_pay`: salaried employee receiving sick pay
+- `employee_temp_agency`: salaried employee through a temporary work agency
+- `manager_employed`: employed managing director (including of their own company)
+- `worker`: manual worker
+- `parent_worker`: manual worker on (parental) leave
+- `apprentice`: apprentice
+- `seasonal_worker`: seasonal worker
+- `upper_official`: civil servant with tenure
+- `simple_official`: civil servant without tenure
+- `professional_soldier`: career soldier
+- `time_soldier`: fixed-term soldier
+- `self_employed3`: self-employed with a trade business
+- `self_employed1`: self-employed freelancer or professional
+- `manager_selfemployed`: shareholder or partner in a company
+- `pensioner`: pensioner
+- `student`: university student
+- `pupil`: school pupil
+- `conscript`: military or civilian service, voluntary social or ecological year
+- `unemployed`: unemployed, on social assistance or without employment
+- `housewife`: homemaker
 
 ## Relationships between applicants
 
-Values of `relationship_between_applicants`: the fixed list the real application form accepts, stored exactly as written here.
+Values of `relationship_between_applicants`: the fixed list the real application form accepts, under the names used in the company's code (stored in the data as the snake_case code):
 
-- `Ehepartner`: spouse
-- `Lebenspartner`: unmarried partner
-- `andere Beziehung`: other relationship
+- `spouse`: spouse
+- `partner`: unmarried partner
+- `other`: other relationship
 
 ## Living arrangements
 
-Values of `living_arrangements`: the fixed list the real application form accepts, stored exactly as written here.
+Values of `living_arrangements`: the fixed list the real application form accepts, under the names used in the company's code (stored in the data as the snake_case code):
 
-- `zur Miete`: renting
-- `im Wohneigentum`: in their own property
-- `bei den Eltern`: with their parents
-- `zur Untermiete`: subletting
-- `in einer Genossenschaftswhg.`: in a housing cooperative apartment
-- `in einer Gemeindewohnung`: in municipal housing
+- `rent`: renting
+- `in_proprietary`: in their own property
+- `with_parents`: with their parents
+- `sublet`: subletting
+- `genossenschaftswohnung`: in a housing cooperative apartment
+- `gemeindewohnung`: in municipal housing
 
 ## Education levels
 
-Values of `education`: the fixed list the real application form accepts, stored exactly as written here.
+Values of `education`: the fixed list the real application form accepts, under the names used in the company's code (stored in the data as the snake_case code):
 
-- `ohne Schulabschluss`: no school-leaving qualification
-- `Pflichtschulabschluss/in Lehre`: compulsory schooling completed, or in an apprenticeship
-- `abgeschlossene Lehre`: completed apprenticeship
-- `Meister`: master craftsperson
-- `Matura`: upper secondary school-leaving exam
-- `Universitäts-/ Hochschulabschluss`: university degree
+- `none`: no school-leaving qualification (a real value, not a missing one)
+- `compulsory_school`: compulsory schooling completed, or in an apprenticeship
+- `apprenticeship`: completed apprenticeship
+- `master_craftsman`: master craftsperson
+- `matura`: upper secondary school-leaving exam
+- `university`: university degree

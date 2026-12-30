@@ -2,13 +2,13 @@
 
 ## Why
 
-`relationship_between_applicants`, `living_arrangements` and `education` still have invented English values. As with occupation, the real application form accepts fixed German lists, which are now known.
+`relationship_between_applicants`, `living_arrangements` and `education` still have invented values. As with occupation, the real application form accepts fixed lists, which are now known.
 
 ## What Changes
 
-- The data dictionary lists the accepted values of the three fields, spelled exactly as in the form, with English translations.
+- The data dictionary lists the accepted values of the three fields, under the names used in the company's code, each with an explanation.
 - **BREAKING** The generator uses these values and stops if its lists differ from the dictionary.
-- Education fits age and occupation, for example a degree only from 21 and at least `Matura` for university students.
+- Education fits age and occupation, for example a degree only from 21 and at least `matura` for university students.
 - The form has one value for home ownership. The generator still gives some owners a mortgage, which shows only in their expenses.
 - The EDA shows living arrangements and education as horizontal bars, and quoted figures are updated.
 

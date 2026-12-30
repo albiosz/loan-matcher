@@ -2,7 +2,7 @@
 
 ## 1. Data dictionary and generator
 
-- [x] 1.1 Add the 24 occupations with translations to `docs/data/data-dictionary.md`; verify that the list equals the one given by the author, character by character
+- [x] 1.1 Add the 24 occupations with explanations to `docs/data/data-dictionary.md`; verify that the list equals the one given by the author, name by name
 - [x] 1.2 Replace the seven groups in notebook 01 with one table of occupations and their assumptions, and make age, employment, education and income fit; verify that the notebook runs from a clean kernel
 - [x] 1.3 Add checks for the new scenarios to notebook 01; verify that a respelled occupation in the dictionary stops the run before the file is written
 
