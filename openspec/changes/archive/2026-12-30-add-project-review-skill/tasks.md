@@ -12,7 +12,7 @@
 
 ## 3. Check on GitHub
 
-- [ ] 3.1 After merging, open a test pull request with a planted bug and planted rule violations; verify that both kinds are reported, a summary is posted, and a later push does not start a second review, but a `/review` comment does
+- [x] 3.1 After merging, open a test pull request with a planted bug and planted rule violations; verify that both kinds are reported, a summary is posted, and a later push does not start a second review, but a `/review` comment does
 
 ## Workflow follow-up
 
