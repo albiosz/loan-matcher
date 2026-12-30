@@ -40,12 +40,12 @@ A loan lead is a request for a loan. The project predicts whether a lead convert
 | No time limit (the target was `deducted_within_30_days` before) | A late commission counts the same as an early one | Without a deadline, it is less clear when a lead has failed |
 | Open cases are not failures | Their outcome is not known yet; counting them as "no" would teach the model something wrong | They get no label. The dataset does not contain such cases yet |
 | Only features known at prediction time | Fields filled in later would leak the outcome and make scores look too good | When each field is recorded must be checked on the real data |
-| Occupation uses the 24 values of the real application form | Invented groups would never occur in the real data | How common each value is and how it affects conversion are still assumptions |
+| Occupation, education, living arrangements and relationship use the values of the real application form | Invented values would never occur in the real data | How common each value is and how it affects conversion are still assumptions |
 | Synthetic data only tests the pipeline | Its patterns are assumptions, so a model can only find what was put in | No model is declared the winner on it |
 | Kaggle loan data is not a substitute | The question is about this company's leads | Conclusions wait for the company's data |
 | Do not judge by accuracy alone | Always predicting "no" is right 97% of the time | Hit rate, calibration and ranking quality are reported together |
 
-Sources: decisions [001](decisions/001-target-definition.md), [002](decisions/002-features-known-at-prediction.md), [003](decisions/003-baseline-models-and-evaluation.md), [004](decisions/004-data-sources.md), [005](decisions/005-occupation-values.md).
+Sources: decisions [001](decisions/001-target-definition.md), [002](decisions/002-features-known-at-prediction.md), [003](decisions/003-baseline-models-and-evaluation.md), [004](decisions/004-data-sources.md), [005](decisions/005-form-values.md).
 
 ### Experience and self-reflection
 
@@ -80,7 +80,7 @@ _Open, only the author can write this:_
 
 **How it is generated** ([notebook 01](../notebooks/01_synthetic_data.ipynb), [specification](../openspec/specs/synthetic-data-generator/spec.md)): 50,000 leads over the year 2025, in four steps that build on each other.
 
-1. **Applicants and employment:** age (18 to 75) drives occupation, children, housing and time in the job. Occupation takes the 24 values of the real application form, and employment fits it: pupils have at most a mini job, seasonal work is always temporary, and people on leave still count as employed.
+1. **Applicants and employment:** age (18 to 75) drives occupation, children, housing and time in the job. Occupation, education, living arrangements and relationship take the values of the real application form. Employment and education fit the occupation: pupils have at most a mini job, seasonal work is always temporary, and people on leave still count as employed.
 2. **Income, expenses and existing credit:** income follows occupation, education and time in the job; expenses follow housing and household size. Disposable income is what remains after expenses and credit installments.
 3. **Loan:** the purpose sets the typical amount, income scales it, and the duration follows the amount.
 4. **Outcome:** a lead converts when two things come together.
@@ -107,19 +107,19 @@ _Open:_ handling of missing values, encoding, scaling and derived features for t
 
 From [notebook 02](../notebooks/02_eda.ipynb), summarized in the [EDA notes](data/eda-notes.md). These figures describe the generator's assumptions.
 
-- **Target:** 1,467 of 50,000 leads convert (2.9%).
-- **Applicants:** 18 to 75 years old, mean 42. The most common occupations are `Angestellte/r` (28%) and `Arbeiter/in` (25%). 11.7% are not employed, 57% have open credit and 9% have no disposable income.
+- **Target:** 1,477 of 50,000 leads convert (3.0%).
+- **Applicants:** 18 to 75 years old, mean 42. The most common occupations are `Angestellte/r` (28%) and `Arbeiter/in` (25%). 11.3% are not employed, 56% have open credit and 9% have no disposable income.
 - **Loans:** the median is 7,300 EUR over 36 months.
 
 | Group | Conversion rate |
 |---|---|
-| All leads | 2.9% |
-| Overdraft replacement / debt conversion | 4.0% / 3.7% |
-| Journey / motorbike | 2.0% / 1.8% |
-| No disposable income | 0.3% |
-| Monthly payment above disposable income | 0.7% |
-| In probation / mini job | 1.3% / 1.6% |
-| Age 18 to 24 / 25 and older | 1.7% / 2.8 to 3.2% |
+| All leads | 3.0% |
+| Overdraft replacement / debt conversion | 4.5% / 3.6% |
+| Journey / other purpose | 2.1% / 1.9% |
+| No disposable income | 0.4% |
+| Monthly payment above disposable income | 0.9% |
+| In probation / mini job | 1.0% / 0.8% |
+| Age 18 to 24 / 25 and older | 1.4% / 2.6 to 3.2% |
 
 **Comparing synthetic and real data:** notebook 02 can load a second dataset and scores the difference per column from 0 (same) to 1 (completely different). It uses the Kolmogorov-Smirnov statistic for numbers and the total variation distance for categories, because both are easy to read and need no binning. Below 0.10 counts as similar, from 0.20 as shifted; these limits are rules of thumb. As a test, two synthetic datasets with different seeds scored at most 0.01, and an income multiplied by 12 scored 0.93.
 
@@ -131,9 +131,9 @@ The generator notebook contains one quick check, which is not a project result. 
 
 | Synthetic data, seed 42 | ROC AUC | PR AUC |
 |---|---|---|
-| Random guessing | 0.500 | 0.029 |
-| Gradient boosting, default settings | 0.625 | 0.045 |
-| Noise-free signal (roughly the best possible) | 0.678 | 0.060 |
+| Random guessing | 0.500 | 0.027 |
+| Gradient boosting, default settings | 0.622 | 0.037 |
+| Noise-free signal (roughly the best possible) | 0.689 | 0.058 |
 
 The model finds part of the signal that was put in, and the low ceiling comes from the noise. The [journal](journal/2026-11-01.md) gives 0.65 and 0.69; those are from an earlier version of the generator.
 
