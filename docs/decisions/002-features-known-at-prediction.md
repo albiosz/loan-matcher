@@ -10,6 +10,5 @@ Models use only features that were known at prediction time (`prediction_at`).
 
 ## Consequence
 
-- The data dictionary records for each field whether it is known at prediction time: `yes`, `no` or `assumed`.
-- The application fields start as `assumed`, because nobody has confirmed when the company records them. They must be confirmed on the real data.
-- Identifiers, the target, the commission date and the observation date are never features.
+- Before a field is used as a feature, it must be clear when it is recorded. Nobody has confirmed this for the application fields yet, so it must be checked on the real data.
+- Identifiers and the target are never features.

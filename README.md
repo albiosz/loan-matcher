@@ -1,6 +1,6 @@
 # loan-matcher
 
-Deep Learning course project: predict whether a loan lead converts (is deducted) within 30 days, based on application data such as loan details, income, existing credit and employment.
+Deep Learning course project: predict whether a loan lead converts (its commission is received), based on application data such as loan details, income, existing credit and employment.
 
 The notebooks are the main result.
 
