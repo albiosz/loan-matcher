@@ -9,8 +9,8 @@ What matters for the project report, ordered by the [grading criteria](project/r
 | Criterion | Points | Material so far |
 |---|---|---|
 | [Documentation](#1-documentation) | 7 | Pipeline overview, decisions and lessons; personal reflection open |
-| [ML pipeline](#2-ml-pipeline) | 14 | Data and analysis; training, optimization, error analysis and evaluation open |
-| [Several models](#3-several-models) | 7 | Models chosen and roadmap set; results open |
+| [ML pipeline](#2-ml-pipeline) | 14 | Data, analysis and baseline training; training of the networks, optimization, error analysis and final test open |
+| [Several models](#3-several-models) | 7 | Models chosen, baselines compared; networks open |
 | [Explainable AI](#4-explainable-ai) | 7 | Open |
 | [Presentation](#5-presentation) | 5 | Open |
 
@@ -27,9 +27,9 @@ A loan lead is a request for a loan. The project predicts whether a lead convert
 | 1. Define the target | Done, one rule open | [Decision 001](decisions/001-target-definition.md) |
 | 2. Get data | Synthetic data done, real data not accessible yet | [Notebook 01](../notebooks/01_synthetic_data.ipynb) |
 | 3. Explore the data | Done for synthetic data | [Notebook 02](../notebooks/02_eda.ipynb) |
-| 4. Preprocess, choose and train models | Preprocessing done, models chosen, training open | [Notebook 04](../notebooks/04_preprocessing.ipynb), [decision 003](decisions/003-baseline-models-and-evaluation.md), [roadmap](https://github.com/albiosz/loan-matcher/issues/25) |
+| 4. Preprocess, choose and train models | Preprocessing and baselines done, networks open | [Notebook 04](../notebooks/04_preprocessing.ipynb), [notebook 05](../notebooks/05_simple_baselines.ipynb), [decision 003](decisions/003-baseline-models-and-evaluation.md), [roadmap](https://github.com/albiosz/loan-matcher/issues/25) |
 | 5. Optimize | Open | |
-| 6. Test, evaluate, analyze errors | Metrics chosen, results open | [Notebook 03](../notebooks/03_choosing_metrics.ipynb), [decision 003](decisions/003-baseline-models-and-evaluation.md) |
+| 6. Test, evaluate, analyze errors | Metrics chosen, final test open | [Notebook 03](../notebooks/03_choosing_metrics.ipynb), [decision 003](decisions/003-baseline-models-and-evaluation.md) |
 | 7. Explain the results | Open | |
 
 ### Design decisions
@@ -155,7 +155,17 @@ From [notebook 02](../notebooks/02_eda.ipynb), summarized in the [EDA notes](dat
 
 ### Model selection and training
 
-The models are chosen, see [Several models](#3-several-models). _Open:_ training.
+The models are chosen, see [Several models](#3-several-models). The baselines are trained in [notebook 05](../notebooks/05_simple_baselines.ipynb), each with one setting and a few values. The setting with the best log loss on the validation part was kept. The rare class is not rebalanced.
+
+| Synthetic data, improvement in log loss | Setting | Training | Validation |
+|---|---|---|---|
+| Logistic regression | `C` = 0.01 / **0.1** / 1 | 2.8% / 3.7% / 4.0% | 2.7% / **3.2%** / 3.2% |
+| Random forest, 300 trees | at least 1 / 10 / **50** / 200 leads per leaf | 81.4% / 32.5% / 15.2% / 7.3% | -0.3% / 4.0% / **4.3%** / 3.9% |
+| Gradient boosting | **4** / 8 / 31 leaves per tree | 5.5% / 9.0% / 17.9% | **4.7%** / 4.5% / 3.6% |
+
+**Overfitting is the main risk:** with its default setting (one lead per leaf), the random forest is excellent on known leads and useless on new ones. Only 867 of the 30,000 training leads converted, so trees with much freedom learn noise.
+
+_Open:_ training of the networks.
 
 The generator notebook contains one quick check, which is not a project result. A gradient boosting model was trained on the first 80% of the year and tested on the last 20%, because a model in use also predicts later leads from earlier ones.
 
@@ -173,7 +183,9 @@ _Open._ To collect: what was tuned, how, on which validation data, and the score
 
 ### Error analysis
 
-_Open._ To collect: which leads are misjudged, in which groups, and the likely reasons.
+First finding from [notebook 05](../notebooks/05_simple_baselines.ipynb), synthetic data: logistic regression misjudges leads without disposable income. It gives them 1.7% on average, gradient boosting 0.4%, and 0.2% really converted. This is a threshold, and a linear model can only draw a gradual line. The pattern was built into the data on purpose.
+
+_Open:_ the full analysis in step 8. To collect: which leads are misjudged, in which groups, and the likely reasons.
 
 ### Test and evaluation
 
@@ -194,7 +206,9 @@ _Open._ To collect: which leads are misjudged, in which groups, and the likely r
 
 In brackets: 95% ranges. They are wide because the part has only 302 converting leads. In a trial, the noise-free signal of the generator reached an improvement of only about 5%, so small numbers are expected.
 
-_Open:_ results of the compared models and of the final test.
+**Comparing two models:** the ranges of two models may overlap although one is really better, because both are scored on the same leads. The difference is therefore measured on the same random redraws; if its range includes 0, there is no clear winner.
+
+Results of the baselines: [Several models](#3-several-models). _Open:_ results of the networks and of the final test.
 
 ## 3. Several models
 
@@ -210,7 +224,7 @@ Reasons, rejected alternatives (CatBoost, AdaBoost) and what is postponed (stack
 | Step | Expectation | Result |
 |---|---|---|
 | [1. Set up a fair comparison](https://github.com/albiosz/loan-matcher/issues/16) | Always "no" is 97% accurate, so accuracy does not help | Confirmed; log loss chosen as the main metric. Split, preprocessing and metrics are shared by all models |
-| [2. Simple baselines](https://github.com/albiosz/loan-matcher/issues/17) | Tree ensembles beat logistic regression | _Open_ |
+| [2. Simple baselines](https://github.com/albiosz/loan-matcher/issues/17) | Tree ensembles rank somewhat better than logistic regression | Partly confirmed: better log loss and ROC AUC, but not better in the top 10% |
 | [3. MLP](https://github.com/albiosz/loan-matcher/issues/18) | About the level of the baselines | _Open_ |
 | [4. MLP with piecewise linear encoding](https://github.com/albiosz/loan-matcher/issues/19) | Better than the plain MLP | _Open_ |
 | [5. FT-Transformer](https://github.com/albiosz/loan-matcher/issues/20) | Better than the plain MLP, slower to train | _Open_ |
@@ -219,7 +233,21 @@ Reasons, rejected alternatives (CatBoost, AdaBoost) and what is postponed (stack
 | [8. Final test and error analysis](https://github.com/albiosz/loan-matcher/issues/23) | Small differences between the best models | _Open_ |
 | [9. Explain the predictions](https://github.com/albiosz/loan-matcher/issues/24) | Affordability, employment and purpose matter most | _Open_ |
 
-_Open:_ all results.
+**Results of the baselines** ([notebook 05](../notebooks/05_simple_baselines.ipynb)), best setting each:
+
+| Synthetic data, validation part | Improvement in log loss | Precision, top 10% | Recall, top 10% | Average precision | ROC AUC |
+|---|---|---|---|---|---|
+| Average rate for every lead | 0% | 3.0% | 10% | 0.030 | 0.500 |
+| Logistic regression | 3.2% (2.0 to 4.7) | 6.5% (5.0 to 8.1) | 22% (17 to 27) | 0.056 | 0.653 |
+| Random forest | 4.3% (3.3 to 5.2) | 5.9% (4.5 to 7.3) | 20% (16 to 24) | 0.055 | 0.679 |
+| Gradient boosting | **4.7%** (3.8 to 5.5) | 6.2% (4.7 to 8.1) | 21% (16 to 26) | 0.053 | 0.677 |
+
+- **Difference in log loss improvement, in percentage points:** random forest minus logistic regression +1.1 (0.1 to 2.0), gradient boosting minus logistic regression +1.4 (0.4 to 2.4), gradient boosting minus random forest +0.4 (-0.1 to 0.9), so no clear winner between the two.
+- **Why the trees are better:** they recognize leads with little or no disposable income, which almost never convert. Those leads are not in the top 10% anyway, so precision and recall do not improve.
+- **The score to beat is 4.7%.** Little room is left: the generator's noise-free signal reached only about 5% in a trial.
+- The settings were chosen on the same leads that are scored here, so the scores are slightly too good. The expectation was written after a first trial, not before any run.
+
+_Open:_ results of the networks.
 
 ## 4. Explainable AI
 
