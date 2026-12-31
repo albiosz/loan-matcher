@@ -44,5 +44,6 @@ The filter command points at the Python interpreter that was active during `--in
 | [`01_synthetic_data.ipynb`](01_synthetic_data.ipynb) | Simulates leads with the data dictionary's schema and writes `data/synthetic_leads.csv`; stand-in until real data is available |
 | [`02_eda.ipynb`](02_eda.ipynb) | Explores a lead dataset (applicants, employment, income, loan, timing, conversion); set `COMPARE_PATH` to compare a second dataset, such as the real export, with verdicts per column |
 | [`03_choosing_metrics.ipynb`](03_choosing_metrics.ipynb) | Shows on an example model why accuracy misleads and why the project uses log loss plus precision and recall for the top 10% of leads |
+| [`04_preprocessing.ipynb`](04_preprocessing.ipynb) | Shows how gaps are filled, numbers scaled and categories turned into columns, the same way for all models |
 
-[`model_comparison.py`](model_comparison.py) holds the time split and the metrics that all model notebooks import.
+[`model_comparison.py`](model_comparison.py) holds the time split, the preprocessing and the metrics that all model notebooks import.
