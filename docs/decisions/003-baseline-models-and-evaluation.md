@@ -13,6 +13,7 @@ The project needs models to compare and measures to compare them with. The cours
 - **Main metric: log loss,** shown as the improvement over giving every lead the average rate. It decides between models, because it checks the probabilities themselves.
 - **Hit rate means precision and recall in the top 10%:** the 10% of leads with the highest probability count as "yes". This shows the practical use and is easy to present.
 - **In addition:** calibration (predicted against real rates), average precision and ROC AUC.
+- **Difference between two models:** both are scored on the same random redraws of the leads. If the 95% range of the difference includes 0, there is no clear winner. This is more precise than checking whether two separate ranges overlap (proposed by Claude, used from [notebook 05](../../notebooks/05_simple_baselines.ipynb) on).
 - **Same split for every model:** the oldest 60% of the leads for training, the next 20% for validation, the newest 20% only for the final test.
 
 Reasons: a simple model comes first as a reference. The two ensembles are known from the [course notebook](../../notebooks/examples/06_ensemble_learning_and_random_forests.ipynb). The transformer and the encoding come from an [article](../references/links.md) that inspired the project. With two networks and two encodings, it is visible whether a gain comes from the transformer or from the encoding.

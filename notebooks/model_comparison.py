@@ -1,6 +1,6 @@
 """Shared by all model notebooks: the same time split, preprocessing and metrics for every model.
 
-Notebook 03 explains the metrics, notebook 04 the preprocessing.
+Notebook 03 explains the metrics, notebook 04 the preprocessing, notebook 05 how two models are compared.
 """
 import numpy as np
 import pandas as pd
@@ -93,6 +93,27 @@ def evaluate(y, p, average_rate, n_boot=200, seed=0):
     draws = [rng.integers(0, len(y), len(y)) for _ in range(n_boot)]
     ranges = pd.DataFrame([metrics(ys[i], ps[i]) for i in draws]).quantile([0.025, 0.975])
     return pd.DataFrame({"value": metrics(y, p), "low": ranges.iloc[0], "high": ranges.iloc[1]})
+
+
+def loss_per_lead(y, p):
+    """The log loss of each single lead: the penalty explained in notebook 03."""
+    p = np.clip(np.asarray(p, float), 1e-6, 1 - 1e-6)   # as in `improvement`: never infinite
+    return -np.where(np.asarray(y, int) == 1, np.log(p), np.log(1 - p))
+
+
+def compare(y, p, p_other, average_rate, n_boot=1000, seed=0):
+    """How much higher the log loss improvement of `p` is than that of `p_other`, with a 95% range.
+
+    Both models are scored on the same random redraws of the leads. Luck that hits both cancels out, so this is more
+    precise than checking whether the two ranges from `evaluate` overlap. A range that includes 0 means: no clear difference.
+    """
+    y = np.asarray(y, int)
+    gain = loss_per_lead(y, p_other) - loss_per_lead(y, p)   # above 0 where `p` was better
+    reference = loss_per_lead(y, np.full(len(y), average_rate))
+    rng = np.random.default_rng(seed)
+    draws = [rng.integers(0, len(y), len(y)) for _ in range(n_boot)]
+    low, high = np.quantile([gain[i].mean() / reference[i].mean() for i in draws], [0.025, 0.975])
+    return pd.Series({"difference": gain.mean() / reference.mean(), "low": low, "high": high})
 
 
 def calibration_table(y, p, groups=10):
