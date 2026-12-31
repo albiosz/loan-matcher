@@ -48,7 +48,7 @@ A loan lead is a request for a loan. The project predicts whether a lead convert
 | Models give a probability per lead, not only yes or no | It says how likely a lead is to convert, which a yes or no hides | Probabilities must match real frequencies, so the rare class is not rebalanced |
 | Log loss as the main metric, precision and recall in the top 10% beside it; no accuracy | Always predicting "no" is right 97% of the time. Log loss checks the probabilities, precision and recall show the practical use | Models are compared by their improvement over giving every lead the average rate |
 
-Sources: decisions [001](decisions/001-target-definition.md), [002](decisions/002-features-known-at-prediction.md), [003](decisions/003-baseline-models-and-evaluation.md), [004](decisions/004-data-sources.md), [005](decisions/005-form-values.md), [006](decisions/006-public-statistics.md).
+Sources: decisions [001](decisions/001-target-definition.md), [002](decisions/002-features-known-at-prediction.md), [003](decisions/003-baseline-models-and-evaluation.md), [004](decisions/004-data-sources.md), [005](decisions/005-form-values.md), [006](decisions/006-public-statistics.md), [007](decisions/007-preprocessing.md).
 
 ### Experience and self-reflection
 
@@ -120,7 +120,7 @@ This changed the data clearly: the mean loan is now 19,000 EUR, and fewer applic
 
 ### Preprocessing
 
-The same for all models, learned from the training part only, because a model in use does not know later leads ([notebook 04](../notebooks/04_preprocessing.ipynb)). Identifiers and time are not used as features. The 22 features become 72 numeric columns.
+The same for all models, learned from the training part only, because a model in use does not know later leads ([notebook 04](../notebooks/04_preprocessing.ipynb), [decision 007](decisions/007-preprocessing.md)). Identifiers and time are not used as features. The 22 features become 72 numeric columns.
 
 | Step | How | Why |
 |---|---|---|
