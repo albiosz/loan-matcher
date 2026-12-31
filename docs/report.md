@@ -161,7 +161,7 @@ The models are chosen, see [Several models](#3-several-models). The baselines ar
 |---|---|---|---|
 | Logistic regression | `C` = 0.01 / **0.1** / 1 | 2.8% / 3.7% / 4.0% | 2.7% / **3.2%** / 3.2% |
 | Random forest, 300 trees | at least 1 / 10 / **50** / 200 leads per leaf | 81.4% / 32.5% / 15.2% / 7.3% | -0.3% / 4.0% / **4.3%** / 3.9% |
-| Gradient boosting | **4** / 8 / 31 leaves per tree | 5.5% / 9.0% / 17.9% | **4.7%** / 4.5% / 3.6% |
+| Gradient boosting | 2 / **4** / 8 / 31 leaves per tree | 4.6% / 5.5% / 9.0% / 17.9% | 4.4% / **4.7%** / 4.5% / 3.6% |
 
 **Overfitting is the main risk:** with its default setting (one lead per leaf), the random forest is excellent on known leads and useless on new ones. Only 867 of the 30,000 training leads converted, so trees with much freedom learn noise.
 
