@@ -1,12 +1,25 @@
-"""Shared by all model notebooks: the same time split and the same metrics for every model.
+"""Shared by all model notebooks: the same time split, preprocessing and metrics for every model.
 
-Notebook 03 explains the metrics step by step.
+Notebook 03 explains the metrics, notebook 04 the preprocessing.
 """
 import numpy as np
 import pandas as pd
+from sklearn.compose import ColumnTransformer
+from sklearn.impute import MissingIndicator, SimpleImputer
 from sklearn.metrics import average_precision_score, log_loss, roc_auc_score
+from sklearn.pipeline import make_pipeline
+from sklearn.preprocessing import OneHotEncoder, StandardScaler
 
 TOP_SHARE = 0.10   # share of leads counted as "yes": those with the highest probability (assumption)
+
+# The features. Not used: application_id and prediction_at (identifiers) and deducted (the target).
+NUMBERS = [
+    "loan_amount", "loan_duration", "age", "main_income", "other_income", "total_expenses", "disposable_income",
+    "open_credit_count", "open_credit_monthly_installments", "open_credit_residual_debt", "number_of_children",
+    "employment_duration", "residence_duration",
+]
+CATEGORIES = ["loan_purpose", "relationship_between_applicants", "living_arrangements", "occupation_group", "education"]
+FLAGS = ["two_applicants", "temporary_job", "mini_job", "in_probation"]   # already yes/no, used as they are
 
 
 def split_by_time(leads, train=0.60, validation=0.20):
@@ -17,6 +30,22 @@ def split_by_time(leads, train=0.60, validation=0.20):
     leads = leads.sort_values(["prediction_at", "application_id"]).reset_index(drop=True)
     a, b = round(len(leads) * train), round(len(leads) * (train + validation))
     return leads.iloc[:a], leads.iloc[a:b], leads.iloc[b:]
+
+
+def make_preprocessor():
+    """Turn leads into a table of numbers that every model can read.
+
+    Call `fit` with the training part only; `transform` then applies what was learned to any part.
+    """
+    fill_and_scale = make_pipeline(SimpleImputer(strategy="median"), StandardScaler())
+    one_column_per_value = OneHotEncoder(handle_unknown="ignore", sparse_output=False, dtype=float)
+    fill_and_encode = make_pipeline(SimpleImputer(strategy="constant", fill_value="not_given"), one_column_per_value)
+    return ColumnTransformer([
+        ("number", fill_and_scale, NUMBERS),
+        ("missing", MissingIndicator(error_on_new=False), NUMBERS),   # one yes/no column per number with gaps
+        ("category", fill_and_encode, CATEGORIES),
+        ("flag", "passthrough", FLAGS),
+    ], verbose_feature_names_out=False).set_output(transform="pandas")
 
 
 def top_precision_recall(y, p, share=TOP_SHARE):

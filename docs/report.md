@@ -27,7 +27,7 @@ A loan lead is a request for a loan. The project predicts whether a lead convert
 | 1. Define the target | Done, one rule open | [Decision 001](decisions/001-target-definition.md) |
 | 2. Get data | Synthetic data done, real data not accessible yet | [Notebook 01](../notebooks/01_synthetic_data.ipynb) |
 | 3. Explore the data | Done for synthetic data | [Notebook 02](../notebooks/02_eda.ipynb) |
-| 4. Preprocess, choose and train models | Models chosen, training open | [Decision 003](decisions/003-baseline-models-and-evaluation.md), [roadmap](https://github.com/albiosz/loan-matcher/issues/25) |
+| 4. Preprocess, choose and train models | Preprocessing done, models chosen, training open | [Notebook 04](../notebooks/04_preprocessing.ipynb), [decision 003](decisions/003-baseline-models-and-evaluation.md), [roadmap](https://github.com/albiosz/loan-matcher/issues/25) |
 | 5. Optimize | Open | |
 | 6. Test, evaluate, analyze errors | Metrics chosen, results open | [Notebook 03](../notebooks/03_choosing_metrics.ipynb), [decision 003](decisions/003-baseline-models-and-evaluation.md) |
 | 7. Explain the results | Open | |
@@ -120,9 +120,18 @@ This changed the data clearly: the mean loan is now 19,000 EUR, and fewer applic
 
 ### Preprocessing
 
-So far only what the generator's built-in model check needs: identifiers and time are removed, and text columns are treated as categories. Some columns have missing values on purpose, to imitate a real export: education 4%, residence duration 3%, employment duration 2%, number of children 2%, occupation group 1%.
+The same for all models, learned from the training part only, because a model in use does not know later leads ([notebook 04](../notebooks/04_preprocessing.ipynb)). Identifiers and time are not used as features. The 22 features become 72 numeric columns.
 
-_Open:_ handling of missing values, encoding, scaling and derived features for the actual models.
+| Step | How | Why |
+|---|---|---|
+| Fill missing numbers | Median, plus a column "was missing" | The median is not pulled up by a few very high values, and a missing value can be a hint |
+| Fill missing categories | Own value `not_given` | An empty relationship means a single applicant |
+| Scale numbers | Average 0, standard deviation 1 | Otherwise a column could dominate just because of its unit |
+| Encode categories | One column per value | Numbering the values would suggest an order. Unknown values get 0 everywhere |
+
+Some columns have missing values on purpose, to imitate a real export: education 4%, residence duration 3%, employment duration 2%, number of children 2%, occupation group 1%.
+
+_Open:_ derived features, and piecewise linear encoding of the numbers for the networks (steps 4 and 6).
 
 ### Statistical analysis
 
@@ -200,7 +209,7 @@ Reasons, rejected alternatives (CatBoost, AdaBoost) and what is postponed (stack
 
 | Step | Expectation | Result |
 |---|---|---|
-| [1. Set up a fair comparison](https://github.com/albiosz/loan-matcher/issues/16) | Always "no" is 97% accurate, so accuracy does not help | Confirmed; log loss chosen as the main metric. _Open:_ preprocessing |
+| [1. Set up a fair comparison](https://github.com/albiosz/loan-matcher/issues/16) | Always "no" is 97% accurate, so accuracy does not help | Confirmed; log loss chosen as the main metric. Split, preprocessing and metrics are shared by all models |
 | [2. Simple baselines](https://github.com/albiosz/loan-matcher/issues/17) | Tree ensembles beat logistic regression | _Open_ |
 | [3. MLP](https://github.com/albiosz/loan-matcher/issues/18) | About the level of the baselines | _Open_ |
 | [4. MLP with piecewise linear encoding](https://github.com/albiosz/loan-matcher/issues/19) | Better than the plain MLP | _Open_ |
