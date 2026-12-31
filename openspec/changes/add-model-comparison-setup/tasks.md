@@ -13,5 +13,5 @@
 
 ## 3. Decision and report
 
-- [ ] 3.1 Record the main measure and the meaning of "hit rate" in decision 003, after pull request 26 is merged; verify that no open point about the hit rate remains
+- [ ] 3.1 Record the main measure and the meaning of "hit rate" in decision 003; verify that no open point about the hit rate remains
 - [ ] 3.2 Update `docs/report.md` (preprocessing, test and evaluation, result of step 1); verify that the figures match the notebook and are labeled as synthetic

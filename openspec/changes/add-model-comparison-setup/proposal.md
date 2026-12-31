@@ -28,5 +28,5 @@ None.
 ## Impact
 
 - `notebooks/03_fair_comparison.ipynb` and `notebooks/model_comparison.py` (new), `notebooks/README.md`
-- `docs/decisions/003-baseline-models-and-evaluation.md` and `docs/report.md`, both also changed by [pull request 26](https://github.com/albiosz/loan-matcher/pull/26), which should be merged first
+- `docs/decisions/003-baseline-models-and-evaluation.md` and `docs/report.md`
 - New package in use: `scikit-learn` (so far only notebook 01 uses it)

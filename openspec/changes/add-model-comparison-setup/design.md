@@ -30,7 +30,7 @@ Ranges are 95% bootstrap ranges. The signal was turned into probabilities with a
 - **Ranking measures beside it.** Average precision and ROC AUC show whether the order is good, also when the probabilities are off.
 - **Success rate among the top 10% as the measure to explain.** "Of the leads we would call first, this many convert." 10% is an assumption about how many leads can be handled first and is one setting. Alternative: recall at 10%, which is the same number on another scale.
 - **Calibration as a table and plot of ten groups of equal size.** It answers "when the model says 10%, do 10 in 100 convert?" directly. Equal-sized groups, because few leads get a high probability.
-- **No rebalancing of the classes.** See the table above. This follows decision 003 as changed in pull request 26.
+- **No rebalancing of the classes.** See the table above. This follows decision 003.
 - **Shared code in `notebooks/model_comparison.py`.** Notebook 03 explains it, later notebooks import it. Alternatives: copying cells, which drift apart; one large notebook for all steps, which gets slow and hard to read.
 - **Fill gaps with the training median plus a "was missing" feature; one-hot categories.** Simple and works for every planned model. The relationship between applicants is empty for a single applicant, so an empty category becomes its own value.
 - **60/20/20 by time.** A model in use predicts later leads from earlier ones. About 300 converting leads in validation and test each.
