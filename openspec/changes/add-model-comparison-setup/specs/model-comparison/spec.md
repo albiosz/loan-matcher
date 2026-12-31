@@ -40,11 +40,11 @@ Missing values SHALL be filled, numbers scaled and categories encoded with value
 - **THEN** it is filled and an extra feature records that it was missing
 
 ### Requirement: Same measures for every model
-Every model SHALL give a probability per lead and be scored by one shared evaluation. The main measure is log loss, shown as the improvement over a reference that gives every lead the training part's average rate. The evaluation also returns average precision, ROC AUC, the success rate among the 10% best-scored leads and the base rate. Accuracy MUST NOT be used to choose a model.
+Every model SHALL give a probability per lead and be scored by one shared evaluation. The main measure is log loss, shown as the improvement over a reference that gives every lead the training part's average rate. The evaluation also returns average precision, ROC AUC, precision and recall for the 10% best-scored leads and the base rate. Accuracy MUST NOT be used to choose a model.
 
 #### Scenario: Model that gives everyone the average rate
 - **WHEN** every lead gets the average rate of the training part
-- **THEN** the improvement is 0%, average precision and the success rate among the top 10% equal the base rate, and ROC AUC is 0.5
+- **THEN** the improvement is 0%, average precision and precision among the top 10% equal the base rate, recall is 10%, and ROC AUC is 0.5
 
 #### Scenario: Right order, wrong probabilities
 - **WHEN** all probabilities of a model are made far too high without changing their order
@@ -62,18 +62,18 @@ The evaluation SHALL group leads by predicted probability and show, for each gro
 - **THEN** the group lies on the line that marks a perfect match
 
 ### Requirement: Ties do not favor a model
-When leads at the edge of the top 10% share the same score, the success rate SHALL count them by their average success, so that the order of the rows has no influence.
+When leads at the edge of the top 10% share the same score, precision and recall SHALL count them by their average success, so that the order of the rows has no influence.
 
 #### Scenario: Rows are shuffled
 - **WHEN** the rows are shuffled together with their scores
 - **THEN** every measure stays the same
 
 ### Requirement: Uncertainty is shown
-The improvement in log loss, average precision and the success rate among the top 10% SHALL be reported with a 95% range, because the validation part has only about 300 converting leads.
+The improvement in log loss, average precision, and precision and recall for the top 10% SHALL be reported with a 95% range, because the validation part has only about 300 converting leads.
 
 #### Scenario: Reading a score
 - **WHEN** a model's scores are shown
-- **THEN** the three measures appear with their range, and the same seed gives the same range
+- **THEN** these measures appear with their range, and the same seed gives the same range
 
 ### Requirement: Synthetic results are labeled
 A notebook that shows scores on synthetic data SHALL state that they check the pipeline and say nothing about real leads.

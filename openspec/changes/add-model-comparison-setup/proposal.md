@@ -10,8 +10,8 @@ Every model gives a probability per lead (decision of the author, 2026-12-31). T
 
 - Add notebook `03_fair_comparison.ipynb`: explains and shows the split, the preprocessing and the measures, using models that learn nothing.
 - Add the shared code the later notebooks import, so that no step repeats or changes it.
-- Make **log loss** the main measure, shown as the improvement over giving every lead the average rate. Report next to it a comparison of predicted and real rates (calibration), average precision (PR AUC), ROC AUC and the success rate among the 10% best-scored leads.
-- Settle in decision 003 what "hit rate" means: the success rate among the 10% best-scored leads.
+- Make **log loss** the main measure, shown as the improvement over giving every lead the average rate. Report next to it a comparison of predicted and real rates (calibration), average precision (PR AUC), ROC AUC, and precision and recall for the 10% best-scored leads.
+- Settle in decision 003 what "hit rate" means: the precision among the 10% best-scored leads.
 
 Out of scope: training any model (steps 2 to 7) and scoring on the test part (step 8).
 
