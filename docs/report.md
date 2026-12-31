@@ -45,6 +45,7 @@ A loan lead is a request for a loan. The project predicts whether a lead convert
 | Synthetic data only tests the pipeline | Its patterns are assumptions, so a model can only find what was put in | No model is declared the winner on it |
 | Kaggle loan data is not a substitute | The question is about this company's leads | Conclusions wait for the company's data |
 | Three simple baselines, then an MLP and an FT-Transformer as the main part | The course is about deep learning, and the question is whether it improves the prediction | The baselines stay short; most work goes into improving the networks step by step |
+| Models give a probability per lead, not only yes or no | It says how likely a lead is to convert, which a yes or no hides | Probabilities must match real frequencies, so the rare class is not rebalanced |
 | Do not judge by accuracy alone | Always predicting "no" is right 97% of the time | Hit rate, calibration and ranking quality are reported together |
 
 Sources: decisions [001](decisions/001-target-definition.md), [002](decisions/002-features-known-at-prediction.md), [003](decisions/003-baseline-models-and-evaluation.md), [004](decisions/004-data-sources.md), [005](decisions/005-form-values.md), [006](decisions/006-public-statistics.md).

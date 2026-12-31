@@ -6,6 +6,7 @@ The project needs models to compare and measures to compare them with. The cours
 
 ## Decision
 
+- **Output:** every model gives a probability per lead, such as 10%, instead of only yes or no. It is the probability that the lead converts as defined in [001](001-target-definition.md): the commission is received.
 - **Baselines, kept short:** logistic regression, random forest and histogram-based gradient boosting (`HistGradientBoostingClassifier`).
 - **Deep learning, the main part:** an MLP (simple neural network) and an FT-Transformer (a transformer for table data), each with and without piecewise linear encoding of the numbers, then tuned.
 - **Step by step:** each step changes one thing, states an expectation first and records the result, also when it did not help. The steps are in the [roadmap](https://github.com/albiosz/loan-matcher/issues/25).
@@ -21,5 +22,6 @@ Alternatives:
 
 ## Consequence
 
+- The probabilities must be trustworthy: of the leads given 10%, about 10 in 100 should convert. The rare class is therefore not rebalanced, because that distorts them.
 - No single number decides the comparison. Accuracy alone would hide whether a model is useful.
 - **Open:** what exactly "hit rate" (German: Trefferquote) means here. Suggestion, not decided: report both accuracy and the share of successes among the leads with the highest scores.
