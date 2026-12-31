@@ -1,10 +1,10 @@
-# Spec Delta
+# model-comparison Specification
 
 ## Purpose
 
-Defines the data split, preprocessing and measures that every model in the project shares, so that differences between scores come from the models and not from the setup.
+Defines the data split and measures that every model in the project shares, so that differences between scores come from the models and not from the setup.
 
-## ADDED Requirements
+## Requirements
 
 ### Requirement: Split by time
 Leads SHALL be ordered by `prediction_at` and split into the oldest 60% for training, the next 20% for validation and the newest 20% for the test. Every model MUST use this split.
@@ -24,23 +24,8 @@ Models SHALL be compared and tuned on the validation part only. The test part MU
 - **WHEN** a notebook for steps 1 to 7 reports a score
 - **THEN** the score comes from the validation part
 
-### Requirement: Preprocessing learned from training only
-Missing values SHALL be filled, numbers scaled and categories encoded with values learned from the training part only. The target, `application_id` and `prediction_at` MUST NOT be features.
-
-#### Scenario: Validation data changes
-- **WHEN** the values in the validation part change
-- **THEN** the learned preprocessing stays the same
-
-#### Scenario: Category not seen in training
-- **WHEN** a later lead has a category that the training part does not contain
-- **THEN** preprocessing still works and marks none of the known categories
-
-#### Scenario: Missing value
-- **WHEN** a numeric value is missing
-- **THEN** it is filled and an extra feature records that it was missing
-
 ### Requirement: Same measures for every model
-Every model SHALL give a probability per lead and be scored by one shared evaluation. The main measure is log loss, shown as the improvement over a reference that gives every lead the training part's average rate. The evaluation also returns average precision, ROC AUC, precision and recall for the 10% best-scored leads and the base rate. Accuracy MUST NOT be used to choose a model.
+Every model SHALL give a probability per lead and be scored by one shared evaluation. The main measure is log loss, shown as the improvement over a reference that gives every lead the training part's average rate. The evaluation also returns average precision, ROC AUC, and precision and recall for the 10% best-scored leads. Accuracy MUST NOT be used to choose a model.
 
 #### Scenario: Model that gives everyone the average rate
 - **WHEN** every lead gets the average rate of the training part
@@ -81,3 +66,10 @@ A notebook that shows scores on synthetic data SHALL state that they check the p
 #### Scenario: Reader looks at a score
 - **WHEN** a reader opens the notebook
 - **THEN** its introduction and conclusion state this limitation
+
+### Requirement: Metrics are explained by example
+The repository SHALL contain a notebook that explains the choice of the measures on an example model, in this order: accuracy, the 50% rule, precision and recall for the 10% best-scored leads, log loss.
+
+#### Scenario: Reader asks why accuracy is not used
+- **WHEN** a reader runs the notebook
+- **THEN** it shows a model that always says "no" next to a trained one with about the same accuracy, neither finding a converting lead

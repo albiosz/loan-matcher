@@ -19,7 +19,7 @@ Ranges are 95% bootstrap ranges. The signal was turned into probabilities with a
 
 ## Goals / Non-Goals
 
-**Goals:** one setup that later steps import unchanged; numbers the author can explain in the presentation.
+**Goals:** one split and one set of measures that later steps import unchanged; numbers the author can explain in the presentation.
 
 **Non-Goals:** choosing a cutoff for "yes", costs per lead, cross-validation, the encoding for the neural networks beyond scaling (piecewise linear encoding is steps 4 and 6).
 
@@ -32,7 +32,7 @@ Ranges are 95% bootstrap ranges. The signal was turned into probabilities with a
 - **Calibration as a table and plot of ten groups of equal size.** It answers "when the model says 10%, do 10 in 100 convert?" directly. Equal-sized groups, because few leads get a high probability.
 - **No rebalancing of the classes.** See the table above. This follows decision 003.
 - **Shared code in `notebooks/model_comparison.py`.** Notebook 03 explains it, later notebooks import it. Alternatives: copying cells, which drift apart; one large notebook for all steps, which gets slow and hard to read.
-- **Fill gaps with the training median plus a "was missing" feature; one-hot categories.** Simple and works for every planned model. The relationship between applicants is empty for a single applicant, so an empty category becomes its own value.
+- **Preprocessing comes separately.** Gradient boosting handles gaps and categories itself, so the example needs none. Filling, scaling and encoding follow with the first model that needs them.
 - **60/20/20 by time.** A model in use predicts later leads from earlier ones. About 300 converting leads in validation and test each.
 
 ## Risks / Trade-offs

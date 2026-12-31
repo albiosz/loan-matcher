@@ -29,7 +29,7 @@ A loan lead is a request for a loan. The project predicts whether a lead convert
 | 3. Explore the data | Done for synthetic data | [Notebook 02](../notebooks/02_eda.ipynb) |
 | 4. Preprocess, choose and train models | Models chosen, training open | [Decision 003](decisions/003-baseline-models-and-evaluation.md), [roadmap](https://github.com/albiosz/loan-matcher/issues/25) |
 | 5. Optimize | Open | |
-| 6. Test, evaluate, analyze errors | Open, measures partly decided | [Decision 003](decisions/003-baseline-models-and-evaluation.md) |
+| 6. Test, evaluate, analyze errors | Metrics chosen, results open | [Notebook 03](../notebooks/03_choosing_metrics.ipynb), [decision 003](decisions/003-baseline-models-and-evaluation.md) |
 | 7. Explain the results | Open | |
 
 ### Design decisions
@@ -46,7 +46,7 @@ A loan lead is a request for a loan. The project predicts whether a lead convert
 | Kaggle loan data is not a substitute | The question is about this company's leads | Conclusions wait for the company's data |
 | Three simple baselines, then an MLP and an FT-Transformer as the main part | The course is about deep learning, and the question is whether it improves the prediction | The baselines stay short; most work goes into improving the networks step by step |
 | Models give a probability per lead, not only yes or no | It says how likely a lead is to convert, which a yes or no hides | Probabilities must match real frequencies, so the rare class is not rebalanced |
-| Do not judge by accuracy alone | Always predicting "no" is right 97% of the time | Hit rate, calibration and ranking quality are reported together |
+| Log loss as the main metric, precision and recall in the top 10% beside it; no accuracy | Always predicting "no" is right 97% of the time. Log loss checks the probabilities, precision and recall show the practical use | Models are compared by their improvement over giving every lead the average rate |
 
 Sources: decisions [001](decisions/001-target-definition.md), [002](decisions/002-features-known-at-prediction.md), [003](decisions/003-baseline-models-and-evaluation.md), [004](decisions/004-data-sources.md), [005](decisions/005-form-values.md), [006](decisions/006-public-statistics.md).
 
@@ -168,7 +168,24 @@ _Open._ To collect: which leads are misjudged, in which groups, and the likely r
 
 ### Test and evaluation
 
-_Open._ Decided so far: hit rate, calibration (do predicted probabilities match real frequencies?) and ranking quality (are the best leads at the top?). Not decided: what exactly "hit rate" means here.
+**Split:** by time, the oldest 60% of the leads for training, the next 20% for validation, the newest 20% only for the final test. A model in use also predicts later leads from earlier ones.
+
+**How the metrics were chosen** ([notebook 03](../notebooks/03_choosing_metrics.ipynb), [decision 003](decisions/003-baseline-models-and-evaluation.md)), with gradient boosting as an example model:
+
+1. **Accuracy misleads.** The model and always saying "no" both reach 97.0%, and neither finds one of the 302 converting leads.
+2. **"Yes from 50%" does not work.** The highest probability is 45%, the average 2.9%. Recall is 0% and precision cannot be calculated.
+3. **Precision and recall in the top 10%** count the 10% of leads with the highest probability as "yes". This always gives a cutoff.
+4. **Log loss** is needed too, because precision and recall only use the order. A copy of the model with far too high probabilities (69% on average in the top 10%) has the same precision and recall, but a far worse log loss.
+
+| Synthetic data, validation part | Improvement in log loss | Precision, top 10% | Recall, top 10% |
+|---|---|---|---|
+| Average rate for every lead | 0% | 3.0% | 10% |
+| Example model | 4.5% (3.3 to 5.9) | 6.4% (5.1 to 8.3) | 21% (18 to 26) |
+| Overconfident copy | -340% | 6.4% | 21% |
+
+In brackets: 95% ranges. They are wide because the part has only 302 converting leads. In a trial, the noise-free signal of the generator reached an improvement of only about 5%, so small numbers are expected.
+
+_Open:_ results of the compared models and of the final test.
 
 ## 3. Several models
 
@@ -183,7 +200,7 @@ Reasons, rejected alternatives (CatBoost, AdaBoost) and what is postponed (stack
 
 | Step | Expectation | Result |
 |---|---|---|
-| [1. Set up a fair comparison](https://github.com/albiosz/loan-matcher/issues/16) | – | _Open_ |
+| [1. Set up a fair comparison](https://github.com/albiosz/loan-matcher/issues/16) | Always "no" is 97% accurate, so accuracy does not help | Confirmed; log loss chosen as the main metric. _Open:_ preprocessing |
 | [2. Simple baselines](https://github.com/albiosz/loan-matcher/issues/17) | Tree ensembles beat logistic regression | _Open_ |
 | [3. MLP](https://github.com/albiosz/loan-matcher/issues/18) | About the level of the baselines | _Open_ |
 | [4. MLP with piecewise linear encoding](https://github.com/albiosz/loan-matcher/issues/19) | Better than the plain MLP | _Open_ |
