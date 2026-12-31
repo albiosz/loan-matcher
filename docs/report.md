@@ -10,7 +10,7 @@ What matters for the project report, ordered by the [grading criteria](project/r
 |---|---|---|
 | [Documentation](#1-documentation) | 7 | Pipeline overview, decisions and lessons; personal reflection open |
 | [ML pipeline](#2-ml-pipeline) | 14 | Data and analysis; training, optimization, error analysis and evaluation open |
-| [Several models](#3-several-models) | 7 | Open: candidates only |
+| [Several models](#3-several-models) | 7 | Models chosen and roadmap set; results open |
 | [Explainable AI](#4-explainable-ai) | 7 | Open |
 | [Presentation](#5-presentation) | 5 | Open |
 
@@ -27,7 +27,7 @@ A loan lead is a request for a loan. The project predicts whether a lead convert
 | 1. Define the target | Done, one rule open | [Decision 001](decisions/001-target-definition.md) |
 | 2. Get data | Synthetic data done, real data not accessible yet | [Notebook 01](../notebooks/01_synthetic_data.ipynb) |
 | 3. Explore the data | Done for synthetic data | [Notebook 02](../notebooks/02_eda.ipynb) |
-| 4. Preprocess, choose and train models | Open | |
+| 4. Preprocess, choose and train models | Models chosen, training open | [Decision 003](decisions/003-baseline-models-and-evaluation.md), [roadmap](https://github.com/albiosz/loan-matcher/issues/25) |
 | 5. Optimize | Open | |
 | 6. Test, evaluate, analyze errors | Open, measures partly decided | [Decision 003](decisions/003-baseline-models-and-evaluation.md) |
 | 7. Explain the results | Open | |
@@ -44,6 +44,7 @@ A loan lead is a request for a loan. The project predicts whether a lead convert
 | Base single columns on public statistics for Austria, weighted towards people who borrow | Company data is not used, and guesses could not be checked. The average Austrian is not a typical loan applicant | Shares and amounts have sources; relationships and conversion are still assumptions |
 | Synthetic data only tests the pipeline | Its patterns are assumptions, so a model can only find what was put in | No model is declared the winner on it |
 | Kaggle loan data is not a substitute | The question is about this company's leads | Conclusions wait for the company's data |
+| Three simple baselines, then an MLP and an FT-Transformer as the main part | The course is about deep learning, and the question is whether it improves the prediction | The baselines stay short; most work goes into improving the networks step by step |
 | Do not judge by accuracy alone | Always predicting "no" is right 97% of the time | Hit rate, calibration and ranking quality are reported together |
 
 Sources: decisions [001](decisions/001-target-definition.md), [002](decisions/002-features-known-at-prediction.md), [003](decisions/003-baseline-models-and-evaluation.md), [004](decisions/004-data-sources.md), [005](decisions/005-form-values.md), [006](decisions/006-public-statistics.md).
@@ -144,7 +145,7 @@ From [notebook 02](../notebooks/02_eda.ipynb), summarized in the [EDA notes](dat
 
 ### Model selection and training
 
-_Open._ Models are not decided. Candidates are listed under [Several models](#3-several-models).
+The models are chosen, see [Several models](#3-several-models). _Open:_ training.
 
 The generator notebook contains one quick check, which is not a project result. A gradient boosting model was trained on the first 80% of the year and tested on the last 20%, because a model in use also predicts later leads from earlier ones.
 
@@ -170,13 +171,28 @@ _Open._ Decided so far: hit rate, calibration (do predicted probabilities match 
 
 ## 3. Several models
 
-_Open._ Candidates, not decisions:
+**Question:** can deep learning improve the prediction compared with simple models?
 
-- Logistic regression
-- Gradient boosting
-- Tabular MLP (a neural network for table data)
+- **Baselines, kept short:** logistic regression as the simple reference, plus random forest and histogram-based gradient boosting, two ensembles known from the course.
+- **Main part:** an MLP (simple neural network) and an FT-Transformer, both trained from scratch, each with and without piecewise linear encoding. This shows whether a gain comes from the transformer or from the encoding.
 
-To collect: the baseline and why it was chosen, all models on the same split with the same measures, and which were trained from scratch or fine-tuned in which variants.
+Reasons and rejected alternatives (CatBoost, AdaBoost, stacking): [decision 003](decisions/003-baseline-models-and-evaluation.md). Literature: [links](references/links.md).
+
+**The path:** each step changes one thing and states an expectation before the run. The expectations are drafts until the step starts.
+
+| Step | Expectation | Result |
+|---|---|---|
+| [1. Set up a fair comparison](https://github.com/albiosz/loan-matcher/issues/16) | – | _Open_ |
+| [2. Simple baselines](https://github.com/albiosz/loan-matcher/issues/17) | Tree ensembles beat logistic regression | _Open_ |
+| [3. MLP](https://github.com/albiosz/loan-matcher/issues/18) | About the level of the baselines | _Open_ |
+| [4. MLP with piecewise linear encoding](https://github.com/albiosz/loan-matcher/issues/19) | Better than the plain MLP | _Open_ |
+| [5. FT-Transformer](https://github.com/albiosz/loan-matcher/issues/20) | Better than the plain MLP, slower to train | _Open_ |
+| [6. FT-Transformer with piecewise linear encoding](https://github.com/albiosz/loan-matcher/issues/21) | Better than without the encoding | _Open_ |
+| [7. Tune the networks](https://github.com/albiosz/loan-matcher/issues/22) | Small gain | _Open_ |
+| [8. Final test and error analysis](https://github.com/albiosz/loan-matcher/issues/23) | Small differences between the best models | _Open_ |
+| [9. Explain the predictions](https://github.com/albiosz/loan-matcher/issues/24) | Affordability, employment and purpose matter most | _Open_ |
+
+_Open:_ all results.
 
 ## 4. Explainable AI
 
