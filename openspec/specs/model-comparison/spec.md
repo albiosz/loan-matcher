@@ -1,0 +1,75 @@
+# model-comparison Specification
+
+## Purpose
+
+Defines the data split and measures that every model in the project shares, so that differences between scores come from the models and not from the setup.
+
+## Requirements
+
+### Requirement: Split by time
+Leads SHALL be ordered by `prediction_at` and split into the oldest 60% for training, the next 20% for validation and the newest 20% for the test. Every model MUST use this split.
+
+#### Scenario: Order of the parts
+- **WHEN** the data is split
+- **THEN** no training lead is newer than a validation lead, and no validation lead is newer than a test lead
+
+#### Scenario: Every lead is used once
+- **WHEN** the data is split
+- **THEN** each lead is in exactly one part
+
+### Requirement: Test part stays untouched
+Models SHALL be compared and tuned on the validation part only. The test part MUST NOT be scored before the final test (step 8 of the roadmap).
+
+#### Scenario: Comparing models before the final test
+- **WHEN** a notebook for steps 1 to 7 reports a score
+- **THEN** the score comes from the validation part
+
+### Requirement: Same measures for every model
+Every model SHALL give a probability per lead and be scored by one shared evaluation. The main measure is log loss, shown as the improvement over a reference that gives every lead the training part's average rate. The evaluation also returns average precision, ROC AUC, and precision and recall for the 10% best-scored leads. Accuracy MUST NOT be used to choose a model.
+
+#### Scenario: Model that gives everyone the average rate
+- **WHEN** every lead gets the average rate of the training part
+- **THEN** the improvement is 0%, average precision and precision among the top 10% equal the base rate, recall is 10%, and ROC AUC is 0.5
+
+#### Scenario: Right order, wrong probabilities
+- **WHEN** all probabilities of a model are made far too high without changing their order
+- **THEN** the ranking measures stay the same and the improvement gets worse
+
+#### Scenario: Model that is certain and wrong
+- **WHEN** a converting lead gets a probability of 0
+- **THEN** the log loss is large but finite
+
+### Requirement: Predicted and real rates are compared
+The evaluation SHALL group leads by predicted probability and show, for each group, the average prediction next to the share that really converted.
+
+#### Scenario: Trustworthy probabilities
+- **WHEN** a group of leads has an average prediction of 10% and about 10 in 100 of them convert
+- **THEN** the group lies on the line that marks a perfect match
+
+### Requirement: Ties do not favor a model
+When leads at the edge of the top 10% share the same score, precision and recall SHALL count them by their average success, so that the order of the rows has no influence.
+
+#### Scenario: Rows are shuffled
+- **WHEN** the rows are shuffled together with their scores
+- **THEN** every measure stays the same
+
+### Requirement: Uncertainty is shown
+The improvement in log loss, average precision, and precision and recall for the top 10% SHALL be reported with a 95% range, because the validation part has only about 300 converting leads.
+
+#### Scenario: Reading a score
+- **WHEN** a model's scores are shown
+- **THEN** these measures appear with their range, and the same seed gives the same range
+
+### Requirement: Synthetic results are labeled
+A notebook that shows scores on synthetic data SHALL state that they check the pipeline and say nothing about real leads.
+
+#### Scenario: Reader looks at a score
+- **WHEN** a reader opens the notebook
+- **THEN** its introduction and conclusion state this limitation
+
+### Requirement: Metrics are explained by example
+The repository SHALL contain a notebook that explains the choice of the measures on an example model, in this order: accuracy, the 50% rule, precision and recall for the 10% best-scored leads, log loss.
+
+#### Scenario: Reader asks why accuracy is not used
+- **WHEN** a reader runs the notebook
+- **THEN** it shows a model that always says "no" next to a trained one with about the same accuracy, neither finding a converting lead
