@@ -15,10 +15,9 @@ Reasons: a simple model comes first as a reference. The two ensembles are known 
 
 Alternatives:
 
-- **CatBoost:** another boosting library to learn. In a quick trial on synthetic data (one split, barely tuned) it was not better than histogram-based gradient boosting (ROC AUC 0.67 for both).
-- **AdaBoost:** clearly weaker in the same trial (0.64).
-- **`GradientBoostingClassifier`:** about as good (0.68), but slower, and it does not handle missing values itself.
-- **Stacking:** optional at the end, to keep the baseline part short.
+- **CatBoost:** would be another library to learn, for the same kind of model as histogram-based gradient boosting.
+- **AdaBoost and `GradientBoostingClassifier`:** also in the course notebook, but one boosting model is enough for a short baseline. The histogram-based version is faster on many rows and handles missing values itself.
+- **Stacking:** not rejected, but postponed. It is optional at the end, to keep the baseline part short.
 
 ## Consequence
 

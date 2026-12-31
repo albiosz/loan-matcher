@@ -176,7 +176,7 @@ _Open._ Decided so far: hit rate, calibration (do predicted probabilities match 
 - **Baselines, kept short:** logistic regression as the simple reference, plus random forest and histogram-based gradient boosting, two ensembles known from the course.
 - **Main part:** an MLP (simple neural network) and an FT-Transformer, both trained from scratch, each with and without piecewise linear encoding. This shows whether a gain comes from the transformer or from the encoding.
 
-Reasons and rejected alternatives (CatBoost, AdaBoost, stacking): [decision 003](decisions/003-baseline-models-and-evaluation.md). Literature: [links](references/links.md).
+Reasons, rejected alternatives (CatBoost, AdaBoost) and what is postponed (stacking): [decision 003](decisions/003-baseline-models-and-evaluation.md). Literature: [links](references/links.md).
 
 **The path:** each step changes one thing and states an expectation before the run. The expectations are drafts until the step starts.
 
