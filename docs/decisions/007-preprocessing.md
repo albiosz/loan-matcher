@@ -7,7 +7,7 @@ Logistic regression and neural networks need a table of numbers without gaps and
 ## Decision
 
 - **One shared preparation, learned from the training part only.** Later leads are not known when a model is trained.
-- **Missing numbers:** the training median, plus a column "was missing". The median is not pulled up by a few very high values, and a missing value can be a hint.
+- **Missing numbers:** the training median, plus a column "was missing". The median is not pulled up by a few very high values, and a missing value can be a hint. The extra column exists only for numbers that have gaps in the training part; for the others it would always be 0 there, so a model could learn nothing from it.
 - **Missing categories:** an own value `not_given`. An empty relationship simply means a single applicant.
 - **Numbers:** scaled to average 0 and standard deviation 1.
 - **Categories:** one column per value. A value that training never saw gets 0 in all of them.

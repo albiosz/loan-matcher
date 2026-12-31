@@ -42,7 +42,7 @@ def make_preprocessor():
     fill_and_encode = make_pipeline(SimpleImputer(strategy="constant", fill_value="not_given"), one_column_per_value)
     return ColumnTransformer([
         ("number", fill_and_scale, NUMBERS),
-        ("missing", MissingIndicator(error_on_new=False), NUMBERS),   # one yes/no column per number with gaps
+        ("missing", MissingIndicator(error_on_new=False), NUMBERS),   # one yes/no column per number with gaps in training
         ("category", fill_and_encode, CATEGORIES),
         ("flag", "passthrough", FLAGS),
     ], verbose_feature_names_out=False).set_output(transform="pandas")

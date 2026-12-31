@@ -124,7 +124,7 @@ The same for all models, learned from the training part only, because a model in
 
 | Step | How | Why |
 |---|---|---|
-| Fill missing numbers | Median, plus a column "was missing" | The median is not pulled up by a few very high values, and a missing value can be a hint |
+| Fill missing numbers | Median, plus a column "was missing" for each number that has gaps in training | The median is not pulled up by a few very high values, and a missing value can be a hint |
 | Fill missing categories | Own value `not_given` | An empty relationship means a single applicant |
 | Scale numbers | Average 0, standard deviation 1 | Otherwise a column could dominate just because of its unit |
 | Encode categories | One column per value | Numbering the values would suggest an order. Unknown values get 0 everywhere |
