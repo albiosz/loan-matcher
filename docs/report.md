@@ -9,8 +9,8 @@ What matters for the project report, ordered by the [grading criteria](project/r
 | Criterion | Points | Material so far |
 |---|---|---|
 | [Documentation](#1-documentation) | 7 | Pipeline overview, decisions and lessons; personal reflection open |
-| [ML pipeline](#2-ml-pipeline) | 14 | Data, analysis and baseline training; training of the networks, optimization, error analysis and final test open |
-| [Several models](#3-several-models) | 7 | Models chosen, baselines compared; networks open |
+| [ML pipeline](#2-ml-pipeline) | 14 | Data, analysis, training of the baselines and the first network; other networks, optimization, error analysis and final test open |
+| [Several models](#3-several-models) | 7 | Models chosen, baselines and MLP compared; other networks open |
 | [Explainable AI](#4-explainable-ai) | 7 | Open |
 | [Presentation](#5-presentation) | 5 | Open |
 
@@ -27,7 +27,7 @@ A loan lead is a request for a loan. The project predicts whether a lead convert
 | 1. Define the target | Done, one rule open | [Decision 001](decisions/001-target-definition.md) |
 | 2. Get data | Synthetic data done, real data not accessible yet | [Notebook 01](../notebooks/01_synthetic_data.ipynb) |
 | 3. Explore the data | Done for synthetic data | [Notebook 02](../notebooks/02_eda.ipynb) |
-| 4. Preprocess, choose and train models | Preprocessing and baselines done, networks open | [Notebook 04](../notebooks/04_preprocessing.ipynb), [notebook 05](../notebooks/05_simple_baselines.ipynb), [decision 003](decisions/003-baseline-models-and-evaluation.md), [roadmap](https://github.com/albiosz/loan-matcher/issues/25) |
+| 4. Preprocess, choose and train models | Preprocessing, baselines and MLP done, other networks open | [Notebook 04](../notebooks/04_preprocessing.ipynb), [notebook 05](../notebooks/05_simple_baselines.ipynb), [notebook 06](../notebooks/06_mlp.ipynb), [decision 003](decisions/003-baseline-models-and-evaluation.md), [roadmap](https://github.com/albiosz/loan-matcher/issues/25) |
 | 5. Optimize | Open | |
 | 6. Test, evaluate, analyze errors | Metrics chosen, final test open | [Notebook 03](../notebooks/03_choosing_metrics.ipynb), [decision 003](decisions/003-baseline-models-and-evaluation.md) |
 | 7. Explain the results | Open | |
@@ -46,9 +46,10 @@ A loan lead is a request for a loan. The project predicts whether a lead convert
 | Kaggle loan data is not a substitute | The question is about this company's leads | Conclusions wait for the company's data |
 | Three simple baselines, then an MLP and an FT-Transformer as the main part | The course is about deep learning, and the question is whether it improves the prediction | The baselines stay short; most work goes into improving the networks step by step |
 | Models give a probability per lead, not only yes or no | It says how likely a lead is to convert, which a yes or no hides | Probabilities must match real frequencies, so the rare class is not rebalanced |
+| Networks in PyTorch, with embeddings for the categories, early stopping and three random seeds | The training loop stays visible, similar categories can share what is learned, and one run alone is partly luck | Scores of networks are shown as mean and spread |
 | Log loss as the main metric, precision and recall in the top 10% beside it; no accuracy | Always predicting "no" is right 97% of the time. Log loss checks the probabilities, precision and recall show the practical use | Models are compared by their improvement over giving every lead the average rate |
 
-Sources: decisions [001](decisions/001-target-definition.md), [002](decisions/002-features-known-at-prediction.md), [003](decisions/003-baseline-models-and-evaluation.md), [004](decisions/004-data-sources.md), [005](decisions/005-form-values.md), [006](decisions/006-public-statistics.md), [007](decisions/007-preprocessing.md).
+Sources: decisions [001](decisions/001-target-definition.md), [002](decisions/002-features-known-at-prediction.md), [003](decisions/003-baseline-models-and-evaluation.md), [004](decisions/004-data-sources.md), [005](decisions/005-form-values.md), [006](decisions/006-public-statistics.md), [007](decisions/007-preprocessing.md), [008](decisions/008-training-the-networks.md).
 
 ### Experience and self-reflection
 
@@ -127,7 +128,7 @@ The same for all models, learned from the training part only, because a model in
 | Fill missing numbers | Median, plus a column "was missing" for each number that has gaps in training | The median is not pulled up by a few very high values, and a missing value can be a hint |
 | Fill missing categories | Own value `not_given` | An empty relationship means a single applicant |
 | Scale numbers | Average 0, standard deviation 1 | Otherwise a column could dominate just because of its unit |
-| Encode categories | One column per value | Numbering the values would suggest an order. Unknown values get 0 everywhere |
+| Encode categories | One column per value; for the networks, an embedding (4 learned numbers per value) | Numbering the values would suggest an order. Unknown values get 0 everywhere |
 
 Some columns have missing values on purpose, to imitate a real export: education 4%, residence duration 3%, employment duration 2%, number of children 2%, occupation group 1%.
 
@@ -165,7 +166,17 @@ The models are chosen, see [Several models](#3-several-models). The baselines ar
 
 **Overfitting is the main risk:** with its default setting (one lead per leaf), the random forest is excellent on known leads and useless on new ones. Only 867 of the 30,000 training leads converted, so trees with much freedom learn noise.
 
-_Open:_ training of the networks.
+**First network** ([notebook 06](../notebooks/06_mlp.ipynb), [decision 008](decisions/008-training-the-networks.md)): an MLP with two hidden layers of 64 units, 20% dropout and embeddings for the categories, 7,077 weights in total. It is trained with the log loss, batches of 256 leads and a learning rate of 0.001. These are common starting values, not tuned ones. Training stops when the validation score has not improved for 10 epochs, and the best epoch is kept.
+
+| Synthetic data, improvement in log loss | Best epoch | Training | Validation |
+|---|---|---|---|
+| MLP, seed 0 | 10 | 6.1% | 2.5% |
+| MLP, seed 1 | 13 | 7.2% | 3.1% |
+| MLP, seed 2 | 13 | 7.2% | 3.7% |
+
+**Learning curves:** in the first epochs, the loss falls on training and validation leads. Then the training loss keeps falling, while the validation loss hardly improves any more: the network starts to memorize. Longer training does not help. The validation curve jumps, because only 302 of those leads converted.
+
+_Open:_ training of the other networks.
 
 The generator notebook contains one quick check, which is not a project result. A gradient boosting model was trained on the first 80% of the year and tested on the last 20%, because a model in use also predicts later leads from earlier ones.
 
@@ -208,7 +219,7 @@ In brackets: 95% ranges. They are wide because the part has only 302 converting 
 
 **Comparing two models:** the ranges of two models may overlap although one is really better, because both are scored on the same leads. The difference is therefore measured on the same random redraws; if its range includes 0, there is no clear winner.
 
-Results of the baselines: [Several models](#3-several-models). _Open:_ results of the networks and of the final test.
+Results of the baselines: [Several models](#3-several-models). _Open:_ results of the other networks and of the final test.
 
 ## 3. Several models
 
@@ -225,7 +236,7 @@ Reasons, rejected alternatives (CatBoost, AdaBoost) and what is postponed (stack
 |---|---|---|
 | [1. Set up a fair comparison](https://github.com/albiosz/loan-matcher/issues/16) | Always "no" is 97% accurate, so accuracy does not help | Confirmed; log loss chosen as the main metric. Split, preprocessing and metrics are shared by all models |
 | [2. Simple baselines](https://github.com/albiosz/loan-matcher/issues/17) | Tree ensembles rank somewhat better than logistic regression | Partly confirmed: better log loss and ROC AUC, but not better in the top 10% |
-| [3. MLP](https://github.com/albiosz/loan-matcher/issues/18) | About the level of the baselines | _Open_ |
+| [3. MLP](https://github.com/albiosz/loan-matcher/issues/18) | About the level of the baselines, probably not better than boosting | Partly confirmed: level of logistic regression, behind the tree models |
 | [4. MLP with piecewise linear encoding](https://github.com/albiosz/loan-matcher/issues/19) | Better than the plain MLP | _Open_ |
 | [5. FT-Transformer](https://github.com/albiosz/loan-matcher/issues/20) | Better than the plain MLP, slower to train | _Open_ |
 | [6. FT-Transformer with piecewise linear encoding](https://github.com/albiosz/loan-matcher/issues/21) | Better than without the encoding | _Open_ |
@@ -247,7 +258,20 @@ Reasons, rejected alternatives (CatBoost, AdaBoost) and what is postponed (stack
 - **The score to beat is 4.7%.** Little room is left: the generator's noise-free signal reached only about 5% in a trial.
 - The settings were chosen on the same leads that are scored here, so the scores are slightly too good. The expectation was written after a first trial, not before any run.
 
-_Open:_ results of the networks.
+**Results of the MLP** ([notebook 06](../notebooks/06_mlp.ipynb)), three runs that differ only in the random seed:
+
+| Synthetic data, validation part | Improvement in log loss | Precision, top 10% | Recall, top 10% | Average precision | ROC AUC |
+|---|---|---|---|---|---|
+| Mean of the seeds | 3.1% | 6.2% | 20.5% | 0.054 | 0.661 |
+| Lowest to highest seed | 2.5% to 3.7% | 5.3% to 6.8% | 17.5% to 22.5% | 0.051 to 0.058 | 0.650 to 0.669 |
+
+- **About as good as logistic regression:** the difference in log loss improvement is -0.7 to +0.4 percentage points, depending on the seed, and never clear.
+- **Behind gradient boosting:** by 2.1, 1.5 and 1.0 points. The first is clear, the second only just, the third is not.
+- **One reason:** leads without disposable income are recognized only partly. The MLP gives them 1.0% on average, gradient boosting 0.4%, logistic regression 1.7%, and 0.2% really converted. A tree cuts at 0 EUR with one question; a network has to build the step from many small bends.
+- **One run is not enough:** the seed alone changes the score by up to 1.2 points, as much as the gap between some models.
+- The best epoch was chosen on the same leads that are scored here, so the scores are slightly too good.
+
+_Open:_ results of the other networks.
 
 ## 4. Explainable AI
 
