@@ -166,7 +166,7 @@ The models are chosen, see [Several models](#3-several-models). The baselines ar
 
 **Overfitting is the main risk:** with its default setting (one lead per leaf), the random forest is excellent on known leads and useless on new ones. Only 867 of the 30,000 training leads converted, so trees with much freedom learn noise.
 
-**First network** ([notebook 06](../notebooks/06_mlp.ipynb), [decision 008](decisions/008-training-the-networks.md)): an MLP with two hidden layers of 64 units, 20% dropout and embeddings for the categories, 7,077 weights in total. It is trained with the log loss, batches of 256 leads and a learning rate of 0.001. These are common starting values, not tuned ones. Training stops when the validation score has not improved for 10 epochs, and the best epoch is kept.
+**First network** ([notebook 06](../notebooks/06_mlp.ipynb), [decision 008](decisions/008-training-the-networks.md)): an MLP with two hidden layers of 64 units, 20% dropout and embeddings for the categories, 7,077 weights in total. It is trained with the log loss, batches of 256 leads and a learning rate of 0.001. These are common starting values, not tuned ones; the number of layers is defended [below](#architecture-of-the-mlp). Training stops when the validation score has not improved for 10 epochs, and the best epoch is kept.
 
 | Synthetic data, improvement in log loss | Best epoch | Training | Validation |
 |---|---|---|---|
@@ -175,6 +175,31 @@ The models are chosen, see [Several models](#3-several-models). The baselines ar
 | MLP, seed 2 | 13 | 7.2% | 3.7% |
 
 **Learning curves:** in the first epochs, the loss falls on training and validation leads. Then the training loss keeps falling, while the validation loss hardly improves any more: the network starts to memorize. Longer training does not help. The validation curve jumps, because only 302 of those leads converted.
+
+#### Architecture of the MLP
+
+Two hidden layers of 64 units were picked before any comparison, as a common starting point:
+
+- **No hidden layer** is basically logistic regression.
+- **One layer** can learn bends and thresholds, such as "no money left each month".
+- **A second layer** can combine what the first one found, for example "high loan" with "low income".
+- **Each further layer** adds weights and so more room to memorize, while only 867 training leads converted.
+
+Afterwards, other shapes were compared, with three seeds each and everything else unchanged:
+
+| Synthetic data, improvement in log loss | Weights | Training, mean | Validation, mean | Lowest to highest seed |
+|---|---|---|---|---|
+| No hidden layer | 269 | 3.8% | 3.3% | 3.2% to 3.5% |
+| 1 layer, 64 units | 2,917 | 8.4% | 3.5% | 3.3% to 3.9% |
+| **2 layers, 64 units (used)** | 7,077 | 6.8% | 3.1% | 2.5% to 3.7% |
+| 3 layers, 64 units | 11,237 | 6.8% | 3.2% | 2.9% to 3.7% |
+| 4 layers, 64 units | 15,397 | 7.3% | 3.2% | 2.8% to 3.4% |
+| 2 layers, 32 units | 2,629 | 7.3% | 3.1% | 2.8% to 3.7% |
+| 2 layers, 128 units | 22,117 | 7.2% | 2.8% | 2.6% to 3.1% |
+
+- **What can be defended:** the choice is reasonable, and a deeper or wider network would not have been better. The size is not what holds the network back.
+- **What cannot be claimed:** that two layers are the best choice. One layer is at least as good, and even no hidden layer scores about the same. The expected benefit of the second layer is not visible on this data.
+- **Why two layers stay for now:** the differences are about as small as the chance between seeds, so picking the highest score would mostly pick luck. Step 7 tunes the shape together with the other settings.
 
 _Open:_ training of the other networks.
 

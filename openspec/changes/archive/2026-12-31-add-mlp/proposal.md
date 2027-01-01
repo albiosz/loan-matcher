@@ -6,7 +6,7 @@ Deep learning is the main part of the project, and no network has been trained y
 
 ## What Changes
 
-- Add notebook `06_mlp.ipynb`: an MLP with embeddings for the categories, a training loop with early stopping, learning curves, three random seeds, and a comparison with the baselines.
+- Add notebook `06_mlp.ipynb`: an MLP with embeddings for the categories, a training loop with early stopping, learning curves, three random seeds, a comparison with the baselines, and a comparison of different numbers and sizes of layers that explains the architecture.
 - Add decision 008 on how the networks are trained.
 
 Out of scope: piecewise linear encoding (step 4), tuning (step 7) and the final test (step 8).
