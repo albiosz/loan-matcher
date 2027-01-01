@@ -260,7 +260,7 @@ Again a reasonable, small choice, not a proven best one: the differences are sma
 | 3 blocks, 64 numbers | 107,007 | 6.1% | 5.0% | 4.7% to 5.1% | |
 | 2 blocks, 32 numbers | 20,329 | 6.4% | 4.7% | 4.7% to 4.8% | |
 
-Times are for 4 processor cores without a graphics card. Those of the other sizes are not comparable, because several networks were trained at once.
+Times are for 4 processor cores without a graphics card. Those of the other sizes are not comparable, because several networks were trained at once. Scores can shift slightly on another computer.
 
 - **Why this size:** it was fixed before the first run. Two blocks let the fields look at each other before the extra token reads them. Half the token size that the library suggests leaves less room to memorize.
 - **What can be defended:** every one of the 12 runs beats the best seed of the plain MLP, so the kind of network matters more than its size.

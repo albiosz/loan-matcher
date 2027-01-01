@@ -9,7 +9,7 @@ The [roadmap](https://github.com/albiosz/loan-matcher/issues/20) tests whether a
 - **The package `rtdl_revisiting_models`** provides the network. It comes from the authors of the [paper](https://arxiv.org/abs/2106.11959), like the package for the encoding ([009](009-piecewise-linear-encoding.md)).
 - **Size:** 2 blocks, 64 numbers per token, 8 attention heads, 20% dropout on the attention and 10% in the small network of each block. Two blocks let the fields look at each other before the prediction reads them. The library suggests 128 numbers for two blocks; half of that is faster and leaves less room to memorize.
 - **Same inputs and training as the MLP** ([008](008-training-the-networks.md)), without the encoding in bins. A difference then comes from the network.
-- **Category values that training never saw** get zeros, as in the MLP.
+- **Category values that training never saw** get zeros, as in the MLP. The library adds the same learned list to every value of a field, so such a token only says which field it is.
 - **Better means:** the lowest of three seeds is above the highest seed of the plain MLP. This was fixed before the first run.
 
 Alternatives:

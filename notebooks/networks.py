@@ -95,6 +95,7 @@ class FTTransformer(nn.Module):
             attention_n_heads=n_heads, attention_dropout=attention_dropout,
             ffn_d_hidden_multiplier=4 / 3, ffn_dropout=dropout, residual_dropout=0.0)   # 4 / 3 and 0.0: the library's defaults
         # Row 0 stands for a category value that training never saw. As in the MLP, it is all zeros: "no information".
+        # The library then adds a learned list per field, the same for every value, so the token only says which field it is.
         # No training lead uses this row, so it is never changed.
         with torch.no_grad():
             for embedding in self.transformer.cat_embeddings.embeddings:
