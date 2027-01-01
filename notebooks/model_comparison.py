@@ -6,7 +6,9 @@ import numpy as np
 import pandas as pd
 import torch
 from sklearn.compose import ColumnTransformer
+from sklearn.ensemble import HistGradientBoostingClassifier
 from sklearn.impute import MissingIndicator, SimpleImputer
+from sklearn.linear_model import LogisticRegression
 from sklearn.metrics import average_precision_score, roc_auc_score
 from sklearn.pipeline import make_pipeline
 from sklearn.preprocessing import OneHotEncoder, StandardScaler
@@ -48,6 +50,14 @@ def make_preprocessor():
         ("category", fill_and_encode, CATEGORIES),
         ("flag", "passthrough", FLAGS),
     ], verbose_feature_names_out=False).set_output(transform="pandas")
+
+
+def best_baselines():
+    """The two baselines the networks are compared with, with their best settings from notebook 05."""
+    return {
+        "logistic regression": make_pipeline(make_preprocessor(), LogisticRegression(max_iter=1000, C=0.1)),
+        "gradient boosting": make_pipeline(make_preprocessor(), HistGradientBoostingClassifier(random_state=42, max_leaf_nodes=4)),
+    }
 
 
 def top_precision_recall(y, p, share=TOP_SHARE):
@@ -113,6 +123,23 @@ def evaluate(y, p, average_rate, n_boot=200, seed=0):
     draws = [rng.integers(0, len(y), len(y)) for _ in range(n_boot)]
     ranges = pd.DataFrame([metrics(ys[i], ps[i]) for i in draws]).quantile([0.025, 0.975])
     return pd.DataFrame({"value": metrics(y, p), "low": ranges.iloc[0], "high": ranges.iloc[1]})
+
+
+def score_table(results, networks):
+    """The results of `evaluate` as one table: each model with its 95% ranges, then each network over its seeds.
+
+    `networks` maps the name of a network to the names of its runs in `results`, one per seed.
+    """
+    def text(metric, value):
+        return f"{value:.3f}" if metric in ("average precision", "ROC AUC") else f"{value:.1%}"
+
+    rows = {name: {m: f"{text(m, r['value'])} ({text(m, r['low'])} to {text(m, r['high'])})" for m, r in result.iterrows()}
+            for name, result in results.items()}
+    for network, names in networks.items():
+        over_seeds = pd.DataFrame({name: results[name]["value"] for name in names})
+        rows[f"{network}, mean of the seeds"] = {m: text(m, v) for m, v in over_seeds.mean(axis=1).items()}
+        rows[f"{network}, lowest to highest seed"] = {m: f"{text(m, v.min())} to {text(m, v.max())}" for m, v in over_seeds.iterrows()}
+    return pd.DataFrame(rows).T
 
 
 def compare(y, p, p_other, average_rate, n_boot=1000, seed=0):

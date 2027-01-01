@@ -22,4 +22,4 @@ Alternatives:
 
 - Models use `make_preprocessor` in `notebooks/model_comparison.py`, explained in [notebook 04](../../notebooks/04_preprocessing.ipynb).
 - Rare occupations give columns that are almost always 0. This is accepted to keep the preparation simple.
-- **Open:** the form in which the networks read numbers and categories, such as piecewise linear encoding. This is a separate step, so its effect stays visible.
+- The networks read categories as embeddings ([008](008-training-the-networks.md)) and can read numbers in bins ([009](009-piecewise-linear-encoding.md)). These are separate steps, so their effect stays visible.
