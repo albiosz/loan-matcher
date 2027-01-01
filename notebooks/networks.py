@@ -1,10 +1,13 @@
-"""Shared by the notebooks that train neural networks: the inputs, the network and the training loop.
+"""Shared by the notebooks that train neural networks: the inputs, the networks and the training loop.
 
-Notebook 06 explains every part, notebook 07 the encoding of the numbers in bins.
+Notebook 06 explains every part, notebook 07 the encoding of the numbers in bins, notebook 08 the FT-Transformer.
 """
+import time
+
 import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
+import rtdl_revisiting_models
 import torch
 from rtdl_num_embeddings import PiecewiseLinearEncoding
 from sklearn.preprocessing import OrdinalEncoder
@@ -79,23 +82,50 @@ class MLP(nn.Module):
         return self.layers(torch.cat([numbers, *embedded], dim=1)).squeeze(1)
 
 
-def count_weights(data, **shape):
-    return sum(w.numel() for w in MLP(len(data.number_columns), data.category_sizes, **shape).parameters())
+class FTTransformer(nn.Module):
+    """The FT-Transformer, built by the library of the method's authors. This class only sets its size and its inputs.
+
+    Every column becomes a token: a list of `token_size` learned numbers. `n_blocks` is the number of attention rounds.
+    """
+
+    def __init__(self, n_numbers, category_sizes, n_blocks=2, token_size=64, n_heads=8, attention_dropout=0.2, dropout=0.1):
+        super().__init__()
+        self.transformer = rtdl_revisiting_models.FTTransformer(
+            n_cont_features=n_numbers, cat_cardinalities=category_sizes, d_out=1, n_blocks=n_blocks, d_block=token_size,
+            attention_n_heads=n_heads, attention_dropout=attention_dropout,
+            ffn_d_hidden_multiplier=4 / 3, ffn_dropout=dropout, residual_dropout=0.0)   # 4 / 3 and 0.0: the library's defaults
+        # Row 0 stands for a category value that training never saw. As in the MLP, it is all zeros: "no information".
+        # No training lead uses this row, so it is never changed.
+        with torch.no_grad():
+            for embedding in self.transformer.cat_embeddings.embeddings:
+                embedding.weight[0] = 0
+
+    def forward(self, numbers, categories):
+        return self.transformer(numbers, categories).squeeze(1)
 
 
-def predict(model, inputs):
+def count_weights(data, network=MLP, **shape):
+    return sum(w.numel() for w in network(len(data.number_columns), data.category_sizes, **shape).parameters())
+
+
+def predict(model, inputs, batch_size=1000):
     model.eval()   # switches dropout off
     with torch.no_grad():   # disables the gradient calculation, which is not needed for scoring and saves memory
-        return torch.sigmoid(model(*inputs)).numpy()
+        # In groups of 1,000 leads, because attention needs a lot of memory for many leads at once.
+        logits = [model(*batch) for batch in zip(*(x.split(batch_size) for x in inputs))]
+        return torch.sigmoid(torch.cat(logits)).numpy()
 
 
-def train_network(data, seed, batch_size=256, learning_rate=0.001, patience=PATIENCE, max_epochs=200, **shape):
-    """Return the validation probabilities of the best epoch, and the scores after every epoch."""
+def train_network(data, seed, network=MLP, batch_size=256, learning_rate=0.001, patience=PATIENCE, max_epochs=200, **shape):
+    """Return the validation probabilities of the best epoch, and the scores after every epoch.
+
+    `network` is the class to train, `MLP` or `FTTransformer`; `shape` holds its settings, such as the number of layers.
+    """
     torch.manual_seed(seed)   # decides the starting weights, the order of the leads and the dropout
-    model = MLP(len(data.number_columns), data.category_sizes, **shape)
+    model = network(len(data.number_columns), data.category_sizes, **shape)
     optimizer = torch.optim.Adam(model.parameters(), lr=learning_rate)
     target = torch.tensor(data.y_train, dtype=torch.float32)
-    history, best = [], None
+    history, best, start = [], None, time.perf_counter()
     for epoch in range(1, max_epochs + 1):
         model.train()   # switches dropout on
         for batch in torch.randperm(len(target)).split(batch_size):
@@ -108,7 +138,8 @@ def train_network(data, seed, batch_size=256, learning_rate=0.001, patience=PATI
         p = predict(model, data.inputs_validation)
         history.append({"epoch": epoch,
                         "training": improvement(data.y_train, predict(model, data.inputs_train), data.average_rate),
-                        "validation": improvement(data.y_validation, p, data.average_rate)})
+                        "validation": improvement(data.y_validation, p, data.average_rate),
+                        "seconds": time.perf_counter() - start})   # since the start of the training, including the scoring
         if best is None or history[-1]["validation"] > best["validation"]:
             best = {**history[-1], "p": p}
         elif epoch - best["epoch"] >= patience:
