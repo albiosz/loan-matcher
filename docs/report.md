@@ -201,6 +201,19 @@ Afterwards, other shapes were compared, with three seeds each and everything els
 - **What cannot be claimed:** that two layers are the best choice. One layer is at least as good, and even no hidden layer scores about the same. The expected benefit of the second layer is not visible on this data.
 - **Why two layers stay for now:** the differences are about as small as the chance between seeds, so picking the highest score would mostly pick luck. Step 7 tunes the shape together with the other settings.
 
+**Why embeddings instead of one-hot encoding:** both turn a category into numbers, but only embeddings can express that two values are similar.
+
+| | One-hot encoding (baselines) | Embedding (networks) |
+|---|---|---|
+| Input for one occupation | 25 numbers: a 1 in its own column, otherwise 0 | 4 numbers |
+| Where the numbers come from | Fixed | Learned during training, together with all other weights |
+| Similarity | Every occupation is equally different from all others | Occupations that behave alike can get similar numbers |
+
+- **Main reason:** the numbers can take on a meaning for the task. What the network learns about one occupation can then help with a similar one.
+- **How they are related:** an embedding gives the same result as one-hot encoding followed by a small linear layer. It looks up the row directly instead of multiplying by zeros.
+- **Also:** the FT-Transformer needs embeddings anyway.
+- **Not tested:** whether similar occupations really got similar numbers here, and whether embeddings score better than one-hot encoding in this network.
+
 **Size of the embeddings:** each category value is described by 4 learned numbers, also picked before any comparison. The categories have 4 to 25 values, so a few numbers should be enough. Fewer could be too coarse, and more add weights that rare values have too few leads to learn from.
 
 | Synthetic data, improvement in log loss | Weights | Training, mean | Validation, mean | Lowest to highest seed |
