@@ -48,6 +48,7 @@ A loan lead is a request for a loan. The project predicts whether a lead convert
 | Models give a probability per lead, not only yes or no | It says how likely a lead is to convert, which a yes or no hides | Probabilities must match real frequencies, so the rare class is not rebalanced |
 | Networks in PyTorch, with embeddings for the categories, early stopping and three random seeds | The training loop stays visible, similar categories can share what is learned, and one run alone is partly luck | Scores of networks are shown as mean and spread |
 | Log loss as the main metric, precision and recall in the top 10% beside it; no accuracy | Always predicting "no" is right 97% of the time. Log loss checks the probabilities, precision and recall show the practical use | Models are compared by their improvement over giving every lead the average rate |
+| One log loss function for training, scores and comparisons, with the formula left to PyTorch | The author does not want several functions that do the same, nor a formula of our own to maintain | All model notebooks need PyTorch |
 
 Sources: decisions [001](decisions/001-target-definition.md), [002](decisions/002-features-known-at-prediction.md), [003](decisions/003-baseline-models-and-evaluation.md), [004](decisions/004-data-sources.md), [005](decisions/005-form-values.md), [006](decisions/006-public-statistics.md), [007](decisions/007-preprocessing.md), [008](decisions/008-training-the-networks.md).
 
@@ -192,10 +193,10 @@ Afterwards, other shapes were compared, with three seeds each and everything els
 | No hidden layer | 269 | 3.8% | 3.3% | 3.2% to 3.5% |
 | 1 layer, 64 units | 2,917 | 8.4% | 3.5% | 3.3% to 3.9% |
 | **2 layers, 64 units (used)** | 7,077 | 6.8% | 3.1% | 2.5% to 3.7% |
-| 3 layers, 64 units | 11,237 | 6.8% | 3.2% | 2.9% to 3.7% |
-| 4 layers, 64 units | 15,397 | 7.3% | 3.2% | 2.8% to 3.4% |
-| 2 layers, 32 units | 2,629 | 7.3% | 3.1% | 2.8% to 3.7% |
-| 2 layers, 128 units | 22,117 | 7.2% | 2.8% | 2.6% to 3.1% |
+| 3 layers, 64 units | 11,237 | 6.7% | 3.2% | 2.9% to 3.7% |
+| 4 layers, 64 units | 15,397 | 6.6% | 3.2% | 2.8% to 3.4% |
+| 2 layers, 32 units | 2,629 | 7.3% | 3.1% | 2.8% to 3.8% |
+| 2 layers, 128 units | 22,117 | 7.2% | 2.8% | 2.6% to 3.0% |
 
 - **What can be defended:** the choice is reasonable, and a deeper or wider network would not have been better. The size is not what holds the network back.
 - **What cannot be claimed:** that two layers are the best choice. One layer is at least as good, and even no hidden layer scores about the same. The expected benefit of the second layer is not visible on this data.
@@ -312,8 +313,8 @@ Reasons, rejected alternatives (CatBoost, AdaBoost) and what is postponed (stack
 
 | Synthetic data, validation part | Improvement in log loss | Precision, top 10% | Recall, top 10% | Average precision | ROC AUC |
 |---|---|---|---|---|---|
-| Mean of the seeds | 3.1% | 6.2% | 20.5% | 0.054 | 0.661 |
-| Lowest to highest seed | 2.5% to 3.7% | 5.3% to 6.8% | 17.5% to 22.5% | 0.051 to 0.058 | 0.650 to 0.669 |
+| Mean of the seeds | 3.1% | 6.2% | 20.6% | 0.054 | 0.661 |
+| Lowest to highest seed | 2.5% to 3.7% | 5.3% to 6.9% | 17.5% to 22.8% | 0.051 to 0.058 | 0.650 to 0.669 |
 
 - **About as good as logistic regression:** the difference in log loss improvement is -0.7 to +0.4 percentage points, depending on the seed, and never clear.
 - **Behind gradient boosting:** by 2.1, 1.5 and 1.0 points. The first is clear, the second only just, the third is not.
