@@ -12,6 +12,7 @@ The first neural network needs a library, a form for the categories, and rules f
 - **Three random seeds per network,** reported as mean and spread. Starting weights, order of the leads and dropout are random, and this alone changes the score.
 - **Common starting values, no tuning yet:** two layers of 64 units, 20% dropout, learning rate 0.001, batches of 256 leads. Tuning is step 7 of the [roadmap](https://github.com/albiosz/loan-matcher/issues/25).
 - **Why two layers:** one layer can learn thresholds, a second can combine them, and each further layer adds room to memorize. A comparison of 0 to 4 layers and of 32 to 128 units in [notebook 06](../../notebooks/06_mlp.ipynb) found no clear difference between the numbers of layers; 128 units scored lowest. Two layers are a reasonable choice, not a proven best one.
+- **Why 4 numbers per category value:** the categories have only 4 to 25 values, and more numbers add weights. Sizes from 1 to 16 showed no clear difference.
 
 Alternatives:
 

@@ -201,6 +201,18 @@ Afterwards, other shapes were compared, with three seeds each and everything els
 - **What cannot be claimed:** that two layers are the best choice. One layer is at least as good, and even no hidden layer scores about the same. The expected benefit of the second layer is not visible on this data.
 - **Why two layers stay for now:** the differences are about as small as the chance between seeds, so picking the highest score would mostly pick luck. Step 7 tunes the shape together with the other settings.
 
+**Size of the embeddings:** each category value is described by 4 learned numbers, also picked before any comparison. The categories have 4 to 25 values, so a few numbers should be enough. Fewer could be too coarse, and more add weights that rare values have too few leads to learn from.
+
+| Synthetic data, improvement in log loss | Weights | Training, mean | Validation, mean | Lowest to highest seed |
+|---|---|---|---|---|
+| 1 number per value | 5,946 | 6.7% | 2.9% | 2.4% to 3.3% |
+| 2 numbers | 6,323 | 7.2% | 2.8% | 2.4% to 3.2% |
+| **4 numbers (used)** | 7,077 | 6.8% | 3.1% | 2.5% to 3.7% |
+| 8 numbers | 8,585 | 6.0% | 3.3% | 2.6% to 3.7% |
+| 16 numbers | 11,601 | 5.3% | 3.2% | 2.9% to 3.6% |
+
+Again a reasonable, small choice, not a proven best one: the differences are smaller than the chance between seeds.
+
 _Open:_ training of the other networks.
 
 The generator notebook contains one quick check, which is not a project result. A gradient boosting model was trained on the first 80% of the year and tested on the last 20%, because a model in use also predicts later leads from earlier ones.

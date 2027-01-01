@@ -46,6 +46,6 @@ The filter command points at the Python interpreter that was active during `--in
 | [`03_choosing_metrics.ipynb`](03_choosing_metrics.ipynb) | Shows on an example model why accuracy misleads and why the project uses log loss plus precision and recall for the top 10% of leads |
 | [`04_preprocessing.ipynb`](04_preprocessing.ipynb) | Shows how gaps are filled, numbers scaled and categories turned into columns, the same way for all models |
 | [`05_simple_baselines.ipynb`](05_simple_baselines.ipynb) | Trains logistic regression, random forest and gradient boosting with a few settings each and compares them: the scores the networks have to beat |
-| [`06_mlp.ipynb`](06_mlp.ipynb) | Trains a first neural network (MLP) with early stopping and three random seeds, explains its learning curves, compares it with the baselines and checks other numbers and sizes of layers; runs a few minutes |
+| [`06_mlp.ipynb`](06_mlp.ipynb) | Trains a first neural network (MLP) with early stopping and three random seeds, explains its learning curves, compares it with the baselines and checks other sizes of layers and embeddings; runs a few minutes |
 
 [`model_comparison.py`](model_comparison.py) holds the time split, the preprocessing, the metrics and the comparison of two models that all model notebooks import.
