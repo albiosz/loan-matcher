@@ -48,6 +48,6 @@ The filter command points at the Python interpreter that was active during `--in
 | [`05_simple_baselines.ipynb`](05_simple_baselines.ipynb) | Trains logistic regression, random forest and gradient boosting with a few settings each and compares them: the scores the networks have to beat |
 | [`06_mlp.ipynb`](06_mlp.ipynb) | Trains a first neural network (MLP) with early stopping and three random seeds, explains its learning curves, compares it with the baselines and checks other sizes of layers and embeddings; runs a few minutes |
 | [`07_mlp_piecewise_linear.ipynb`](07_mlp_piecewise_linear.ipynb) | Trains the same network with its numbers split into bins (piecewise linear encoding), tries four bin counts and checks whether this helps; runs a few minutes |
-| [`08_ft_transformer.ipynb`](08_ft_transformer.ipynb) | Trains an FT-Transformer, a network that compares the fields of a lead with each other, and compares its scores and training time with the plain network |
+| [`08_ft_transformer.ipynb`](08_ft_transformer.ipynb) | Trains an FT-Transformer, a network that compares the fields of a lead with each other, and compares its scores and training time with the plain network; runs about 25 minutes |
 
 [`model_comparison.py`](model_comparison.py) holds the time split, the preprocessing, the metrics and the comparison of two models that all model notebooks import. [`networks.py`](networks.py) holds the neural networks, the preparation of their inputs and the training loop.
