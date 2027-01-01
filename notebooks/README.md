@@ -19,6 +19,8 @@ The filter is installed per clone (it lives in `.git/`, not in the repository), 
 source .venv/bin/activate
 pip install nbstripout
 nbstripout --install
+git config merge.autoStash true    # lets you pull after running notebooks
+git config rebase.autoStash true   # the same for git pull --rebase
 ```
 
 ### Verify it is active
@@ -31,6 +33,13 @@ git diff --cached notebooks/<name>.ipynb   # shows "outputs": [] and "execution_
 ```
 
 The filter command points at the Python interpreter that was active during `--install`. If you move or recreate `.venv`, run `nbstripout --install` again.
+
+### Pulling after running a notebook
+
+Running a notebook changes its file size, so git lists it as modified although only outputs changed and `git diff` is empty. Without the two `autoStash` settings, `git pull` then refuses to update that notebook. With them, git sets local changes aside, pulls and puts them back:
+
+- Real edits are kept. If a pulled commit changed the same lines, git reports a conflict in the notebook and also keeps your version in `git stash`.
+- Outputs of all notebooks you ran are gone when the pull brings something new, because the filter strips them. To keep them, run `git add notebooks/*.ipynb` before `git pull`. Git then sees that nothing but outputs changed, and only notebooks that the pull updates lose theirs. Real edits are staged by this.
 
 ### Consequences
 

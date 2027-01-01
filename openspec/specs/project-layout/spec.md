@@ -100,6 +100,21 @@ Committed notebooks SHALL NOT contain cell outputs or execution counts. Output s
 - **WHEN** a contributor follows the verification step in `notebooks/README.md`
 - **THEN** they can tell whether the filter is active in their clone
 
+### Requirement: Pulling after running notebooks
+The one-time setup in `notebooks/README.md` SHALL configure each clone so that a notebook with only changed outputs does not block `git pull`, and SHALL explain what happens to local edits and outputs.
+
+#### Scenario: Pull after running a notebook
+- **WHEN** a notebook was only run locally and the pull updates the same notebook
+- **THEN** the pull succeeds without a manual stash or commit
+
+#### Scenario: Pull with real edits
+- **WHEN** a notebook has local edits to its code or text
+- **THEN** the pull keeps them, in the notebook or, after a conflict, also in the stash
+
+#### Scenario: Keeping outputs
+- **WHEN** a contributor wants to keep local outputs during a pull
+- **THEN** `notebooks/README.md` gives the command for it
+
 ### Requirement: Report material
 `docs/report.md` SHALL collect the material that is relevant for the project report, ordered by the grading criteria in `docs/project/requirements.md`. It SHALL give the reasons behind choices and link to the source of each topic instead of repeating all details. Parts of the project that have not happened yet MUST be marked as open, and results on synthetic data MUST be labeled as such.
 
