@@ -28,6 +28,8 @@ git config rebase.autoStash true   # the same for git pull --rebase
 ```bash
 git config --get filter.nbstripout.clean   # prints the nbstripout command
 cat .git/info/attributes                   # contains: *.ipynb filter=nbstripout
+git config --get merge.autoStash           # true
+git config --get rebase.autoStash          # true
 git add notebooks/<name>.ipynb
 git diff --cached notebooks/<name>.ipynb   # shows "outputs": [] and "execution_count": null
 ```
@@ -38,8 +40,8 @@ The filter command points at the Python interpreter that was active during `--in
 
 Running a notebook changes its file size, so git lists it as modified although only outputs changed and `git diff` is empty. Without the two `autoStash` settings, `git pull` then refuses to update that notebook. With them, git sets local changes aside, pulls and puts them back:
 
-- Real edits are kept. If a pulled commit changed the same lines, git reports a conflict in the notebook and also keeps your version in `git stash`.
-- Outputs of all notebooks you ran are gone when the pull brings something new, because the filter strips them. To keep them, run `git add notebooks/*.ipynb` before `git pull`. Git then sees that nothing but outputs changed, and only notebooks that the pull updates lose theirs. Real edits are staged by this.
+- Real edits are kept. If a pulled commit changed the same lines, git reports a conflict in the notebook and also keeps your version in `git stash`. A notebook with conflict markers does not open, so choose one version: `git checkout HEAD -- <notebook>` for the pulled one or `git checkout stash@{0} -- <notebook>` for yours. Run `git stash drop` only when you no longer need your version.
+- Outputs of all notebooks you ran are gone when the pull brings something new, because the filter strips them. To keep them, run `git add -u notebooks/` before `git pull`. Git then sees that nothing but outputs changed, and only notebooks that the pull updates lose theirs. Real edits are staged by this.
 
 ### Consequences
 
