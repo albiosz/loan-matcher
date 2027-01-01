@@ -24,4 +24,4 @@ Alternatives:
 
 - The best epoch is chosen on the leads that are also scored, so the scores are slightly too good. The final test on untouched leads corrects this.
 - PyTorch is a new package to install, listed in the [notebooks README](../../notebooks/README.md).
-- Scores can differ slightly on another computer, even with the same seed.
+- Scores can differ slightly on another computer, even with the same seed. The same happens when a calculation is only rounded differently: tiny differences grow during training.

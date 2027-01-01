@@ -7,7 +7,7 @@ The notebooks are the main result of this project.
 - Files are numbered in run/reading order: `01_eda.ipynb`, `02_baseline.ipynb`, ...
 - Each notebook starts with a short goal and ends with a short conclusion.
 - Course examples live in [`examples/`](examples/). Copy one to a numbered notebook before modifying it.
-- Python packages used so far: `pandas`, `numpy`, `matplotlib`, `scipy`, `scikit-learn`, `torch` (PyTorch, for the neural networks). There is no environment file yet; install them into `.venv` with `pip`.
+- Python packages used so far: `pandas`, `numpy`, `matplotlib`, `scipy`, `scikit-learn`, `torch` (PyTorch, for the neural networks and the log loss, so every notebook from 03 on needs it). There is no environment file yet; install them into `.venv` with `pip`.
 
 ## Stripping outputs (nbstripout)
 

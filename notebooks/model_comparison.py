@@ -4,11 +4,13 @@ Notebook 03 explains the metrics, notebook 04 the preprocessing, notebook 05 how
 """
 import numpy as np
 import pandas as pd
+import torch
 from sklearn.compose import ColumnTransformer
 from sklearn.impute import MissingIndicator, SimpleImputer
-from sklearn.metrics import average_precision_score, log_loss, roc_auc_score
+from sklearn.metrics import average_precision_score, roc_auc_score
 from sklearn.pipeline import make_pipeline
 from sklearn.preprocessing import OneHotEncoder, StandardScaler
+from torch.nn.functional import binary_cross_entropy_with_logits
 
 TOP_SHARE = 0.10   # share of leads counted as "yes": those with the highest probability (assumption)
 
@@ -62,11 +64,29 @@ def top_precision_recall(y, p, share=TOP_SHARE):
     return found / n, found / y.sum()
 
 
+def log_loss_per_lead(target, logits):
+    """The log loss of each single lead. The only place where the project calculates it; the formula is PyTorch's.
+
+    `logits` are the raw values a network gives before they are turned into probabilities. Both inputs are tensors.
+    The networks are trained with the mean of this loss.
+    """
+    return binary_cross_entropy_with_logits(logits, target, reduction="none")
+
+
+def loss_per_lead(y, p):
+    """The log loss of each single lead, for models that give probabilities: the penalty explained in notebook 03."""
+    target = torch.tensor(np.asarray(y, float))
+    probabilities = torch.tensor(np.asarray(p, float))
+    # Turn the probabilities back into raw values. A probability of exactly 0 or 1 would make the loss infinite,
+    # so `eps` keeps them between 0.000001 and 0.999999.
+    logits = torch.logit(probabilities, eps=1e-6)
+    return log_loss_per_lead(target, logits).numpy()
+
+
 def improvement(y, p, average_rate):
     """How much lower the log loss is than when every lead gets the average rate (1 = perfect, 0 = no better)."""
-    y, p = np.asarray(y, int), np.asarray(p, float)
-    p = np.clip(p, 1e-6, 1 - 1e-6)   # a probability of exactly 0 or 1 could make the loss infinite
-    return 1 - log_loss(y, p) / log_loss(y, np.full(len(y), average_rate))
+    reference = np.full(len(y), average_rate)
+    return 1 - loss_per_lead(y, p).mean() / loss_per_lead(y, reference).mean()
 
 
 def evaluate(y, p, average_rate, n_boot=200, seed=0):
@@ -93,12 +113,6 @@ def evaluate(y, p, average_rate, n_boot=200, seed=0):
     draws = [rng.integers(0, len(y), len(y)) for _ in range(n_boot)]
     ranges = pd.DataFrame([metrics(ys[i], ps[i]) for i in draws]).quantile([0.025, 0.975])
     return pd.DataFrame({"value": metrics(y, p), "low": ranges.iloc[0], "high": ranges.iloc[1]})
-
-
-def loss_per_lead(y, p):
-    """The log loss of each single lead: the penalty explained in notebook 03."""
-    p = np.clip(np.asarray(p, float), 1e-6, 1 - 1e-6)   # as in `improvement`: never infinite
-    return -np.where(np.asarray(y, int) == 1, np.log(p), np.log(1 - p))
 
 
 def compare(y, p, p_other, average_rate, n_boot=1000, seed=0):
