@@ -9,8 +9,8 @@ What matters for the project report, ordered by the [grading criteria](project/r
 | Criterion | Points | Material so far |
 |---|---|---|
 | [Documentation](#1-documentation) | 7 | Pipeline overview, decisions and lessons; personal reflection open |
-| [ML pipeline](#2-ml-pipeline) | 14 | Data, analysis, training of the baselines and the first network; other networks, optimization, error analysis and final test open |
-| [Several models](#3-several-models) | 7 | Models chosen, baselines and MLP compared; other networks open |
+| [ML pipeline](#2-ml-pipeline) | 14 | Data, analysis, training of the baselines and the MLP with and without encoding; FT-Transformer, optimization, error analysis and final test open |
+| [Several models](#3-several-models) | 7 | Models chosen, baselines and MLP with and without encoding compared; FT-Transformer open |
 | [Explainable AI](#4-explainable-ai) | 7 | Open |
 | [Presentation](#5-presentation) | 5 | Open |
 
@@ -27,7 +27,7 @@ A loan lead is a request for a loan. The project predicts whether a lead convert
 | 1. Define the target | Done, one rule open | [Decision 001](decisions/001-target-definition.md) |
 | 2. Get data | Synthetic data done, real data not accessible yet | [Notebook 01](../notebooks/01_synthetic_data.ipynb) |
 | 3. Explore the data | Done for synthetic data | [Notebook 02](../notebooks/02_eda.ipynb) |
-| 4. Preprocess, choose and train models | Preprocessing, baselines and MLP done, other networks open | [Notebook 04](../notebooks/04_preprocessing.ipynb), [notebook 05](../notebooks/05_simple_baselines.ipynb), [notebook 06](../notebooks/06_mlp.ipynb), [decision 003](decisions/003-baseline-models-and-evaluation.md), [roadmap](https://github.com/albiosz/loan-matcher/issues/25) |
+| 4. Preprocess, choose and train models | Preprocessing, baselines and MLP with and without encoding done, FT-Transformer open | [Notebook 04](../notebooks/04_preprocessing.ipynb), [notebook 05](../notebooks/05_simple_baselines.ipynb), [notebook 06](../notebooks/06_mlp.ipynb), [notebook 07](../notebooks/07_mlp_piecewise_linear.ipynb), [decision 003](decisions/003-baseline-models-and-evaluation.md), [roadmap](https://github.com/albiosz/loan-matcher/issues/25) |
 | 5. Optimize | Open | |
 | 6. Test, evaluate, analyze errors | Metrics chosen, final test open | [Notebook 03](../notebooks/03_choosing_metrics.ipynb), [decision 003](decisions/003-baseline-models-and-evaluation.md) |
 | 7. Explain the results | Open | |
@@ -47,10 +47,11 @@ A loan lead is a request for a loan. The project predicts whether a lead convert
 | Three simple baselines, then an MLP and an FT-Transformer as the main part | The course is about deep learning, and the question is whether it improves the prediction | The baselines stay short; most work goes into improving the networks step by step |
 | Models give a probability per lead, not only yes or no | It says how likely a lead is to convert, which a yes or no hides | Probabilities must match real frequencies, so the rare class is not rebalanced |
 | Networks in PyTorch, with embeddings for the categories, early stopping and three random seeds | The training loop stays visible, similar categories can share what is learned, and one run alone is partly luck | Scores of networks are shown as mean and spread |
+| Piecewise linear encoding with bins from quantiles, calculated by the library of the method's authors | It makes thresholds easier to learn, and the target is not needed for the bins | Tested as a separate step; the gain is not larger than chance |
 | Log loss as the main metric, precision and recall in the top 10% beside it; no accuracy | Always predicting "no" is right 97% of the time. Log loss checks the probabilities, precision and recall show the practical use | Models are compared by their improvement over giving every lead the average rate |
 | One log loss function for training, scores and comparisons, with the formula left to PyTorch | The author does not want several functions that do the same, nor a formula of our own to maintain | All model notebooks need PyTorch |
 
-Sources: decisions [001](decisions/001-target-definition.md), [002](decisions/002-features-known-at-prediction.md), [003](decisions/003-baseline-models-and-evaluation.md), [004](decisions/004-data-sources.md), [005](decisions/005-form-values.md), [006](decisions/006-public-statistics.md), [007](decisions/007-preprocessing.md), [008](decisions/008-training-the-networks.md).
+Sources: decisions [001](decisions/001-target-definition.md), [002](decisions/002-features-known-at-prediction.md), [003](decisions/003-baseline-models-and-evaluation.md), [004](decisions/004-data-sources.md), [005](decisions/005-form-values.md), [006](decisions/006-public-statistics.md), [007](decisions/007-preprocessing.md), [008](decisions/008-training-the-networks.md), [009](decisions/009-piecewise-linear-encoding.md).
 
 ### Experience and self-reflection
 
@@ -129,11 +130,12 @@ The same for all models, learned from the training part only, because a model in
 | Fill missing numbers | Median, plus a column "was missing" for each number that has gaps in training | The median is not pulled up by a few very high values, and a missing value can be a hint |
 | Fill missing categories | Own value `not_given` | An empty relationship means a single applicant |
 | Scale numbers | Average 0, standard deviation 1 | Otherwise a column could dominate just because of its unit |
+| Encode numbers in bins | Only for the networks with piecewise linear encoding, see [below](#piecewise-linear-encoding) | Makes thresholds easier to learn |
 | Encode categories | One column per value; for the networks, an embedding (4 learned numbers per value) | Numbering the values would suggest an order. Unknown values get 0 everywhere |
 
 Some columns have missing values on purpose, to imitate a real export: education 4%, residence duration 3%, employment duration 2%, number of children 2%, occupation group 1%.
 
-_Open:_ derived features, and piecewise linear encoding of the numbers for the networks (steps 4 and 6).
+_Open:_ derived features, and the encoding for the FT-Transformer (step 6).
 
 ### Statistical analysis
 
@@ -227,7 +229,23 @@ Afterwards, other shapes were compared, with three seeds each and everything els
 
 Again a reasonable, small choice, not a proven best one: the differences are smaller than the chance between seeds.
 
-_Open:_ training of the other networks.
+#### Piecewise linear encoding
+
+**What it does** ([notebook 07](../notebooks/07_mlp_piecewise_linear.ipynb), [decision 009](decisions/009-piecewise-linear-encoding.md)): each of the 13 numbers is cut into bins that hold about the same number of training leads. The network gets one value per bin: 1 if the number lies above the bin, 0 if below, and a share if inside. Each bin has its own weight in the first layer, so the effect of a number can differ between low and high values. Network, training and seeds stay the same.
+
+| Synthetic data, improvement in log loss | Weights | Training, mean | Validation, mean | Lowest to highest seed |
+|---|---|---|---|---|
+| Plain MLP | 7,077 | 6.8% | 3.1% | 2.5% to 3.7% |
+| Up to 4 bins | 8,997 | 6.7% | 2.8% | 2.8% to 2.9% |
+| Up to 8 bins | 11,429 | 6.3% | 3.5% | 3.3% to 3.9% |
+| **Up to 16 bins (best)** | 15,653 | 7.7% | 3.6% | 3.5% to 3.8% |
+| Up to 32 bins | 23,909 | 7.2% | 3.5% | 3.4% to 3.7% |
+
+- **Four bins are too coarse:** the lowest bin of the disposable income reaches from about -20,000 to 644 EUR, so the threshold at 0 EUR disappears in it. From 8 bins on, one edge lies exactly at 0.
+- **Between 8 and 32 bins,** no clear difference can be seen.
+- **Not tested:** bins chosen with the target, and extra learned layers per number. The paper describes both.
+
+_Open:_ training of the FT-Transformer.
 
 The generator notebook contains one quick check, which is not a project result. A gradient boosting model was trained on the first 80% of the year and tested on the last 20%, because a model in use also predicts later leads from earlier ones.
 
@@ -288,7 +306,7 @@ Reasons, rejected alternatives (CatBoost, AdaBoost) and what is postponed (stack
 | [1. Set up a fair comparison](https://github.com/albiosz/loan-matcher/issues/16) | Always "no" is 97% accurate, so accuracy does not help | Confirmed; log loss chosen as the main metric. Split, preprocessing and metrics are shared by all models |
 | [2. Simple baselines](https://github.com/albiosz/loan-matcher/issues/17) | Tree ensembles rank somewhat better than logistic regression | Partly confirmed: better log loss and ROC AUC, but not better in the top 10% |
 | [3. MLP](https://github.com/albiosz/loan-matcher/issues/18) | About the level of the baselines, probably not better than boosting | Partly confirmed: level of logistic regression, behind the tree models |
-| [4. MLP with piecewise linear encoding](https://github.com/albiosz/loan-matcher/issues/19) | Better than the plain MLP | _Open_ |
+| [4. MLP with piecewise linear encoding](https://github.com/albiosz/loan-matcher/issues/19) | Better than the plain MLP | Not confirmed: better on average, but not by more than the variation between seeds |
 | [5. FT-Transformer](https://github.com/albiosz/loan-matcher/issues/20) | Better than the plain MLP, slower to train | _Open_ |
 | [6. FT-Transformer with piecewise linear encoding](https://github.com/albiosz/loan-matcher/issues/21) | Better than without the encoding | _Open_ |
 | [7. Tune the networks](https://github.com/albiosz/loan-matcher/issues/22) | Small gain | _Open_ |
@@ -322,7 +340,19 @@ Reasons, rejected alternatives (CatBoost, AdaBoost) and what is postponed (stack
 - **One run is not enough:** the seed alone changes the score by up to 1.2 points, as much as the gap between some models.
 - The best epoch was chosen on the same leads that are scored here, so the scores are slightly too good.
 
-_Open:_ results of the other networks.
+**Results of the MLP with piecewise linear encoding** ([notebook 07](../notebooks/07_mlp_piecewise_linear.ipynb)), up to 16 bins, same three seeds:
+
+| Synthetic data, validation part | Improvement in log loss | Precision, top 10% | Recall, top 10% | Average precision | ROC AUC |
+|---|---|---|---|---|---|
+| Mean of the seeds | 3.6% | 6.0% | 19.9% | 0.051 | 0.662 |
+| Lowest to highest seed | 3.5% to 3.8% | 5.8% to 6.1% | 19.2% to 20.2% | 0.050 to 0.051 | 0.658 to 0.667 |
+
+- **The gain is not larger than chance.** Before the run, "it helped" was defined as: the lowest seed with encoding is above the highest seed without. It is not (3.5% and 3.7%). Seed by seed, the difference is +1.0, +0.7 and -0.2 percentage points, never clear.
+- **The threshold is found:** leads without disposable income now get 0.5% on average instead of 1.0%. Gradient boosting gives 0.4%, and 0.2% really converted. These are only 13% of the leads, so the total score changes little.
+- **Still behind gradient boosting** by 0.9 to 1.2 points, for one seed clearly.
+- **Limits:** the number of bins was chosen on the same leads that are scored here, which favors the encoding. With about 300 converting leads and three seeds, a small gain cannot be told from chance, so the result does not show that the encoding is useless.
+
+_Open:_ results of the FT-Transformer.
 
 ## 4. Explainable AI
 
