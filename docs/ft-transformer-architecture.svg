@@ -206,9 +206,9 @@
 <text x="568" y="735" font-size="19" fill="#c75b12" font-weight="700" text-anchor="start">What</text>
 <text x="628" y="735" font-size="19" fill="#1f2733" font-weight="400" text-anchor="start">Splits a number into bins that fill up in order.</text>
 <text x="568" y="775" font-size="19" fill="#c75b12" font-weight="700" text-anchor="start">Why</text>
-<text x="628" y="775" font-size="19" fill="#1f2733" font-weight="400" text-anchor="start">Each bin has its own learned list. The effect</text>
-<text x="628" y="802" font-size="19" fill="#1f2733" font-weight="400" text-anchor="start">of a number can change from bin to bin,</text>
-<text x="628" y="829" font-size="19" fill="#1f2733" font-weight="400" text-anchor="start">for example at 0 EUR of disposable income.</text>
+<text x="628" y="775" font-size="19" fill="#1f2733" font-weight="400" text-anchor="start">Without it, each extra euro moves the token</text>
+<text x="628" y="802" font-size="19" fill="#1f2733" font-weight="400" text-anchor="start">equally far. With it, the effect can differ per</text>
+<text x="628" y="829" font-size="19" fill="#1f2733" font-weight="400" text-anchor="start">bin: strong at low incomes, weak at high ones.</text>
 <rect x="1070" y="655" width="500" height="205" rx="14" fill="#f3eafb" stroke="#7b3fb5" stroke-width="2"/>
 <circle cx="1102" cy="688" r="17" fill="#7b3fb5"/>
 <text x="1102" y="695" font-size="20" fill="#fff" font-weight="700" text-anchor="middle">3</text>
