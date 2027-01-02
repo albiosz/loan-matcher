@@ -16,18 +16,11 @@ All example values marked _made up_ only show the calculation. They do not come 
 
 ## 1. The short version
 
-FT stands for **feature tokenizer**. The network has three parts:
+FT stands for **feature tokenizer**. The diagram shows the whole network, with its three most important parts in color: the feature tokenizer, PLE and the extra token.
 
-```mermaid
-flowchart TD
-    A["One lead: 20 number columns + 5 categories"] --> B["Feature tokenizer<br/>each field becomes a token of 64 numbers"]
-    B --> C["25 tokens"]
-    X["Extra token (CLS)<br/>the same start for every lead"] --> D
-    C --> D["Block 1: all 26 tokens look at each other"]
-    D --> E["Block 2: the extra token reads all 26 tokens"]
-    E --> F["Only the extra token is kept: 64 numbers"]
-    F --> G["Last layer: one number, turned into a probability"]
-```
+[![A lead goes through the feature tokenizer, where numbers can be split into bins by PLE. Each field becomes a token of 64 numbers, and an extra token joins them. In block 1 all tokens look at each other, in block 2 only the extra token reads the others. It alone gives the prediction.](ft-transformer-architecture.svg)](ft-transformer-architecture.svg)
+
+PLE is optional. Without it, the scaled income is multiplied by one learned list, like the yes/no field. Click the diagram to enlarge it. It has the format of a slide, so it can also be used in a presentation.
 
 | Part | Problem it solves |
 |---|---|
