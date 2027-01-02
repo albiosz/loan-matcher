@@ -3,7 +3,7 @@
   <component name="Black">
     <option name="sdkName" value="Python 3.15 (loan-matcher)" />
   </component>
-  <component name="ProjectRootManager" version="2" languageLevel="JDK_25" default="true" project-jdk-name="~/Studium/sem5/DL_(Deep_Learning)/ZProjekt/loan-matcher/.venv" project-jdk-type="Python SDK">
+  <component name="ProjectRootManager" version="2" languageLevel="JDK_25" default="true" project-jdk-name="~/Studium/sem5/DL_(Deep_Learning)/2_projekt/loan-matcher/.venv" project-jdk-type="Python SDK">
     <output url="file://$PROJECT_DIR$/out" />
   </component>
 </project>

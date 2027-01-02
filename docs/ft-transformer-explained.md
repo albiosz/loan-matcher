@@ -16,18 +16,11 @@ All example values marked _made up_ only show the calculation. They do not come 
 
 ## 1. The short version
 
-FT stands for **feature tokenizer**. The network has three parts:
+FT stands for **feature tokenizer**. The diagram shows the whole network, with its three most important parts in color: the feature tokenizer, PLE and the extra token.
 
-```mermaid
-flowchart TD
-    A["One lead: 20 number columns + 5 categories"] --> B["Feature tokenizer<br/>each field becomes a token of 64 numbers"]
-    B --> C["25 tokens"]
-    X["Extra token (CLS)<br/>the same start for every lead"] --> D
-    C --> D["Block 1: all 26 tokens look at each other"]
-    D --> E["Block 2: the extra token reads all 26 tokens"]
-    E --> F["Only the extra token is kept: 64 numbers"]
-    F --> G["Last layer: one number, turned into a probability"]
-```
+[![A lead goes through the feature tokenizer, where numbers can be split into bins by PLE. Each field becomes a token of 64 numbers, and an extra token joins them. In block 1 all tokens look at each other, in block 2 only the extra token reads the others. It alone gives the prediction.](ft-transformer-architecture.svg)](ft-transformer-architecture.svg)
+
+PLE is optional. Without it, the scaled income is multiplied by one learned list, like the yes/no field. Click the diagram to enlarge it. It has the format of a slide, so it can also be used in a presentation.
 
 | Part | Problem it solves |
 |---|---|
@@ -267,7 +260,7 @@ Equal edges are merged. Most leads have no open credit, for example, so that fie
 - **The price:** each bin needs its own list. That makes 147 × 64 = 9,408 weights instead of 13 × 64 = 832, which adds about 12% to the 73,557 weights of the whole network. More weights leave more room to memorize. The notebook counts 86,037 weights, because the library reserves 16 lists for every field, even if a field has fewer bins. The spare lists are never used.
 - **In the paper that introduced PLE,** it often helps MLPs and transformers, but not on every dataset.
 - **For our MLP (synthetic data),** the gain was not larger than chance, although the threshold at 0 EUR was found much better.
-- **For our FT-Transformer:** open until step 6.
+- **For our FT-Transformer (synthetic data):** the same picture. 4.8% improvement in log loss instead of 4.6%, not more than chance, while the threshold at 0 EUR is found better. The gain over the MLP comes from the transformer, not from PLE.
 
 **How it is built:** the library [`rtdl_num_embeddings`](https://github.com/yandex-research/rtdl-num-embeddings) offers both steps in one module, `PiecewiseLinearEmbeddings`, in two versions. We use A, the one described above, from the paper. B, which the library recommends, starts as the plain tokenizer from section 2 and learns the bends as a correction on top. The reasons are in [decision 011](decisions/011-ft-transformer-with-encoding.md).
 
@@ -295,7 +288,7 @@ In block 1, each of the 26 tokens looks at all 26, which gives 676 attention wei
 The MLP puts all fields into one long row and mixes them with the same weights for every lead. The FT-Transformer keeps the fields apart and decides for each lead which ones to combine.
 
 **Is it better?**
-On our synthetic data, it beats the plain MLP and is level with gradient boosting, with far more computing time. The paper also finds no model that is always best.
+On our synthetic data, it beats the MLP and is level with gradient boosting, with far more computing time. This holds with and without PLE. The paper also finds no model that is always best.
 
 ## 7. Our settings and the papers
 

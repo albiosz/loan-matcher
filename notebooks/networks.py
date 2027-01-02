@@ -93,11 +93,11 @@ class MLP(nn.Module):
 class NumberTokensWithBins(nn.Module):
     """Turns the 20 number columns of a lead into 20 tokens. The 13 scaled numbers are split into bins first.
 
-    `bins`: a list with the bin edges of each of the 13 numbers, as in `MLP`.
-    `n_numbers`: all number columns, here 20. The other 7 ("was missing" and yes/no) keep the plain token of the library.
-    `token_size`: how many numbers describe one field, here 64.
-    `version`: how the library turns bins into a token. "A": a learned start list plus one learned list per bin.
-    "B": the plain token (one straight line) plus a correction per bin, which starts at zero.
+    - `bins`: a list with the bin edges of each of the 13 numbers, as in `MLP`.
+    - `n_numbers`: all number columns, here 20. The other 7 ("was missing" and yes/no) keep the plain token of the library.
+    - `token_size`: how many numbers describe one field, here 64.
+    - `version`: how the library turns bins into a token. "A": a learned start list plus one learned list per bin.
+      "B": the plain token (one straight line) plus a correction per bin, which starts at zero.
     """
 
     def __init__(self, bins, n_numbers, token_size, version="A"):
@@ -115,12 +115,13 @@ class NumberTokensWithBins(nn.Module):
 class FTTransformer(nn.Module):
     """The FT-Transformer, built by the library of the method's authors. This class only sets its size and its inputs.
 
-    Every column becomes a token: a list of `token_size` learned numbers. `n_blocks` is the number of attention rounds.
-    `n_numbers` and `category_sizes` mean the same as in `MLP`: 20 number columns and 5 categories give 25 tokens per lead.
-    The library adds one extra token that belongs to no field. It ends up as a summary of the whole lead, and the
-    prediction is made from this token alone.
-    `bins`: the bin edges of the 13 numbers, as in `MLP`. Without it, a number moves its token along a straight line.
-    `bin_version`: "A" or "B", see `NumberTokensWithBins`. Only used together with `bins`.
+    Every column becomes a token: a list of `token_size` learned numbers.
+    - `n_blocks` is the number of attention rounds.
+    - `n_numbers` and `category_sizes` mean the same as in `MLP`: 20 number columns and 5 categories give 25 tokens per lead.
+    - `bins`: the bin edges of the 13 numbers, as in `MLP`. Without it, a number moves its token along a straight line.
+    - `bin_version`: "A" or "B", see `NumberTokensWithBins`. Only used together with `bins`.
+    - The library adds one extra token that belongs to no field. It ends up as a summary of the whole lead, and the
+      prediction is made from this token alone.
     """
 
     def __init__(self, n_numbers, category_sizes, n_blocks=2, token_size=64, n_heads=8, attention_dropout=0.2, dropout=0.1,
