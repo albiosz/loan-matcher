@@ -2,7 +2,7 @@
 
 A reference to come back to when the details have faded. It explains how the network works, why each part exists, and how piecewise linear encoding (PLE) fits in. Scores and the reasons for our settings are in [report.md](report.md) and [decision 010](decisions/010-ft-transformer.md).
 
-**State:** the FT-Transformer is built ([notebook 08](../notebooks/08_ft_transformer.ipynb)). PLE is built for the MLP ([notebook 07](../notebooks/07_mlp_piecewise_linear.ipynb)), but not yet for the FT-Transformer ([step 6](https://github.com/albiosz/loan-matcher/issues/21)).
+**State:** the FT-Transformer is built without PLE ([notebook 08](../notebooks/08_ft_transformer.ipynb)) and with PLE ([notebook 09](../notebooks/09_ft_transformer_piecewise_linear.ipynb)). The MLP has both versions too ([notebook 07](../notebooks/07_mlp_piecewise_linear.ipynb)).
 
 All example values marked _made up_ only show the calculation. They do not come from a trained network.
 
@@ -257,12 +257,12 @@ Equal edges are merged. Most leads have no open credit, for example, so that fie
 
 ### What to expect from it
 
-- **The price:** each bin needs its own list. That makes 147 × 64 = 9,408 weights instead of 13 × 64 = 832, which adds about 12% to the 73,557 weights of the whole network. More weights leave more room to memorize.
+- **The price:** each bin needs its own list. That makes 147 × 64 = 9,408 weights instead of 13 × 64 = 832, which adds about 12% to the 73,557 weights of the whole network. More weights leave more room to memorize. The notebook counts 86,037 weights, because the library reserves 16 lists for every field, even if a field has fewer bins. The spare lists are never used.
 - **In the paper that introduced PLE,** it often helps MLPs and transformers, but not on every dataset.
 - **For our MLP (synthetic data),** the gain was not larger than chance, although the threshold at 0 EUR was found much better.
-- **For our FT-Transformer:** open until step 6.
+- **For our FT-Transformer (synthetic data):** the same picture. 4.8% improvement in log loss instead of 4.6%, not more than chance, while the threshold at 0 EUR is found better. The gain over the MLP comes from the transformer, not from PLE.
 
-**To decide in step 6:** the library [`rtdl_num_embeddings`](https://github.com/yandex-research/rtdl-num-embeddings) offers both steps in one module, `PiecewiseLinearEmbeddings`, in two versions. A is the one described above, from the paper. B, which the library recommends, starts as the plain tokenizer from section 2 and learns the bends as a correction on top.
+**How it is built:** the library [`rtdl_num_embeddings`](https://github.com/yandex-research/rtdl-num-embeddings) offers both steps in one module, `PiecewiseLinearEmbeddings`, in two versions. We use A, the one described above, from the paper. B, which the library recommends, starts as the plain tokenizer from section 2 and learns the bends as a correction on top. The reasons are in [decision 011](decisions/011-ft-transformer-with-encoding.md).
 
 ## 6. Questions that come up again
 
@@ -288,7 +288,7 @@ In block 1, each of the 26 tokens looks at all 26, which gives 676 attention wei
 The MLP puts all fields into one long row and mixes them with the same weights for every lead. The FT-Transformer keeps the fields apart and decides for each lead which ones to combine.
 
 **Is it better?**
-On our synthetic data, it beats the plain MLP and is level with gradient boosting, with far more computing time. The paper also finds no model that is always best.
+On our synthetic data, it beats the MLP and is level with gradient boosting, with far more computing time. This holds with and without PLE. The paper also finds no model that is always best.
 
 ## 7. Our settings and the papers
 
@@ -298,11 +298,12 @@ On our synthetic data, it beats the plain MLP and is level with gradient boostin
 | Blocks | 2 | 3 | `n_blocks` |
 | Heads | 8 | 8 | `n_heads` |
 | Dropout: attention / small network | 20% / 10% | 20% / 10% | `attention_dropout`, `dropout` |
+| Bins per number (with PLE) | up to 16 | not part of this paper | `bins` |
 | Learning rate | 0.001 | 0.0001 | `train_network` |
 
 Our class `FTTransformer` in [`networks.py`](../notebooks/networks.py) sets these values. The network itself comes from the library [`rtdl_revisiting_models`](https://github.com/yandex-research/rtdl-revisiting-models), written by the authors of the paper.
 
-Where the 73,557 weights are:
+Where the 73,557 weights are (without PLE):
 
 | Part | Weights |
 |---|---|

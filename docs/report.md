@@ -9,8 +9,8 @@ What matters for the project report, ordered by the [grading criteria](project/r
 | Criterion | Points | Material so far |
 |---|---|---|
 | [Documentation](#1-documentation) | 7 | Pipeline overview, decisions and lessons; personal reflection open |
-| [ML pipeline](#2-ml-pipeline) | 14 | Data, analysis, training of the baselines, the MLP with and without encoding and the FT-Transformer; its version with encoding, optimization, error analysis and final test open |
-| [Several models](#3-several-models) | 7 | Models chosen, baselines, MLP with and without encoding and FT-Transformer compared; FT-Transformer with encoding open |
+| [ML pipeline](#2-ml-pipeline) | 14 | Data, analysis, training of the baselines, the MLP and the FT-Transformer, each with and without encoding; optimization, error analysis and final test open |
+| [Several models](#3-several-models) | 7 | Models chosen, baselines, MLP and FT-Transformer with and without encoding compared; tuned networks and final test open |
 | [Explainable AI](#4-explainable-ai) | 7 | Open |
 | [Presentation](#5-presentation) | 5 | Open |
 
@@ -27,7 +27,7 @@ A loan lead is a request for a loan. The project predicts whether a lead convert
 | 1. Define the target | Done, one rule open | [Decision 001](decisions/001-target-definition.md) |
 | 2. Get data | Synthetic data done, real data not accessible yet | [Notebook 01](../notebooks/01_synthetic_data.ipynb) |
 | 3. Explore the data | Done for synthetic data | [Notebook 02](../notebooks/02_eda.ipynb) |
-| 4. Preprocess, choose and train models | Preprocessing, baselines, MLP with and without encoding and FT-Transformer done, FT-Transformer with encoding open | [Notebook 04](../notebooks/04_preprocessing.ipynb), [notebook 05](../notebooks/05_simple_baselines.ipynb), [notebook 06](../notebooks/06_mlp.ipynb), [notebook 07](../notebooks/07_mlp_piecewise_linear.ipynb), [notebook 08](../notebooks/08_ft_transformer.ipynb), [decision 003](decisions/003-baseline-models-and-evaluation.md), [roadmap](https://github.com/albiosz/loan-matcher/issues/25) |
+| 4. Preprocess, choose and train models | Preprocessing, baselines, MLP and FT-Transformer with and without encoding done | [Notebook 04](../notebooks/04_preprocessing.ipynb), [notebook 05](../notebooks/05_simple_baselines.ipynb), [notebook 06](../notebooks/06_mlp.ipynb), [notebook 07](../notebooks/07_mlp_piecewise_linear.ipynb), [notebook 08](../notebooks/08_ft_transformer.ipynb), [notebook 09](../notebooks/09_ft_transformer_piecewise_linear.ipynb), [decision 003](decisions/003-baseline-models-and-evaluation.md), [roadmap](https://github.com/albiosz/loan-matcher/issues/25) |
 | 5. Optimize | Open | |
 | 6. Test, evaluate, analyze errors | Metrics chosen, final test open | [Notebook 03](../notebooks/03_choosing_metrics.ipynb), [decision 003](decisions/003-baseline-models-and-evaluation.md) |
 | 7. Explain the results | Open | |
@@ -47,12 +47,13 @@ A loan lead is a request for a loan. The project predicts whether a lead convert
 | Three simple baselines, then an MLP and an FT-Transformer as the main part | The course is about deep learning, and the question is whether it improves the prediction | The baselines stay short; most work goes into improving the networks step by step |
 | Models give a probability per lead, not only yes or no | It says how likely a lead is to convert, which a yes or no hides | Probabilities must match real frequencies, so the rare class is not rebalanced |
 | Networks in PyTorch, with embeddings for the categories, early stopping and three random seeds | The training loop stays visible, similar categories can share what is learned, and one run alone is partly luck | Scores of networks are shown as mean and spread |
-| Piecewise linear encoding with bins from quantiles, calculated by the library of the method's authors | It makes thresholds easier to learn, and the target is not needed for the bins | Tested as a separate step; the gain is not larger than chance |
+| Piecewise linear encoding with bins from quantiles, calculated by the library of the method's authors | It makes thresholds easier to learn, and the target is not needed for the bins | Tested as a separate step for each network; the gain is not larger than chance |
+| For the FT-Transformer, the same bins as for the MLP and the encoding as in the paper, fixed before the first run | The transformer gets no extra pick on the scored leads, and both networks get the same encoding | The library's recommended version was only checked as an alternative; it is not better here |
 | FT-Transformer from the library of the method's authors, with 2 blocks, 64 numbers per token and the training of the MLP | No attention code of our own to test, and a difference in the score comes from the network, not from other settings | Clearly slower to train; its size and learning rate are not tuned yet |
 | Log loss as the main metric, precision and recall in the top 10% beside it; no accuracy | Always predicting "no" is right 97% of the time. Log loss checks the probabilities, precision and recall show the practical use | Models are compared by their improvement over giving every lead the average rate |
 | One log loss function for training, scores and comparisons, with the formula left to PyTorch | The author does not want several functions that do the same, nor a formula of our own to maintain | All model notebooks need PyTorch |
 
-Sources: decisions [001](decisions/001-target-definition.md), [002](decisions/002-features-known-at-prediction.md), [003](decisions/003-baseline-models-and-evaluation.md), [004](decisions/004-data-sources.md), [005](decisions/005-form-values.md), [006](decisions/006-public-statistics.md), [007](decisions/007-preprocessing.md), [008](decisions/008-training-the-networks.md), [009](decisions/009-piecewise-linear-encoding.md), [010](decisions/010-ft-transformer.md).
+Sources: decisions [001](decisions/001-target-definition.md), [002](decisions/002-features-known-at-prediction.md), [003](decisions/003-baseline-models-and-evaluation.md), [004](decisions/004-data-sources.md), [005](decisions/005-form-values.md), [006](decisions/006-public-statistics.md), [007](decisions/007-preprocessing.md), [008](decisions/008-training-the-networks.md), [009](decisions/009-piecewise-linear-encoding.md), [010](decisions/010-ft-transformer.md), [011](decisions/011-ft-transformer-with-encoding.md).
 
 ### Experience and self-reflection
 
@@ -136,7 +137,7 @@ The same for all models, learned from the training part only, because a model in
 
 Some columns have missing values on purpose, to imitate a real export: education 4%, residence duration 3%, employment duration 2%, number of children 2%, occupation group 1%.
 
-_Open:_ derived features, and the encoding for the FT-Transformer (step 6).
+_Open:_ derived features.
 
 ### Statistical analysis
 
@@ -248,7 +249,7 @@ Again a reasonable, small choice, not a proven best one: the differences are sma
 
 #### FT-Transformer
 
-**What it does** ([notebook 08](../notebooks/08_ft_transformer.ipynb), [decision 010](decisions/010-ft-transformer.md)): every field of a lead becomes a token, a list of 64 learned numbers. An extra token collects what matters for the prediction. In each **block**, the tokens of a lead look at each other (**attention**): each takes over more from those that are important for it, and the weights are calculated anew for every lead. The MLP, in contrast, mixes all fields in its first layer.
+**What it does** ([notebook 08](../notebooks/08_ft_transformer.ipynb), [decision 010](decisions/010-ft-transformer.md)): every field of a lead becomes a token, a list of 64 learned numbers. An extra token takes in information from all fields and ends up as a summary of the whole lead; the prediction is made from it. In each **block**, the tokens of a lead look at each other (**attention**): each takes over more from those that are important for it, and the weights are calculated anew for every lead. The MLP, in contrast, mixes all fields in its first layer.
 
 **Training from scratch,** with the same inputs, seeds and settings as the MLP, so that only the network differs:
 
@@ -267,7 +268,23 @@ Times are for 4 processor cores without a graphics card. Those of the other size
 - **What cannot be claimed:** that two blocks are the best choice. One block is at least as good, so comparing the fields with each other first brings no visible gain on this data. Why the FT-Transformer is better was not tested.
 - **Learning curves:** training and validation loss fall together for 7 or 8 epochs, longer than for the MLP, then the network starts to memorize. Both curves jump, possibly because the learning rate of the MLP is a bit too high here.
 
-_Open:_ training of the FT-Transformer with piecewise linear encoding.
+#### FT-Transformer with piecewise linear encoding
+
+**What it does** ([notebook 09](../notebooks/09_ft_transformer_piecewise_linear.ipynb), [decision 011](decisions/011-ft-transformer-with-encoding.md)): a number used to move its token along a straight line. Now it is split into bins first, and each bin has its own learned list of 64 numbers. The token is the sum of these lists, each multiplied by the value of its bin, so the line can bend at every bin edge. Everything else stays the same.
+
+| Synthetic data, improvement in log loss | Weights | Training, mean | Validation, mean | Lowest to highest seed |
+|---|---|---|---|---|
+| FT-Transformer without bins | 73,557 | 5.3% | 4.6% | 4.1% to 5.1% |
+| **Up to 16 bins, version A (used)** | 86,037 | 6.5% | 4.8% | 4.7% to 4.8% |
+| Up to 8 bins, version A | 79,381 | 6.2% | 4.9% | 4.8% to 5.1% |
+| Up to 32 bins, version A | 99,349 | 6.9% | 4.7% | 4.6% to 5.0% |
+| Up to 16 bins, version B | 86,869 | 6.8% | 4.7% | 4.6% to 4.8% |
+
+Version A is the encoding from the paper. Version B, recommended by the library, keeps the straight line and learns the bends as a correction.
+
+- **Why this setting:** 16 bins were taken over from the MLP and version A was fixed before the first run. The other rows were only checked afterwards.
+- **What can be defended:** the setting hardly matters, so another one would not have changed the conclusion.
+- **Cost:** one training takes 134 seconds instead of 112, in this run on 4 processor cores.
 
 The generator notebook contains one quick check, which is not a project result. A gradient boosting model was trained on the first 80% of the year and tested on the last 20%, because a model in use also predicts later leads from earlier ones.
 
@@ -310,7 +327,7 @@ In brackets: 95% ranges. They are wide because the part has only 302 converting 
 
 **Comparing two models:** the ranges of two models may overlap although one is really better, because both are scored on the same leads. The difference is therefore measured on the same random redraws; if its range includes 0, there is no clear winner.
 
-Results of the baselines: [Several models](#3-several-models). _Open:_ results of the other networks and of the final test.
+Results of the baselines: [Several models](#3-several-models). _Open:_ results of the tuned networks and of the final test.
 
 ## 3. Several models
 
@@ -330,7 +347,7 @@ Reasons, rejected alternatives (CatBoost, AdaBoost) and what is postponed (stack
 | [3. MLP](https://github.com/albiosz/loan-matcher/issues/18) | About the level of the baselines, probably not better than boosting | Partly confirmed: level of logistic regression, behind the tree models |
 | [4. MLP with piecewise linear encoding](https://github.com/albiosz/loan-matcher/issues/19) | Better than the plain MLP | Not confirmed: better on average, but not by more than the variation between seeds |
 | [5. FT-Transformer](https://github.com/albiosz/loan-matcher/issues/20) | Better than the plain MLP, slower to train | Confirmed: its weakest seed is above the best seed of the MLP, at roughly 25 times the training time. On the level of gradient boosting, not better |
-| [6. FT-Transformer with piecewise linear encoding](https://github.com/albiosz/loan-matcher/issues/21) | Better than without the encoding | _Open_ |
+| [6. FT-Transformer with piecewise linear encoding](https://github.com/albiosz/loan-matcher/issues/21) | Better than without the encoding | Not confirmed: slightly better on average, but not by more than the variation between seeds. The gain over the MLP comes from the transformer, not from the encoding |
 | [7. Tune the networks](https://github.com/albiosz/loan-matcher/issues/22) | Small gain | _Open_ |
 | [8. Final test and error analysis](https://github.com/albiosz/loan-matcher/issues/23) | Small differences between the best models | _Open_ |
 | [9. Explain the predictions](https://github.com/albiosz/loan-matcher/issues/24) | Affordability, employment and purpose matter most | _Open_ |
@@ -384,10 +401,30 @@ Reasons, rejected alternatives (CatBoost, AdaBoost) and what is postponed (stack
 - **Better than the plain MLP.** Before the run, "better" was defined as: the lowest seed is above the highest seed of the MLP. It is (4.1% and 3.7%). Seed by seed, the difference is +2.6, +1.7 and +0.4 percentage points, clear for the first two.
 - **Better than logistic regression** by 0.8 to 1.8 points, clear for all three seeds, for one only just.
 - **Level with gradient boosting:** +0.4, +0.1 and -0.6 points, never clear. So far, deep learning catches up with the best simple model but does not beat it, and it takes more time.
-- **The threshold is still found only partly:** leads without disposable income get 0.8% on average, the plain MLP gives 1.0%, gradient boosting 0.4%, and 0.2% really converted. The gain comes from elsewhere. The encoding in bins solved this for the MLP, so the combination is the next step.
+- **The threshold is still found only partly:** leads without disposable income get 0.8% on average, the plain MLP gives 1.0%, gradient boosting 0.4%, and 0.2% really converted. The gain comes from elsewhere. The encoding in bins solved this for the MLP, which is why the combination was tested next.
 - **Limits:** the best epoch was chosen on the leads that are scored here, and the training settings were not adapted to this network.
 
-_Open:_ results of the FT-Transformer with piecewise linear encoding.
+**Results of the FT-Transformer with piecewise linear encoding** ([notebook 09](../notebooks/09_ft_transformer_piecewise_linear.ipynb)), up to 16 bins, same three seeds:
+
+| Synthetic data, validation part | Improvement in log loss | Precision, top 10% | Recall, top 10% | Average precision | ROC AUC |
+|---|---|---|---|---|---|
+| Mean of the seeds | 4.8% | 6.6% | 22.0% | 0.055 | 0.681 |
+| Lowest to highest seed | 4.7% to 4.8% | 6.4% to 6.8% | 21.2% to 22.5% | 0.054 to 0.056 | 0.679 to 0.683 |
+
+**Where the gain comes from,** mean improvement in log loss of three seeds (synthetic data, gains in percentage points, calculated before rounding):
+
+| | Without encoding | With encoding | Gain from the encoding |
+|---|---|---|---|
+| MLP | 3.1% | 3.6% | +0.5 |
+| FT-Transformer | 4.6% | 4.8% | +0.1 |
+| **Gain from the transformer** | +1.5 | +1.2 | |
+
+- **The transformer matters, the encoding hardly.** Even the weakest FT-Transformer without encoding (4.1%) is above the best MLP with encoding (3.8%).
+- **The gain from the encoding is not larger than chance.** Before the run, "it helped" was defined as: the lowest seed with encoding is above the highest seed without. It is not (4.7% and 5.1%). Seed by seed, the difference is -0.3, -0.1 and +0.7 percentage points, never clear.
+- **The threshold is found:** leads without disposable income now get 0.5% on average instead of 0.8%. Gradient boosting gives 0.4%, and 0.2% really converted.
+- **Level with gradient boosting:** +0.1 points for each seed, never clear. Against logistic regression, it is clearly better for all three seeds (+1.5 points each).
+- **Steadier, perhaps:** for both networks, the seeds lie closer together with the encoding. Three seeds are too few to be sure.
+- **Limits:** the best epoch and the number of bins were chosen on the leads that are scored here. A small gain cannot be told from chance with about 300 converting leads, so the result does not show that the encoding is useless.
 
 ## 4. Explainable AI
 

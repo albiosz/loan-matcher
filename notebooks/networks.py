@@ -1,6 +1,7 @@
 """Shared by the notebooks that train neural networks: the inputs, the networks and the training loop.
 
-Notebook 06 explains every part, notebook 07 the encoding of the numbers in bins, notebook 08 the FT-Transformer.
+Notebook 06 explains every part, notebook 07 the encoding of the numbers in bins, notebook 08 the FT-Transformer,
+notebook 09 both together.
 """
 import time
 
@@ -9,7 +10,7 @@ import numpy as np
 import pandas as pd
 import rtdl_revisiting_models
 import torch
-from rtdl_num_embeddings import PiecewiseLinearEncoding
+from rtdl_num_embeddings import PiecewiseLinearEmbeddings, PiecewiseLinearEncoding
 from sklearn.preprocessing import OrdinalEncoder
 from torch import nn
 
@@ -89,16 +90,42 @@ class MLP(nn.Module):
         return self.layers(torch.cat([numbers, *embedded], dim=1)).squeeze(1)
 
 
+class NumberTokensWithBins(nn.Module):
+    """Turns the 20 number columns of a lead into 20 tokens. The 13 scaled numbers are split into bins first.
+
+    - `bins`: a list with the bin edges of each of the 13 numbers, as in `MLP`.
+    - `n_numbers`: all number columns, here 20. The other 7 ("was missing" and yes/no) keep the plain token of the library.
+    - `token_size`: how many numbers describe one field, here 64.
+    - `version`: how the library turns bins into a token. "A": a learned start list plus one learned list per bin.
+      "B": the plain token (one straight line) plus a correction per bin, which starts at zero.
+    """
+
+    def __init__(self, bins, n_numbers, token_size, version="A"):
+        super().__init__()
+        self.n_encoded = len(bins)   # 13
+        # activation=False: no extra ReLU on the token, so the encoding is the only difference to the plain token.
+        self.with_bins = PiecewiseLinearEmbeddings(bins, token_size, activation=False, version=version)
+        self.plain = rtdl_revisiting_models.LinearEmbeddings(n_numbers - self.n_encoded, token_size)
+
+    def forward(self, numbers):
+        encoded, other = numbers[:, :self.n_encoded], numbers[:, self.n_encoded:]
+        return torch.cat([self.with_bins(encoded), self.plain(other)], dim=1)   # (leads, 20, token_size)
+
+
 class FTTransformer(nn.Module):
     """The FT-Transformer, built by the library of the method's authors. This class only sets its size and its inputs.
 
     Every column becomes a token: a list of `token_size` learned numbers.
     - `n_blocks` is the number of attention rounds.
     - `n_numbers` and `category_sizes` mean the same as in `MLP`: 20 number columns and 5 categories give 25 tokens per lead.
-    - The library adds one extra token that collects what matters for the prediction.
+    - `bins`: the bin edges of the 13 numbers, as in `MLP`. Without it, a number moves its token along a straight line.
+    - `bin_version`: "A" or "B", see `NumberTokensWithBins`. Only used together with `bins`.
+    - The library adds one extra token that belongs to no field. It ends up as a summary of the whole lead, and the
+      prediction is made from this token alone.
     """
 
-    def __init__(self, n_numbers, category_sizes, n_blocks=2, token_size=64, n_heads=8, attention_dropout=0.2, dropout=0.1):
+    def __init__(self, n_numbers, category_sizes, n_blocks=2, token_size=64, n_heads=8, attention_dropout=0.2, dropout=0.1,
+                 bins=None, bin_version="A"):
         super().__init__()
         self.transformer = rtdl_revisiting_models.FTTransformer(
             n_cont_features=n_numbers, cat_cardinalities=category_sizes, d_out=1, n_blocks=n_blocks, d_block=token_size,
@@ -110,6 +137,8 @@ class FTTransformer(nn.Module):
         with torch.no_grad():
             for embedding in self.transformer.cat_embeddings.embeddings:
                 embedding.weight[0] = 0
+        if bins is not None:   # only the step from numbers to tokens is exchanged, everything after it stays the same
+            self.transformer.cont_embeddings = NumberTokensWithBins(bins, n_numbers, token_size, bin_version)
 
     def forward(self, numbers, categories):
         return self.transformer(numbers, categories).squeeze(1)
