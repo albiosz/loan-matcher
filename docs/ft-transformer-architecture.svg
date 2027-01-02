@@ -1,0 +1,222 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900" font-family="Helvetica, Arial, sans-serif" role="img" aria-labelledby="t d">
+<title id="t">Architecture of the FT-Transformer with piecewise linear encoding</title>
+<desc id="d">A lead goes through the feature tokenizer, which turns every field into a token of 64 numbers. Number fields are split into bins first. An extra token joins them. In block 1 all tokens look at each other, in block 2 the extra token reads all tokens. Only the extra token is used for the prediction.</desc>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z" fill="#5d6673"/></marker></defs>
+<rect x="0" y="0" width="1600" height="900" rx="0" fill="#fff"/>
+<text x="30" y="50" font-size="34" fill="#1f2733" font-weight="700" text-anchor="start">FT-Transformer: from one loan lead to one probability</text>
+<text x="1570" y="48" font-size="18" fill="#5d6673" font-weight="400" text-anchor="end">The example values are made up.</text>
+<rect x="245" y="212" width="610" height="418" rx="14" fill="#eaf1fc" stroke="#2f6fce" stroke-width="2"/>
+<circle cx="273" cy="240" r="17" fill="#2f6fce"/>
+<text x="273" y="247" font-size="20" fill="#fff" font-weight="700" text-anchor="middle">1</text>
+<text x="300" y="247" font-size="22" fill="#2f6fce" font-weight="700" text-anchor="start">Feature tokenizer</text>
+<text x="842" y="247" font-size="18" fill="#2f6fce" font-weight="400" text-anchor="end">one token per field</text>
+<rect x="880" y="122" width="430" height="508" rx="14" fill="#f3f5f7" stroke="#c3cad3" stroke-width="2"/>
+<text x="1095" y="110" font-size="22" fill="#1f2733" font-weight="700" text-anchor="middle">Transformer</text>
+<text x="125" y="262" font-size="22" fill="#1f2733" font-weight="700" text-anchor="middle">One lead</text>
+<rect x="30" y="278" width="190" height="80" rx="10" fill="#fff" stroke="#9aa4b1" stroke-width="2"/>
+<text x="45" y="304" font-size="20" fill="#1f2733" font-weight="700" text-anchor="start">Income</text>
+<text x="45" y="328" font-size="20" fill="#1f2733" font-weight="400" text-anchor="start">3,000 EUR</text>
+<text x="45" y="349" font-size="16" fill="#5d6673" font-weight="400" text-anchor="start">number</text>
+<line x1="222" y1="318" x2="260" y2="318" stroke="#5d6673" stroke-width="2.5" opacity="1" marker-end="url(#a)"/>
+<rect x="30" y="392" width="190" height="80" rx="10" fill="#fff" stroke="#9aa4b1" stroke-width="2"/>
+<text x="45" y="418" font-size="20" fill="#1f2733" font-weight="700" text-anchor="start">Occupation</text>
+<text x="45" y="442" font-size="20" fill="#1f2733" font-weight="400" text-anchor="start">worker</text>
+<text x="45" y="463" font-size="16" fill="#5d6673" font-weight="400" text-anchor="start">category</text>
+<line x1="222" y1="432" x2="260" y2="432" stroke="#5d6673" stroke-width="2.5" opacity="1" marker-end="url(#a)"/>
+<rect x="30" y="506" width="190" height="80" rx="10" fill="#fff" stroke="#9aa4b1" stroke-width="2"/>
+<text x="45" y="532" font-size="20" fill="#1f2733" font-weight="700" text-anchor="start">Two applicants</text>
+<text x="45" y="556" font-size="20" fill="#1f2733" font-weight="400" text-anchor="start">yes</text>
+<text x="45" y="577" font-size="16" fill="#5d6673" font-weight="400" text-anchor="start">yes / no</text>
+<line x1="222" y1="546" x2="260" y2="546" stroke="#5d6673" stroke-width="2.5" opacity="1" marker-end="url(#a)"/>
+<text x="125" y="614" font-size="20" fill="#5d6673" font-weight="400" text-anchor="middle">… 25 in total</text>
+<rect x="262" y="282" width="268" height="86" rx="10" fill="#fdf0e5" stroke="#c75b12" stroke-width="2.5" stroke-dasharray="7 4"/>
+<circle cx="284" cy="302" r="17" fill="#c75b12"/>
+<text x="284" y="309" font-size="20" fill="#fff" font-weight="700" text-anchor="middle">2</text>
+<text x="311" y="309" font-size="20" fill="#c75b12" font-weight="700" text-anchor="start">PLE</text>
+<rect x="362" y="290" width="32" height="48" rx="3" fill="#fff" stroke="#c75b12" stroke-width="2"/>
+<rect x="363" y="290" width="30" height="47" fill="#c75b12" fill-opacity=".55"/>
+<text x="378" y="358" font-size="17" fill="#1f2733" font-weight="400" text-anchor="middle">1</text>
+<rect x="403" y="290" width="32" height="48" rx="3" fill="#fff" stroke="#c75b12" stroke-width="2"/>
+<rect x="404" y="290" width="30" height="47" fill="#c75b12" fill-opacity=".55"/>
+<text x="419" y="358" font-size="17" fill="#1f2733" font-weight="400" text-anchor="middle">1</text>
+<rect x="444" y="290" width="32" height="48" rx="3" fill="#fff" stroke="#c75b12" stroke-width="2"/>
+<rect x="445" y="314.0" width="30" height="23.0" fill="#c75b12" fill-opacity=".55"/>
+<text x="460" y="358" font-size="17" fill="#1f2733" font-weight="400" text-anchor="middle">0.5</text>
+<rect x="485" y="290" width="32" height="48" rx="3" fill="#fff" stroke="#c75b12" stroke-width="2"/>
+<text x="501" y="358" font-size="17" fill="#1f2733" font-weight="400" text-anchor="middle">0</text>
+<text x="276" y="340" font-size="18" fill="#c75b12" font-weight="400" text-anchor="start">4 bins</text>
+<rect x="262" y="394" width="268" height="76" rx="10" fill="#fff" stroke="#2f6fce" stroke-width="2"/>
+<rect x="372" y="402" width="20" height="19" fill="#2f6fce" fill-opacity="0.1"/>
+<rect x="393" y="402" width="20" height="19" fill="#2f6fce" fill-opacity="0.1"/>
+<rect x="414" y="402" width="20" height="19" fill="#2f6fce" fill-opacity="0.1"/>
+<rect x="435" y="402" width="20" height="19" fill="#2f6fce" fill-opacity="0.1"/>
+<rect x="456" y="402" width="20" height="19" fill="#2f6fce" fill-opacity="0.1"/>
+<rect x="477" y="402" width="20" height="19" fill="#2f6fce" fill-opacity="0.1"/>
+<rect x="498" y="402" width="20" height="19" fill="#2f6fce" fill-opacity="0.1"/>
+<rect x="372" y="423" width="20" height="19" fill="#2f6fce" fill-opacity="0.75"/>
+<rect x="393" y="423" width="20" height="19" fill="#2f6fce" fill-opacity="0.35"/>
+<rect x="414" y="423" width="20" height="19" fill="#2f6fce" fill-opacity="0.9"/>
+<rect x="435" y="423" width="20" height="19" fill="#2f6fce" fill-opacity="0.5"/>
+<rect x="456" y="423" width="20" height="19" fill="#2f6fce" fill-opacity="0.2"/>
+<rect x="477" y="423" width="20" height="19" fill="#2f6fce" fill-opacity="0.65"/>
+<rect x="498" y="423" width="20" height="19" fill="#2f6fce" fill-opacity="0.4"/>
+<rect x="372" y="444" width="20" height="19" fill="#2f6fce" fill-opacity="0.1"/>
+<rect x="393" y="444" width="20" height="19" fill="#2f6fce" fill-opacity="0.1"/>
+<rect x="414" y="444" width="20" height="19" fill="#2f6fce" fill-opacity="0.1"/>
+<rect x="435" y="444" width="20" height="19" fill="#2f6fce" fill-opacity="0.1"/>
+<rect x="456" y="444" width="20" height="19" fill="#2f6fce" fill-opacity="0.1"/>
+<rect x="477" y="444" width="20" height="19" fill="#2f6fce" fill-opacity="0.1"/>
+<rect x="498" y="444" width="20" height="19" fill="#2f6fce" fill-opacity="0.1"/>
+<text x="364" y="418" font-size="17" fill="#5d6673" font-weight="400" text-anchor="end">employee</text>
+<text x="364" y="439" font-size="17" fill="#1f2733" font-weight="700" text-anchor="end">worker</text>
+<text x="364" y="460" font-size="17" fill="#5d6673" font-weight="400" text-anchor="end">pensioner</text>
+<rect x="262" y="516" width="268" height="60" rx="10" fill="#fff" stroke="#2f6fce" stroke-width="2"/>
+<text x="396" y="553" font-size="19" fill="#1f2733" font-weight="400" text-anchor="middle">yes = 1, no = 0</text>
+<line x1="532" y1="318" x2="546" y2="318" stroke="#5d6673" stroke-width="2.5" opacity="1" marker-end="url(#a)"/>
+<rect x="548" y="282" width="140" height="72" rx="10" fill="#fff" stroke="#2f6fce" stroke-width="2"/>
+<text x="618" y="305" font-size="17" fill="#1f2733" font-weight="400" text-anchor="middle">× one learned</text>
+<text x="618" y="325" font-size="17" fill="#1f2733" font-weight="400" text-anchor="middle">list per bin</text>
+<text x="618" y="345" font-size="17" fill="#1f2733" font-weight="400" text-anchor="middle">+ bias</text>
+<line x1="690" y1="318" x2="706" y2="318" stroke="#5d6673" stroke-width="2.5" opacity="1" marker-end="url(#a)"/>
+<line x1="532" y1="432" x2="546" y2="432" stroke="#5d6673" stroke-width="2.5" opacity="1" marker-end="url(#a)"/>
+<rect x="548" y="396" width="140" height="72" rx="10" fill="#fff" stroke="#2f6fce" stroke-width="2"/>
+<text x="618" y="419" font-size="17" fill="#1f2733" font-weight="400" text-anchor="middle">look up the</text>
+<text x="618" y="439" font-size="17" fill="#1f2733" font-weight="400" text-anchor="middle">learned row</text>
+<text x="618" y="459" font-size="17" fill="#1f2733" font-weight="400" text-anchor="middle">+ bias</text>
+<line x1="690" y1="432" x2="706" y2="432" stroke="#5d6673" stroke-width="2.5" opacity="1" marker-end="url(#a)"/>
+<line x1="532" y1="546" x2="546" y2="546" stroke="#5d6673" stroke-width="2.5" opacity="1" marker-end="url(#a)"/>
+<rect x="548" y="510" width="140" height="72" rx="10" fill="#fff" stroke="#2f6fce" stroke-width="2"/>
+<text x="618" y="533" font-size="17" fill="#1f2733" font-weight="400" text-anchor="middle">× one</text>
+<text x="618" y="553" font-size="17" fill="#1f2733" font-weight="400" text-anchor="middle">learned list</text>
+<text x="618" y="573" font-size="17" fill="#1f2733" font-weight="400" text-anchor="middle">+ bias</text>
+<line x1="690" y1="546" x2="706" y2="546" stroke="#5d6673" stroke-width="2.5" opacity="1" marker-end="url(#a)"/>
+<rect x="710" y="302" width="17" height="32" fill="#2f6fce" fill-opacity="0.85" stroke="#fff" stroke-width="1.5"/>
+<rect x="727" y="302" width="17" height="32" fill="#2f6fce" fill-opacity="0.3" stroke="#fff" stroke-width="1.5"/>
+<rect x="744" y="302" width="17" height="32" fill="#2f6fce" fill-opacity="0.6" stroke="#fff" stroke-width="1.5"/>
+<rect x="761" y="302" width="17" height="32" fill="#2f6fce" fill-opacity="0.95" stroke="#fff" stroke-width="1.5"/>
+<rect x="778" y="302" width="17" height="32" fill="#2f6fce" fill-opacity="0.4" stroke="#fff" stroke-width="1.5"/>
+<rect x="795" y="302" width="17" height="32" fill="#2f6fce" fill-opacity="0.7" stroke="#fff" stroke-width="1.5"/>
+<rect x="812" y="302" width="17" height="32" fill="#2f6fce" fill-opacity="0.25" stroke="#fff" stroke-width="1.5"/>
+<text x="833" y="323" font-size="20" fill="#2f6fce" font-weight="700" text-anchor="start">…</text>
+<rect x="710" y="416" width="17" height="32" fill="#2f6fce" fill-opacity="0.75" stroke="#fff" stroke-width="1.5"/>
+<rect x="727" y="416" width="17" height="32" fill="#2f6fce" fill-opacity="0.35" stroke="#fff" stroke-width="1.5"/>
+<rect x="744" y="416" width="17" height="32" fill="#2f6fce" fill-opacity="0.9" stroke="#fff" stroke-width="1.5"/>
+<rect x="761" y="416" width="17" height="32" fill="#2f6fce" fill-opacity="0.5" stroke="#fff" stroke-width="1.5"/>
+<rect x="778" y="416" width="17" height="32" fill="#2f6fce" fill-opacity="0.2" stroke="#fff" stroke-width="1.5"/>
+<rect x="795" y="416" width="17" height="32" fill="#2f6fce" fill-opacity="0.65" stroke="#fff" stroke-width="1.5"/>
+<rect x="812" y="416" width="17" height="32" fill="#2f6fce" fill-opacity="0.4" stroke="#fff" stroke-width="1.5"/>
+<text x="833" y="437" font-size="20" fill="#2f6fce" font-weight="700" text-anchor="start">…</text>
+<rect x="710" y="530" width="17" height="32" fill="#2f6fce" fill-opacity="0.3" stroke="#fff" stroke-width="1.5"/>
+<rect x="727" y="530" width="17" height="32" fill="#2f6fce" fill-opacity="0.8" stroke="#fff" stroke-width="1.5"/>
+<rect x="744" y="530" width="17" height="32" fill="#2f6fce" fill-opacity="0.45" stroke="#fff" stroke-width="1.5"/>
+<rect x="761" y="530" width="17" height="32" fill="#2f6fce" fill-opacity="0.6" stroke="#fff" stroke-width="1.5"/>
+<rect x="778" y="530" width="17" height="32" fill="#2f6fce" fill-opacity="0.9" stroke="#fff" stroke-width="1.5"/>
+<rect x="795" y="530" width="17" height="32" fill="#2f6fce" fill-opacity="0.25" stroke="#fff" stroke-width="1.5"/>
+<rect x="812" y="530" width="17" height="32" fill="#2f6fce" fill-opacity="0.7" stroke="#fff" stroke-width="1.5"/>
+<text x="833" y="551" font-size="20" fill="#2f6fce" font-weight="700" text-anchor="start">…</text>
+<text x="550" y="614" font-size="19" fill="#2f6fce" font-weight="700" text-anchor="middle">token = 64 numbers, the same length for every field</text>
+<rect x="245" y="122" width="610" height="72" rx="14" fill="#f3eafb" stroke="#7b3fb5" stroke-width="2"/>
+<circle cx="273" cy="158" r="17" fill="#7b3fb5"/>
+<text x="273" y="165" font-size="20" fill="#fff" font-weight="700" text-anchor="middle">3</text>
+<text x="300" y="154" font-size="22" fill="#7b3fb5" font-weight="700" text-anchor="start">Extra token (CLS)</text>
+<text x="300" y="179" font-size="18" fill="#7b3fb5" font-weight="400" text-anchor="start">belongs to no field, same start for every lead</text>
+<rect x="710" y="142" width="17" height="32" fill="#7b3fb5" fill-opacity="0.9" stroke="#fff" stroke-width="1.5"/>
+<rect x="727" y="142" width="17" height="32" fill="#7b3fb5" fill-opacity="0.5" stroke="#fff" stroke-width="1.5"/>
+<rect x="744" y="142" width="17" height="32" fill="#7b3fb5" fill-opacity="0.7" stroke="#fff" stroke-width="1.5"/>
+<rect x="761" y="142" width="17" height="32" fill="#7b3fb5" fill-opacity="0.35" stroke="#fff" stroke-width="1.5"/>
+<rect x="778" y="142" width="17" height="32" fill="#7b3fb5" fill-opacity="0.8" stroke="#fff" stroke-width="1.5"/>
+<rect x="795" y="142" width="17" height="32" fill="#7b3fb5" fill-opacity="0.55" stroke="#fff" stroke-width="1.5"/>
+<rect x="812" y="142" width="17" height="32" fill="#7b3fb5" fill-opacity="0.4" stroke="#fff" stroke-width="1.5"/>
+<text x="833" y="163" font-size="20" fill="#7b3fb5" font-weight="700" text-anchor="start">…</text>
+<line x1="858" y1="158" x2="898" y2="158" stroke="#5d6673" stroke-width="2.5" opacity="1" marker-end="url(#a)"/>
+<line x1="858" y1="318" x2="898" y2="318" stroke="#5d6673" stroke-width="2.5" opacity="1" marker-end="url(#a)"/>
+<line x1="858" y1="432" x2="898" y2="432" stroke="#5d6673" stroke-width="2.5" opacity="1" marker-end="url(#a)"/>
+<line x1="858" y1="546" x2="898" y2="546" stroke="#5d6673" stroke-width="2.5" opacity="1" marker-end="url(#a)"/>
+<line x1="915" y1="158" x2="1095" y2="158" stroke="#7b3fb5" stroke-width="1.8" opacity="0.45"/>
+<line x1="915" y1="158" x2="1095" y2="318" stroke="#7b3fb5" stroke-width="1.8" opacity="0.45"/>
+<line x1="915" y1="158" x2="1095" y2="432" stroke="#7b3fb5" stroke-width="1.8" opacity="0.45"/>
+<line x1="915" y1="158" x2="1095" y2="546" stroke="#7b3fb5" stroke-width="1.8" opacity="0.45"/>
+<line x1="915" y1="318" x2="1095" y2="158" stroke="#7b3fb5" stroke-width="1.8" opacity="0.45"/>
+<line x1="915" y1="318" x2="1095" y2="318" stroke="#2f6fce" stroke-width="1.8" opacity="0.45"/>
+<line x1="915" y1="318" x2="1095" y2="432" stroke="#2f6fce" stroke-width="1.8" opacity="0.45"/>
+<line x1="915" y1="318" x2="1095" y2="546" stroke="#2f6fce" stroke-width="1.8" opacity="0.45"/>
+<line x1="915" y1="432" x2="1095" y2="158" stroke="#7b3fb5" stroke-width="1.8" opacity="0.45"/>
+<line x1="915" y1="432" x2="1095" y2="318" stroke="#2f6fce" stroke-width="1.8" opacity="0.45"/>
+<line x1="915" y1="432" x2="1095" y2="432" stroke="#2f6fce" stroke-width="1.8" opacity="0.45"/>
+<line x1="915" y1="432" x2="1095" y2="546" stroke="#2f6fce" stroke-width="1.8" opacity="0.45"/>
+<line x1="915" y1="546" x2="1095" y2="158" stroke="#7b3fb5" stroke-width="1.8" opacity="0.45"/>
+<line x1="915" y1="546" x2="1095" y2="318" stroke="#2f6fce" stroke-width="1.8" opacity="0.45"/>
+<line x1="915" y1="546" x2="1095" y2="432" stroke="#2f6fce" stroke-width="1.8" opacity="0.45"/>
+<line x1="915" y1="546" x2="1095" y2="546" stroke="#2f6fce" stroke-width="1.8" opacity="0.45"/>
+<line x1="1095" y1="158" x2="1266" y2="158" stroke="#7b3fb5" stroke-width="2.5" opacity="0.6"/>
+<line x1="1095" y1="318" x2="1266" y2="158" stroke="#7b3fb5" stroke-width="9" opacity="0.6"/>
+<line x1="1095" y1="432" x2="1266" y2="158" stroke="#7b3fb5" stroke-width="6" opacity="0.6"/>
+<line x1="1095" y1="546" x2="1266" y2="158" stroke="#7b3fb5" stroke-width="2.5" opacity="0.6"/>
+<circle cx="915" cy="158" r="14" fill="#7b3fb5" stroke="#fff" stroke-width="2.5"/>
+<circle cx="1095" cy="158" r="14" fill="#7b3fb5" stroke="#fff" stroke-width="2.5"/>
+<circle cx="915" cy="318" r="14" fill="#2f6fce" stroke="#fff" stroke-width="2.5"/>
+<circle cx="1095" cy="318" r="14" fill="#2f6fce" stroke="#fff" stroke-width="2.5"/>
+<circle cx="915" cy="432" r="14" fill="#2f6fce" stroke="#fff" stroke-width="2.5"/>
+<circle cx="1095" cy="432" r="14" fill="#2f6fce" stroke="#fff" stroke-width="2.5"/>
+<circle cx="915" cy="546" r="14" fill="#2f6fce" stroke="#fff" stroke-width="2.5"/>
+<circle cx="1095" cy="546" r="14" fill="#2f6fce" stroke="#fff" stroke-width="2.5"/>
+<circle cx="1280" cy="158" r="17" fill="#7b3fb5" stroke="#fff" stroke-width="2.5"/>
+<text x="1005" y="586" font-size="20" fill="#1f2733" font-weight="700" text-anchor="middle">Block 1</text>
+<text x="1005" y="611" font-size="18" fill="#5d6673" font-weight="400" text-anchor="middle">all look at all</text>
+<text x="1210" y="561" font-size="20" fill="#1f2733" font-weight="700" text-anchor="middle">Block 2</text>
+<text x="1210" y="586" font-size="18" fill="#5d6673" font-weight="400" text-anchor="middle">only the extra</text>
+<text x="1210" y="609" font-size="18" fill="#5d6673" font-weight="400" text-anchor="middle">token reads</text>
+<text x="1232" y="420" font-size="16" fill="#7b3fb5" font-weight="400" text-anchor="middle">thicker line =</text>
+<text x="1232" y="440" font-size="16" fill="#7b3fb5" font-weight="400" text-anchor="middle">listens more</text>
+<text x="1455" y="110" font-size="22" fill="#1f2733" font-weight="700" text-anchor="middle">Prediction</text>
+<line x1="1298" y1="158" x2="1360" y2="158" stroke="#5d6673" stroke-width="2.5" opacity="1" marker-end="url(#a)"/>
+<rect x="1368" y="142" width="17" height="32" fill="#7b3fb5" fill-opacity="0.6" stroke="#fff" stroke-width="1.5"/>
+<rect x="1385" y="142" width="17" height="32" fill="#7b3fb5" fill-opacity="0.95" stroke="#fff" stroke-width="1.5"/>
+<rect x="1402" y="142" width="17" height="32" fill="#7b3fb5" fill-opacity="0.4" stroke="#fff" stroke-width="1.5"/>
+<rect x="1419" y="142" width="17" height="32" fill="#7b3fb5" fill-opacity="0.8" stroke="#fff" stroke-width="1.5"/>
+<rect x="1436" y="142" width="17" height="32" fill="#7b3fb5" fill-opacity="0.3" stroke="#fff" stroke-width="1.5"/>
+<rect x="1453" y="142" width="17" height="32" fill="#7b3fb5" fill-opacity="0.7" stroke="#fff" stroke-width="1.5"/>
+<rect x="1470" y="142" width="17" height="32" fill="#7b3fb5" fill-opacity="0.5" stroke="#fff" stroke-width="1.5"/>
+<text x="1491" y="163" font-size="20" fill="#7b3fb5" font-weight="700" text-anchor="start">…</text>
+<text x="1455" y="200" font-size="18" fill="#7b3fb5" font-weight="400" text-anchor="middle">summary of the lead</text>
+<line x1="1455" y1="212" x2="1455" y2="300" stroke="#5d6673" stroke-width="2.5" opacity="1" marker-end="url(#a)"/>
+<rect x="1365" y="304" width="180" height="56" rx="10" fill="#fff" stroke="#9aa4b1" stroke-width="2"/>
+<text x="1455" y="339" font-size="20" fill="#1f2733" font-weight="400" text-anchor="middle">last layer</text>
+<line x1="1455" y1="362" x2="1455" y2="400" stroke="#5d6673" stroke-width="2.5" opacity="1" marker-end="url(#a)"/>
+<rect x="1345" y="404" width="220" height="122" rx="14" fill="#f3eafb" stroke="#7b3fb5" stroke-width="2"/>
+<text x="1455" y="463" font-size="48" fill="#7b3fb5" font-weight="700" text-anchor="middle">4%</text>
+<text x="1455" y="491" font-size="18" fill="#1f2733" font-weight="400" text-anchor="middle">chance that this</text>
+<text x="1455" y="513" font-size="18" fill="#1f2733" font-weight="400" text-anchor="middle">lead converts</text>
+<text x="1455" y="562" font-size="18" fill="#5d6673" font-weight="400" text-anchor="middle">The other 25 tokens</text>
+<text x="1455" y="585" font-size="18" fill="#5d6673" font-weight="400" text-anchor="middle">are not used here.</text>
+<rect x="30" y="655" width="500" height="205" rx="14" fill="#eaf1fc" stroke="#2f6fce" stroke-width="2"/>
+<circle cx="62" cy="688" r="17" fill="#2f6fce"/>
+<text x="62" y="695" font-size="20" fill="#fff" font-weight="700" text-anchor="middle">1</text>
+<text x="90" y="695" font-size="23" fill="#2f6fce" font-weight="700" text-anchor="start">Feature tokenizer</text>
+<text x="48" y="735" font-size="19" fill="#2f6fce" font-weight="700" text-anchor="start">What</text>
+<text x="108" y="735" font-size="19" fill="#1f2733" font-weight="400" text-anchor="start">Turns every field into a list of 64 numbers.</text>
+<text x="48" y="775" font-size="19" fill="#2f6fce" font-weight="700" text-anchor="start">Why</text>
+<text x="108" y="775" font-size="19" fill="#1f2733" font-weight="400" text-anchor="start">An income and an occupation cannot be</text>
+<text x="108" y="802" font-size="19" fill="#1f2733" font-weight="400" text-anchor="start">compared directly. Two lists of the same</text>
+<text x="108" y="829" font-size="19" fill="#1f2733" font-weight="400" text-anchor="start">length can, and attention needs that.</text>
+<rect x="550" y="655" width="500" height="205" rx="14" fill="#fdf0e5" stroke="#c75b12" stroke-width="2"/>
+<circle cx="582" cy="688" r="17" fill="#c75b12"/>
+<text x="582" y="695" font-size="20" fill="#fff" font-weight="700" text-anchor="middle">2</text>
+<text x="610" y="695" font-size="23" fill="#c75b12" font-weight="700" text-anchor="start">PLE: piecewise linear encoding</text>
+<text x="568" y="735" font-size="19" fill="#c75b12" font-weight="700" text-anchor="start">What</text>
+<text x="628" y="735" font-size="19" fill="#1f2733" font-weight="400" text-anchor="start">Splits a number into bins that fill up in order.</text>
+<text x="568" y="775" font-size="19" fill="#c75b12" font-weight="700" text-anchor="start">Why</text>
+<text x="628" y="775" font-size="19" fill="#1f2733" font-weight="400" text-anchor="start">Each bin has its own learned list. The effect</text>
+<text x="628" y="802" font-size="19" fill="#1f2733" font-weight="400" text-anchor="start">of a number can change from bin to bin,</text>
+<text x="628" y="829" font-size="19" fill="#1f2733" font-weight="400" text-anchor="start">for example at 0 EUR of disposable income.</text>
+<rect x="1070" y="655" width="500" height="205" rx="14" fill="#f3eafb" stroke="#7b3fb5" stroke-width="2"/>
+<circle cx="1102" cy="688" r="17" fill="#7b3fb5"/>
+<text x="1102" y="695" font-size="20" fill="#fff" font-weight="700" text-anchor="middle">3</text>
+<text x="1130" y="695" font-size="23" fill="#7b3fb5" font-weight="700" text-anchor="start">Extra token</text>
+<text x="1088" y="735" font-size="19" fill="#7b3fb5" font-weight="700" text-anchor="start">What</text>
+<text x="1148" y="735" font-size="19" fill="#1f2733" font-weight="400" text-anchor="start">Collects a summary of the whole lead.</text>
+<text x="1088" y="775" font-size="19" fill="#7b3fb5" font-weight="700" text-anchor="start">Why</text>
+<text x="1148" y="775" font-size="19" fill="#1f2733" font-weight="400" text-anchor="start">There are 25 tokens but only one prediction.</text>
+<text x="1148" y="802" font-size="19" fill="#1f2733" font-weight="400" text-anchor="start">The extra token listens most to the fields</text>
+<text x="1148" y="829" font-size="19" fill="#1f2733" font-weight="400" text-anchor="start">that are relevant for this lead.</text>
+</svg>
