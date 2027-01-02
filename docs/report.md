@@ -248,7 +248,7 @@ Again a reasonable, small choice, not a proven best one: the differences are sma
 
 #### FT-Transformer
 
-**What it does** ([notebook 08](../notebooks/08_ft_transformer.ipynb), [decision 010](decisions/010-ft-transformer.md)): every field of a lead becomes a token, a list of 64 learned numbers. An extra token collects what matters for the prediction. In each **block**, the tokens of a lead look at each other (**attention**): each takes over more from those that are important for it, and the weights are calculated anew for every lead. The MLP, in contrast, mixes all fields in its first layer.
+**What it does** ([notebook 08](../notebooks/08_ft_transformer.ipynb), [decision 010](decisions/010-ft-transformer.md)): every field of a lead becomes a token, a list of 64 learned numbers. An extra token takes in information from all fields and ends up as a summary of the whole lead; the prediction is made from it. In each **block**, the tokens of a lead look at each other (**attention**): each takes over more from those that are important for it, and the weights are calculated anew for every lead. The MLP, in contrast, mixes all fields in its first layer.
 
 **Training from scratch,** with the same inputs, seeds and settings as the MLP, so that only the network differs:
 
