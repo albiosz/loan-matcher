@@ -92,9 +92,10 @@ class MLP(nn.Module):
 class FTTransformer(nn.Module):
     """The FT-Transformer, built by the library of the method's authors. This class only sets its size and its inputs.
 
-    Every column becomes a token: a list of `token_size` learned numbers. `n_blocks` is the number of attention rounds.
-    `n_numbers` and `category_sizes` mean the same as in `MLP`: 20 number columns and 5 categories give 25 tokens per lead.
-    The library adds one extra token that collects what matters for the prediction.
+    Every column becomes a token: a list of `token_size` learned numbers.
+    - `n_blocks` is the number of attention rounds.
+    - `n_numbers` and `category_sizes` mean the same as in `MLP`: 20 number columns and 5 categories give 25 tokens per lead.
+    - The library adds one extra token that collects what matters for the prediction.
     """
 
     def __init__(self, n_numbers, category_sizes, n_blocks=2, token_size=64, n_heads=8, attention_dropout=0.2, dropout=0.1):
