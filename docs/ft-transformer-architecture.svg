@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900" font-family="Helvetica, Arial, sans-serif" role="img" aria-labelledby="t d">
 <title id="t">Architecture of the FT-Transformer with piecewise linear encoding</title>
-<desc id="d">A lead goes through the feature tokenizer, which turns every field into a token of 64 numbers. Number fields are split into bins first. An extra token joins them. In block 1 all tokens look at each other, in block 2 the extra token reads all tokens. Only the extra token is used for the prediction.</desc>
+<desc id="d">A lead goes through the feature tokenizer, which turns every field into a token of 64 numbers. Number fields can be split into bins first (PLE, optional). An extra token joins them. In block 1 all tokens look at each other, in block 2 the extra token reads all tokens. Only the extra token is used for the prediction.</desc>
 <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z" fill="#5d6673"/></marker></defs>
 <rect x="0" y="0" width="1600" height="900" rx="0" fill="#fff"/>
 <text x="30" y="50" font-size="34" fill="#1f2733" font-weight="700" text-anchor="start">FT-Transformer: from one loan lead to one probability</text>
@@ -44,7 +44,8 @@
 <text x="460" y="358" font-size="17" fill="#1f2733" font-weight="400" text-anchor="middle">0.5</text>
 <rect x="485" y="290" width="32" height="48" rx="3" fill="#fff" stroke="#c75b12" stroke-width="2"/>
 <text x="501" y="358" font-size="17" fill="#1f2733" font-weight="400" text-anchor="middle">0</text>
-<text x="276" y="340" font-size="18" fill="#c75b12" font-weight="400" text-anchor="start">4 bins</text>
+<text x="276" y="338" font-size="17" fill="#c75b12" font-weight="400" text-anchor="start">4 bins</text>
+<text x="276" y="358" font-size="16" fill="#c75b12" font-weight="400" text-anchor="start">(optional)</text>
 <rect x="262" y="394" width="268" height="76" rx="10" fill="#fff" stroke="#2f6fce" stroke-width="2"/>
 <rect x="372" y="402" width="20" height="19" fill="#2f6fce" fill-opacity="0.1"/>
 <rect x="393" y="402" width="20" height="19" fill="#2f6fce" fill-opacity="0.1"/>
@@ -204,7 +205,7 @@
 <text x="582" y="695" font-size="20" fill="#fff" font-weight="700" text-anchor="middle">2</text>
 <text x="610" y="695" font-size="23" fill="#c75b12" font-weight="700" text-anchor="start">PLE: piecewise linear encoding</text>
 <text x="568" y="735" font-size="19" fill="#c75b12" font-weight="700" text-anchor="start">What</text>
-<text x="628" y="735" font-size="19" fill="#1f2733" font-weight="400" text-anchor="start">Splits a number into bins that fill up in order.</text>
+<text x="628" y="735" font-size="19" fill="#1f2733" font-weight="400" text-anchor="start">Optional: splits a number into bins that fill up.</text>
 <text x="568" y="775" font-size="19" fill="#c75b12" font-weight="700" text-anchor="start">Why</text>
 <text x="628" y="775" font-size="19" fill="#1f2733" font-weight="400" text-anchor="start">Without it, each extra euro moves the token</text>
 <text x="628" y="802" font-size="19" fill="#1f2733" font-weight="400" text-anchor="start">equally far. With it, the effect can differ per</text>
