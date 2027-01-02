@@ -59,7 +59,14 @@ class NetworkData:
 
 
 class MLP(nn.Module):
-    """`bins` is a list with the bin edges of each of the 13 numbers. Without it, the scaled numbers are used as they are."""
+    """The plain network from notebook 06.
+
+    `n_numbers`: how many number columns each lead has. Here 20: 13 scaled numbers, 3 "was missing" and 4 yes/no columns.
+    `category_sizes`: one entry per category column, the number of rows in its embedding table. That is the number of
+    different values in training ("not_given" counts as one), plus 1 for values training never saw.
+    Here [11, 5, 7, 26, 8], in the order of `CATEGORIES`: `loan_purpose` has 10 values + 1 = 11.
+    `bins`: a list with the bin edges of each of the 13 numbers. Without it, the scaled numbers are used as they are.
+    """
 
     def __init__(self, n_numbers, category_sizes, embedding_size=4, n_layers=2, width=64, dropout=0.2, bins=None):
         super().__init__()
@@ -86,6 +93,8 @@ class FTTransformer(nn.Module):
     """The FT-Transformer, built by the library of the method's authors. This class only sets its size and its inputs.
 
     Every column becomes a token: a list of `token_size` learned numbers. `n_blocks` is the number of attention rounds.
+    `n_numbers` and `category_sizes` mean the same as in `MLP`: 20 number columns and 5 categories give 25 tokens per lead.
+    The library adds one extra token that collects what matters for the prediction.
     """
 
     def __init__(self, n_numbers, category_sizes, n_blocks=2, token_size=64, n_heads=8, attention_dropout=0.2, dropout=0.1):
