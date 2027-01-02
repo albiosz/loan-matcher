@@ -11,5 +11,7 @@
 
 [report.md](report.md) collects what matters for the project report, ordered by the grading criteria.
 
+[ft-transformer-explained.md](ft-transformer-explained.md) explains the FT-Transformer step by step: feature tokenizer, attention, the extra token and piecewise linear encoding.
+
 Own work: `journal/`, `decisions/`, `presentations/`. Collected from others: `references/`.
 The notebooks live in [`../notebooks/`](../notebooks/).
