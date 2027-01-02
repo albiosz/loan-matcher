@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900" font-family="Helvetica, Arial, sans-serif" role="img" aria-labelledby="t d">
 <title id="t">Architecture of the FT-Transformer with piecewise linear encoding</title>
-<desc id="d">A lead goes through the feature tokenizer, which turns every field into a token of 64 numbers. Number fields can be split into bins first (PLE, optional). An extra token joins them. In block 1 all tokens look at each other, in block 2 the extra token reads all tokens. Only the extra token is used for the prediction.</desc>
+<desc id="d">A lead goes through the feature tokenizer, which turns every field into a token, an embedding of 64 numbers. Number fields can be split into bins first (PLE, optional). An extra token joins them. In block 1 all tokens look at each other, in block 2 the extra token reads all tokens. Only the extra token is used for the prediction.</desc>
 <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z" fill="#5d6673"/></marker></defs>
 <rect x="0" y="0" width="1600" height="900" rx="0" fill="#fff"/>
 <text x="30" y="50" font-size="34" fill="#1f2733" font-weight="700" text-anchor="start">FT-Transformer: from one loan lead to one probability</text>
@@ -115,7 +115,7 @@
 <rect x="795" y="530" width="17" height="32" fill="#2f6fce" fill-opacity="0.25" stroke="#fff" stroke-width="1.5"/>
 <rect x="812" y="530" width="17" height="32" fill="#2f6fce" fill-opacity="0.7" stroke="#fff" stroke-width="1.5"/>
 <text x="833" y="551" font-size="20" fill="#2f6fce" font-weight="700" text-anchor="start">…</text>
-<text x="550" y="614" font-size="19" fill="#2f6fce" font-weight="700" text-anchor="middle">token = 64 numbers, the same length for every field</text>
+<text x="550" y="614" font-size="19" fill="#2f6fce" font-weight="700" text-anchor="middle">token = embedding of the field, always 64 numbers</text>
 <rect x="245" y="122" width="610" height="72" rx="14" fill="#f3eafb" stroke="#7b3fb5" stroke-width="2"/>
 <circle cx="273" cy="158" r="17" fill="#7b3fb5"/>
 <text x="273" y="165" font-size="20" fill="#fff" font-weight="700" text-anchor="middle">3</text>
@@ -195,11 +195,11 @@
 <text x="62" y="695" font-size="20" fill="#fff" font-weight="700" text-anchor="middle">1</text>
 <text x="90" y="695" font-size="23" fill="#2f6fce" font-weight="700" text-anchor="start">Feature tokenizer</text>
 <text x="48" y="735" font-size="19" fill="#2f6fce" font-weight="700" text-anchor="start">What</text>
-<text x="108" y="735" font-size="19" fill="#1f2733" font-weight="400" text-anchor="start">Turns every field into a list of 64 numbers.</text>
+<text x="108" y="735" font-size="19" fill="#1f2733" font-weight="400" text-anchor="start">Turns every field into an embedding.</text>
 <text x="48" y="775" font-size="19" fill="#2f6fce" font-weight="700" text-anchor="start">Why</text>
-<text x="108" y="775" font-size="19" fill="#1f2733" font-weight="400" text-anchor="start">An income and an occupation cannot be</text>
-<text x="108" y="802" font-size="19" fill="#1f2733" font-weight="400" text-anchor="start">compared directly. Two lists of the same</text>
-<text x="108" y="829" font-size="19" fill="#1f2733" font-weight="400" text-anchor="start">length can, and attention needs that.</text>
+<text x="108" y="775" font-size="19" fill="#1f2733" font-weight="400" text-anchor="start">Words can be looked up in a table, numbers</text>
+<text x="108" y="802" font-size="19" fill="#1f2733" font-weight="400" text-anchor="start">cannot. Each kind of field gets its own way</text>
+<text x="108" y="829" font-size="19" fill="#1f2733" font-weight="400" text-anchor="start">to an embedding of the same length.</text>
 <rect x="550" y="655" width="500" height="205" rx="14" fill="#fdf0e5" stroke="#c75b12" stroke-width="2"/>
 <circle cx="582" cy="688" r="17" fill="#c75b12"/>
 <text x="582" y="695" font-size="20" fill="#fff" font-weight="700" text-anchor="middle">2</text>

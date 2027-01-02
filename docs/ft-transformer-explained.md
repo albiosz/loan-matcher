@@ -46,6 +46,21 @@ The 20 number columns are 13 real numbers, 3 "was missing" columns and 4 yes/no 
 
 A **token** is a list of 64 numbers that stands for one field of one lead. The paper's formula is `token = bias + f(value)`.
 
+### A token is an embedding
+
+An embedding is a list of learned numbers that stands for something, such as the word "king" in a language model. A token here is the embedding of one field. The name _tokenizer_ is a bit misleading: in a language model, it cuts text into pieces, and the embedding comes afterwards. A lead is already split into fields, so only the embedding is left to do.
+
+**Why is a special part needed for this?** A language model only has words, and each word has its own learned row in a table. A lead has words **and** numbers. A table cannot hold a row for every possible income, so numbers need another way:
+
+| | What is learned | How the embedding is made |
+|---|---|---|
+| Word in a language model | One list per word | Look up |
+| Category | One list per value | Look up, add the bias |
+| Number | One list per field | Multiply by the value, add the bias |
+| Number with [PLE](#5-ple-letting-a-number-bend) | One list per bin | Multiply by how full each bin is, add up, add the bias |
+
+Afterwards all fields have the same form, and the transformer can treat them alike.
+
 ### A number field
 
 **Step 1: scale the value.** Say the average income is 2,500 EUR and the standard deviation is 1,000 EUR (_made up_). An income of 3,000 EUR becomes `(3000 - 2500) / 1000 = 0.5`.
